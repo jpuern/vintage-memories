@@ -19,9 +19,14 @@
 
       <section class="photo-stage" aria-labelledby="photo-heading">
         <div class="photo-stage__inner">
-          <span class="photo-icon" aria-hidden="true"></span>
+          <span
+            class="photo-icon"
+            aria-hidden="true"
+            id="photo-placeholder"
+          ></span>
           <h2 id="photo-heading">Selecione uma foto</h2>
           <p class="photo-stage__formats">JPEG, PNG ou WebP</p>
+          <div class="photo-preview" id="photo-preview" hidden></div>
           <p class="file-status" id="file-status" role="status"></p>
           <p class="file-error" id="file-error" role="alert"></p>
           <div class="photo-stage__actions">

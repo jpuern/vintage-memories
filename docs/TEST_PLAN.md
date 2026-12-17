@@ -44,3 +44,32 @@ Ambiente: Windows, Node.js 22.13.0, npm 11.10.1 e Chrome 159.0.8154.60, usando o
 | Servidor Vite de desenvolvimento | HTTP 200 em `127.0.0.1:5173`, com renderização no Chrome em 1120 e 320 CSS px. |
 
 O sandbox impediu o encerramento automático do primeiro servidor de E2E no Windows. O processo de teste identificado foi encerrado, a instalação limpa foi repetida e a execução final de `npm test` completou sob permissão do ambiente. A suíte unitária emite o aviso esperado do recurso experimental de TypeScript do Node 22.13. A cobertura desta fase não inclui decodificação, exportação, offline, Safari, Firefox ou aparelhos móveis físicos.
+
+## Resultados da VM-02
+
+| Verificação | Resultado |
+| --- | --- |
+| `npm run lint` | 25 arquivos checados, sem diagnósticos. |
+| `npm run typecheck` | Código de saída 0. |
+| `npm test` com `PLAYWRIGHT_CHANNEL=chrome` | 14 unitários e 12 E2E passaram no Chrome 159.0.8154.60. |
+| `npm run test:e2e` com `PLAYWRIGHT_CHANNEL=msedge` | Os 12 E2E passaram no Edge local. |
+| `npm run build` | Build de produção concluído nas duas execuções E2E. |
+
+A suíte cobre JPEG progressivo, PNG com alfa, WebP VP8/VP8L, assinatura em desacordo com extensão e MIME, corrupção, truncamento, conteúdo desconhecido, animação, falha do decoder, limites, proporções, EXIF de 1 a 8 e EXIF em PNG e WebP. Os testes de navegador também verificam os quadrantes da prévia, a serialização da troca rápida, a remoção durante decodificação, a liberação de bitmap e URL local, a ausência de tráfego de upload e o layout a 320 CSS px. As fixtures em `tests/fixtures/` são sintéticas. O gerador opcional usa Python com Pillow 12.0.0. Os testes usam os arquivos versionados e dispensam Python, Pillow e acesso externo.
+
+### Medições de importação e prévia
+
+`npm run bench:preview` com `PLAYWRIGHT_CHANNEL=chrome`, em Windows desktop, Intel Core i7-8750H com 12 CPUs lógicas e 16 GiB de RAM, Node.js 22.13.0, Chrome headless 159.0.8154.60 e servidor local de desenvolvimento. O script gera JPEG e PNG sintéticos, descarta uma execução de aquecimento e mede cinco repetições por formato e tamanho. Os tempos excluem a geração das fixtures e a abertura do seletor. A etapa de Canvas inclui uma leitura de um pixel para confirmar a rasterização. O total tem sua própria mediana e, portanto, pode diferir da soma das medianas por etapa.
+
+| Imagem | Formato | Arquivo (KiB) | Validação (ms) | Decodificação e redução (ms) | Canvas (ms) | Total mediano (ms) | Total máximo (ms) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 MP, 2000 × 1000 | JPEG | 274 | 3,1 | 41,9 | 3,9 | 49,0 | 96,4 |
+| 2 MP, 2000 × 1000 | PNG | 1790 | 32,5 | 66,2 | 3,3 | 105,3 | 108,3 |
+| 8 MP, 4000 × 2000 | JPEG | 530 | 3,7 | 60,9 | 3,6 | 68,3 | 78,8 |
+| 8 MP, 4000 × 2000 | PNG | 6397 | 144,3 | 226,9 | 4,1 | 381,2 | 403,3 |
+| 12 MP, 4000 × 3000 | JPEG | 615 | 3,7 | 79,6 | 4,3 | 87,3 | 89,7 |
+| 12 MP, 4000 × 3000 | PNG | 9142 | 193,2 | 270,6 | 5,8 | 479,3 | 524,3 |
+| 24 MP, 6000 × 4000 | JPEG | 721 | 7,7 | 370,0 | 6,5 | 384,5 | 742,1 |
+| 24 MP, 6000 × 4000 | PNG | 16968 | 298,3 | 441,9 | 4,3 | 770,0 | 837,9 |
+
+Essas medições descrevem as fixtures e o desktop testado. A capacidade real do decoder, o custo de PNG com CRC e a memória para imagens grandes continuam sujeitos à validação em Android e iOS físicos. Firefox e Safari também permanecem na matriz futura.

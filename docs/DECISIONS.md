@@ -1,6 +1,6 @@
 # Decisões e riscos
 
-As decisões D01 a D08 foram aprovadas na fundação documental. As decisões D09 a D12 detalham a primeira implementação.
+As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detalham a Foundation aprovada e D13 a D15 registram a implementação da VM-02.
 
 | ID | Decisão | Justificativa e consequência |
 | --- | --- | --- |
@@ -18,17 +18,22 @@ As decisões D01 a D08 foram aprovadas na fundação documental. As decisões D0
 | D11 | Recodificar a partir dos pixels e descartar metadados sensíveis de origem. | Reduz o risco de divulgar localização e dados pessoais. O exportador terá testes para JPEG e PNG com fixtures contendo metadados. |
 | D12 | Resolver o acesso ao npm com permissão de rede do ambiente gerenciado. | DNS foi negado no sandbox. A consulta autorizada fora dele recebeu `PONG`, com `strict-ssl=true` e sem alterar DNS, proxy ou TLS. A instalação usou HTTPS e scripts de ciclo de vida desativados. |
 
+| D13 | Validar formato real, estrutura e limites em janelas de leitura do Blob. | Evita carregar o arquivo inteiro em uma cópia JavaScript e permite interromper a leitura. A validação cobre JPEG progressivo, PNG com CRC e WebP VP8/VP8L, com o decoder nativo verificando a carga comprimida. |
+| D14 | Retirar o EXIF da cópia de decodificação e aplicar uma única transformação no Canvas. | Rotação e espelhamento ficam consistentes nos caminhos de bitmap e imagem. Os bytes da fonte retida em memória permanecem intactos. |
+| D15 | Usar API nativa assíncrona, prévia reduzida e uma decodificação ativa com fila de uma posição. | Evita decodificações simultâneas na troca rápida. O Canvas só recebe a prévia. A VM-02 dispensa um Worker adicional; CPU e memória do futuro motor serão avaliados quando houver trabalho por pixel. |
+
 ## Riscos e oportunidades
 
 | Risco ou oportunidade | Impacto | Tratamento |
 | --- | --- | --- |
 | Decodificação e Canvas de alta resolução | Um buffer RGBA de 24 MP ocupa cerca de 96 MB antes das demais alocações. O limite real varia entre aparelhos. | Validar cabeçalho antes da alocação, usar prévia pequena e faixas, manter uma exportação por vez e definir limites finais a partir dos testes. |
 | Suporte a OffscreenCanvas e codificação | A capacidade pode variar entre navegador, worker e encoder. | Detectar o caminho completo, manter fallback testado e validar o MIME do resultado antes de nomear o arquivo. |
-| EXIF, transparência e cor | Rotação duplicada, aparência variável ou alfa perdido compromete a expectativa de preservação. | Normalizar uma vez, testar espelhamento e alfa e definir comparação visual com tolerância. Registrar suporte a perfis de cor e metadados durante a implementação. |
+| EXIF, transparência e cor | Navegadores podem interpretar perfis de cor e recuperar fluxos comprimidos danificados de modos diferentes. | Verificar os pixels das oito orientações, o alfa e as dimensões em navegadores reais. Usar os codecs e gerenciamento de cor do navegador; a inspeção estrutural não substitui o decoder. |
 | HEIC e fotos animadas | Arquivos comuns em alguns aparelhos podem ficar fora do conjunto inicial. | Usar mensagens específicas e avaliar arquivos reais antes de assumir custo de codecs adicionais. |
 | Quota, eliminação de cache ou atualização interrompida | A primeira visita incompleta ou o cache removido impedem reabertura offline. | Exibir estado de prontidão real, testar novo acesso depois de limpar cache e preservar a versão ativa durante atualizações incompletas. |
 | Regressões de aparência | Marcas fortes podem cobrir detalhes de rosto ou divergir entre prévia e saída. | Calibrar com retratos e paisagens autorizados. Usar ruído e geometria determinísticos, limitar opacidades e revisar a exportação redimensionada. |
 | Acesso ao registro npm e binários de teste | O DNS do sandbox retornou acesso negado, apresentado pelo npm como `ENOTFOUND`. A rede autorizada permitiu instalar as dependências. | Manter o registro oficial e TLS ativo. Para E2E nesta máquina, usar o Chrome instalado. Verificar disponibilidade de binários ou caches ao ampliar a matriz. |
+| Decodificação nativa em andamento | `createImageBitmap` pode alocar pixels na resolução integral durante o decode e não oferece cancelamento em curso. A foto mais recente pode aguardar esse trabalho. | Manter só uma decodificação ativa, cancelar inspeções antigas e fechar o resultado descartado. Medir dispositivos móveis antes de revisar os limites. |
 | Disponibilidade de aparelhos físicos | Emulação não valida limites de memória, instalação ou destino de arquivo reais. | Definir os aparelhos de referência na Fase 4 e registrar a cobertura física antes de encerrar o MVP. |
 
 ## Referências técnicas

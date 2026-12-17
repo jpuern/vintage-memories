@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** Foundation (Fase 1), entregue para revisão. A fundação documental foi aprovada. O fluxo vertical e o motor completo aguardam aprovação desta entrega.
+**Fase atual:** fluxo vertical (Fase 2). A Foundation foi aprovada e a VM-02 foi entregue para revisão. A VM-03 começa após aprovação da VM-02.
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |

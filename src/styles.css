@@ -199,3 +199,31 @@ button:focus-visible {
 .privacy-note {
   margin-top: 1rem;
 }
+
+.photo-stage__inner:has(.photo-preview:not([hidden])) {
+  grid-template-columns: minmax(0, 1fr);
+  border-style: solid;
+}
+
+.photo-stage__inner:has(.photo-preview:not([hidden])) .photo-stage__formats {
+  display: none;
+}
+
+.photo-preview {
+  min-width: 0;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.photo-preview canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(63vh, 42rem);
+  margin-inline: auto;
+  object-fit: contain;
+  background:
+    conic-gradient(#efe5d6 25%, #faf4e9 0 50%, #efe5d6 0 75%, #faf4e9 0) 0 0 /
+    1rem 1rem;
+}

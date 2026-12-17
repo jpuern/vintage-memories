@@ -17,7 +17,7 @@ A paleta é uma proposta para a primeira implementação. Validar contraste nos 
 
 ## Uma tela
 
-Na Foundation, a abertura mostra **Escolher foto**, os formatos previstos e o aviso de privacidade. Ao selecionar, a tela confirma o nome com anúncio acessível e permite trocar ou remover o arquivo. Os controles de edição aparecem a partir do fluxo vertical.
+Na VM-02, a tela mostra **Escolher foto**, os formatos previstos e o aviso de privacidade. A foto válida aparece inteira com o título **Foto original** e um nome acessível que inclui as dimensões orientadas da fonte. Áreas transparentes aparecem sobre um fundo quadriculado da interface. Durante a troca, o editor mantém a prévia anterior, anuncia o carregamento e permite cancelar por **Remover foto**. Se a nova foto falhar, a prévia anterior permanece.
 
 No editor completo, a abertura mostra um espaço de foto com uma ação clara, **Escolher foto**. Após importar, mostrar a foto e o alternador **Original / Editada**, os seis estilos, a intensidade e **Salvar foto**. **Trocar foto** usa o mesmo seletor. Em telas largas, organizar os controles ao lado da imagem quando isso preservar sua área útil. Em telas estreitas, exibir os controles abaixo da foto, sem rolagem horizontal da página. Usar o mesmo fluxo para fotos horizontais, verticais e quadradas.
 

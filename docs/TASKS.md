@@ -1,11 +1,11 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 concluída.** VM-02 a VM-10 estão planejadas. O início de VM-02 depende da aprovação desta entrega. Dependências indicam os pré-requisitos mínimos.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 aprovada. VM-02 concluída e entregue para aprovação.** VM-03 a VM-10 estão planejadas. O início da VM-03 depende da aprovação da VM-02. Dependências indicam os pré-requisitos mínimos.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
 | VM-01 | 1 / P0 | Configurar TypeScript, Vite, Biome e automação de testes. Entregar a tela inicial e a base de geometria e amostragem. | Instalação reproduzível com lockfile. Build, lint, checagem de tipos, suíte unitária e E2E da tela inicial validados. Comandos e ambiente registrados. |
-| VM-02 | 2 / P0 | Importar uma imagem, validar cabeçalho e normalizar a orientação. Depende de VM-01. | JPEG, PNG e WebP estáticos válidos abrem. Corrupção, formatos fora do escopo e limites excedidos exibem mensagens recuperáveis. EXIF 6 e 8 e orientações espelhadas são validadas com fixtures. |
+| VM-02 | 2 / P0 | Importar, validar, decodificar e exibir a foto original. Depende de VM-01. | JPEG, PNG e WebP estáticos válidos abrem. Arquivos inválidos, animados e acima dos limites exibem mensagens recuperáveis. Confirmar as oito orientações EXIF pelos pixels de fixtures, preservar proporções e alfa, e validar troca rápida, remoção e fallback. Registrar desempenho desktop de 2, 8, 12 e 24 MP. |
 | VM-03 | 2 / P0 | Implementar motor modular e Vintage Classic com prévia. Depende de VM-02. | Estilo inicial é aplicado automaticamente. Intensidade 0 preserva os pixels da fonte decodificada. Amostras na mesma posição normalizada usam a mesma seed na prévia, na exportação e entre faixas. Mudanças rápidas exibem apenas o resultado mais recente. |
 | VM-04 | 2 / P0 | Entregar comparação, intensidade e exportação. Depende de VM-03. | Toque e teclado operam a comparação sem deslocar a foto. A saída tem MIME e dimensões orientadas exatas, preserva alfa no PNG e descarta metadados sensíveis da origem. Falha de codificação permite nova tentativa. |
 | VM-05 | 3 / P0 | Implementar e revisar os cinco presets complementares. Depende de VM-03. | Os seis presets usam o mesmo motor, são visualmente distinguíveis e passam pela revisão com retratos autorizados. Polaroid preserva toda a composição e as dimensões da saída. |

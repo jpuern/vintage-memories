@@ -4,7 +4,7 @@ Editor de fotos vintage em português do Brasil, planejado como uma PWA de pági
 
 ## Estado do projeto
 
-A fase Foundation entrega a estrutura TypeScript/Vite, uma tela responsiva de seleção local e utilitários de geometria e amostragem procedural. A tela permite escolher, trocar e remover o arquivo selecionado. A decodificação, a aplicação de filtros, a exportação e a PWA pertencem às fases seguintes. A Fase 2 aguarda aprovação.
+A VM-02 entrega a importação local de JPEG, PNG e WebP estáticos e a prévia da foto original. O editor valida o conteúdo, exibe a foto com a orientação EXIF normalizada e permite trocar ou remover o arquivo com segurança. Aplicação de filtros, exportação e PWA permanecem nas próximas tarefas. A VM-03 aguarda aprovação.
 
 ## Executar localmente
 
@@ -15,7 +15,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Abra o endereço que o Vite informar, normalmente `http://localhost:5173`.
+Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto de até 64 MiB e 24 megapixels. A prévia tem lado maior de até 1280 px. O arquivo fica em memória durante a edição.
 
 ## Validação
 
@@ -39,11 +39,13 @@ Remove-Item Env:PLAYWRIGHT_CHANNEL
 
 `npm run format` formata os arquivos de código e configuração. O lockfile é gerado pelo npm.
 
+Para repetir as medições de importação e prévia em desktop, configure o mesmo canal de navegador e execute `npm run bench:preview` com a porta local 5173 livre. O script gera as imagens sintéticas no dispositivo.
+
 O aplicativo tem zero dependências de produção. As dependências de desenvolvimento são Vite, TypeScript, tipos do Node.js, Biome e Playwright Test. [Registro de decisões e versões](docs/DECISIONS.md)
 
 ### Acesso ao registro npm
 
-Nesta sessão, o sandbox negou a resolução DNS e o npm mostrou `ENOTFOUND`. O teste com permissão de rede resolveu o domínio e recebeu `PONG` de `https://registry.npmjs.org/` com `strict-ssl=true`. A instalação usou essa mesma permissão. Em um ambiente gerenciado, teste `npm ping` e use o acesso autorizado pelo ambiente ou um cache verificado.
+Na Foundation, o sandbox negou a resolução DNS e o npm mostrou `ENOTFOUND`. O teste com permissão de rede resolveu o domínio e recebeu `PONG` de `https://registry.npmjs.org/` com `strict-ssl=true`. A instalação usou essa mesma permissão. Em um ambiente gerenciado, teste `npm ping` e use o acesso autorizado pelo ambiente ou um cache verificado.
 
 ## Documentação
 
@@ -53,6 +55,6 @@ Nesta sessão, o sandbox negou a resolução DNS e o npm mostrou `ENOTFOUND`. O 
 - [Design e experiência](docs/DESIGN.md)
 - [Motor e catálogo de filtros](docs/FILTERS.md)
 - [Fases de desenvolvimento](docs/ROADMAP.md)
-- [Plano de testes e resultados da Foundation](docs/TEST_PLAN.md)
+- [Plano de testes e resultados por fase](docs/TEST_PLAN.md)
 - [Backlog e critérios de aceitação](docs/TASKS.md)
 - [Registro de decisões e riscos](docs/DECISIONS.md)

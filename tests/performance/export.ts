@@ -3,6 +3,10 @@ import { chromium } from "@playwright/test";
 import { createServer } from "vite";
 import { startMemorySampler } from "./process-memory.ts";
 
+const hybrid = process.env.BENCH_HYBRID;
+if (hybrid && hybrid !== "synthetic" && hybrid !== "authored") {
+  throw new Error("BENCH_HYBRID deve ser synthetic ou authored.");
+}
 const sizes = [
   [2000, 1000],
   [4000, 2000],
@@ -38,32 +42,47 @@ try {
       return ((sorted[0] ?? 0) + (sorted[1] ?? 0)) / 2;
     };
 
-    for (const size of sizes) {
-      const source = await page.evaluateHandle(async ([width, height]) => {
-        const fixtureModule = "/tests/performance/fixtures.ts";
-        const inspectModule = "/src/image/inspect-photo.ts";
-        const seedModule = "/src/image/photo-seed.ts";
-        const presetModule = "/src/engine/vintage-classic.ts";
-        const { makeFixture } = (await import(
-          fixtureModule
-        )) as typeof import("./fixtures.ts");
-        const { inspectPhoto } = (await import(
-          inspectModule
-        )) as typeof import("../../src/image/inspect-photo.ts");
-        const { seedPhoto } = (await import(
-          seedModule
-        )) as typeof import("../../src/image/photo-seed.ts");
-        const blob = await makeFixture(width, height, "image/jpeg");
-        const photo = await inspectPhoto(blob);
-        const seed = await seedPhoto(blob, new AbortController().signal);
-        const { vintageClassic: preset } = (await import(
-          presetModule
-        )) as typeof import("../../src/engine/vintage-classic.ts");
-        return { photo, seed, preset };
-      }, size);
+    for (const size of hybrid ? sizes.slice(2) : sizes) {
+      const source = await page.evaluateHandle(
+        async ({ size: [width, height], hybrid }) => {
+          const fixtureModule = "/tests/performance/fixtures.ts";
+          const inspectModule = "/src/image/inspect-photo.ts";
+          const seedModule = "/src/image/photo-seed.ts";
+          const presetModule = "/src/engine/vintage-classic.ts";
+          const hybridModule = "/src/engine/hybrid-options.ts";
+          const { makeFixture } = (await import(
+            fixtureModule
+          )) as typeof import("./fixtures.ts");
+          const { inspectPhoto } = (await import(
+            inspectModule
+          )) as typeof import("../../src/image/inspect-photo.ts");
+          const { seedPhoto } = (await import(
+            seedModule
+          )) as typeof import("../../src/image/photo-seed.ts");
+          const blob = await makeFixture(width, height, "image/jpeg");
+          const photo = await inspectPhoto(blob);
+          const seed = await seedPhoto(blob, new AbortController().signal);
+          const { vintageClassic } = (await import(
+            presetModule
+          )) as typeof import("../../src/engine/vintage-classic.ts");
+          if (!hybrid) return { photo, seed, preset: vintageClassic };
+          const { hybridOptions, authoredHybridOptions } = (await import(
+            hybridModule
+          )) as typeof import("../../src/engine/hybrid-options.ts");
+          const preset = (
+            hybrid === "authored" ? authoredHybridOptions : hybridOptions
+          ).find((option) => option.id.endsWith("-full"));
+          if (!preset) throw new Error("Preset híbrido indisponível.");
+          return { photo, seed, preset };
+        },
+        { size, hybrid },
+      );
 
       try {
-        for (const format of ["image/jpeg", "image/png"] as const) {
+        const formats = hybrid
+          ? (["image/jpeg"] as const)
+          : (["image/jpeg", "image/png"] as const);
+        for (const format of formats) {
           const samples = [];
           for (let trial = 0; trial < 2; trial++) {
             const { processInfo } = await session.send(

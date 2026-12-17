@@ -1,3 +1,4 @@
+import { authoredHybridPack } from "../resources/hybrid/manifest.ts";
 import type { Effect, Preset } from "./effects.ts";
 import { vintageClassic } from "./vintage-classic.ts";
 
@@ -86,3 +87,12 @@ export const hybridOptions = [
   stage("hybrid-paper", "Hybrid · LUT + papel", [lut, paper]),
   stage("hybrid-full", "Hybrid · composição completa", full),
 ] as const;
+
+export const authoredHybridOptions = hybridOptions.map((preset) => ({
+  ...preset,
+  id: preset.id.replace("hybrid-", "hybrid-authored-"),
+  name: preset.name.replace("Hybrid", "Hybrid autoral"),
+  description:
+    "Vintage Classic Hybrid com recursos gráficos autorais de avaliação.",
+  hybridPack: authoredHybridPack,
+})) satisfies readonly Preset[];

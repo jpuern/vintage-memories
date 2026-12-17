@@ -4,6 +4,7 @@ import {
   type PreviewSource,
 } from "../engine/vintage-preview";
 import { createHybridCache } from "../resources/hybrid/cache";
+import { authoredHybridPack } from "../resources/hybrid/manifest";
 import type { WorkerRequest, WorkerResult } from "../worker/vintage.worker";
 import type { ImportedPhoto } from "./preview";
 
@@ -92,12 +93,19 @@ export function createVintageRenderer(photo: ImportedPhoto) {
       }
       if (!pixels) {
         fallback ??= createVintageSession(readSource());
-        pixels = await fallback.renderCooperatively(
-          intensity,
-          preset,
-          cancellation.signal,
-          await resources.load(preset),
-        );
+        try {
+          const loaded = fallback.needsPreparation(intensity, preset)
+            ? await resources.load(preset)
+            : undefined;
+          pixels = await fallback.renderCooperatively(
+            intensity,
+            preset,
+            cancellation.signal,
+            loaded,
+          );
+        } finally {
+          if (preset.hybridPack === authoredHybridPack) resources.clear();
+        }
       }
       return new ImageData(pixels, frame.width, frame.height);
     },

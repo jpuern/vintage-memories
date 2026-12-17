@@ -4,6 +4,7 @@ import {
   type PreviewSource,
 } from "../engine/vintage-preview.ts";
 import { createHybridCache } from "../resources/hybrid/cache.ts";
+import { authoredHybridPack } from "../resources/hybrid/manifest.ts";
 
 export type WorkerRequest =
   | { kind: "source"; source: PreviewSource }
@@ -31,13 +32,16 @@ port.onmessage = async ({ data }) => {
     if (!session) {
       throw new Error("A prévia ainda não tem uma foto.");
     }
-    const pixels = session.render(
-      data.intensity,
-      data.preset,
-      await resources.load(data.preset),
-    );
+    const { intensity, preset } = data;
+    const loaded = session.needsPreparation(intensity, preset)
+      ? await resources.load(preset)
+      : undefined;
+    const pixels = session.render(intensity, preset, loaded);
     port.postMessage({ pixels }, [pixels.buffer]);
   } catch {
     port.postMessage({ error: true });
+  } finally {
+    if (data.kind === "render" && data.preset.hybridPack === authoredHybridPack)
+      resources.clear();
   }
 };

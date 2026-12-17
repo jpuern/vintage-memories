@@ -45,6 +45,10 @@ export function createVintageSession({
   };
 
   return {
+    needsPreparation(intensity: number, preset: Preset) {
+      return intensity > 0 && prepared !== identity(preset);
+    },
+
     render(intensity: number, preset: Preset, resources?: HybridResources) {
       if (intensity > 0 && prepared !== identity(preset)) {
         prepare(preset, resources)(0, frame.height);

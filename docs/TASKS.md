@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** A avaliação concluiu sem escolha definitiva. A arquitetura híbrida foi aprovada. A infraestrutura experimental está implementada e aguarda os recursos definitivos e a avaliação visual. VM-05 permanece planejada para depois da avaliação estética do híbrido. Dependências indicam os pré-requisitos mínimos.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** A avaliação concluiu sem escolha definitiva. A arquitetura híbrida foi aprovada. Os recursos autorais estão integrados ao laboratório, que aguarda a avaliação visual. VM-05 permanece planejada para depois da avaliação estética do híbrido. Dependências indicam os pré-requisitos mínimos.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -17,9 +17,9 @@ P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de 
 
 ## Refinamento visual do Vintage Classic após a VM-04
 
-A [arquitetura híbrida](VINTAGE_HYBRID_PROPOSAL.md) está aprovada. O laboratório foi implementado com fixtures. A próxima etapa é produzir, preparar e avaliar os [recursos autorais definitivos](HYBRID_ASSETS.md). O v1 e as três variantes seguem como referências de comparação.
+A [arquitetura híbrida](VINTAGE_HYBRID_PROPOSAL.md) está aprovada. O laboratório inclui os [recursos autorais](HYBRID_AUTHORED_V1.md) e o pacote sintético. A próxima etapa é comparar as exportações em resolução original e decidir sobre o híbrido. O v1 e as três variantes seguem como referências de comparação.
 
-A entrega experimental inclui o v1 e três variantes com comparação e exportação. A avaliação visual das quatro versões foi concluída sem aprovação. A próxima validação usará o protótipo híbrido, após aprovação do plano. [Parâmetros e diferenças](VINTAGE_EVALUATION.md)
+A entrega experimental inclui o v1 e três variantes com comparação e exportação. A avaliação visual das quatro versões foi concluída sem aprovação. A próxima validação usa o pacote autoral a 85% e 100%, com atenção à abrasão, aos vincos e à legibilidade do assunto. [Parâmetros e diferenças](VINTAGE_EVALUATION.md)
 
 - Reduzir a tendência amarelada ou esverdeada e explorar tonalidades mais quentes e âmbar.
 - Refinar o contraste mantendo detalhes nas sombras e nos realces.

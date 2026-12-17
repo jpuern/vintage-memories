@@ -230,6 +230,7 @@ button:focus-visible {
 
 .vintage-controls:not([hidden]) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 0.85rem;
   width: min(100%, 31rem);
@@ -310,6 +311,7 @@ button:focus-visible {
 
 .variation-field select,
 .export-format-field select {
+  max-width: 100%;
   min-height: 2.75rem;
   padding: 0.4rem 0.6rem;
   border: 1px solid var(--accent);
@@ -317,6 +319,10 @@ button:focus-visible {
   color: var(--ink);
   background: var(--paper);
   font: inherit;
+}
+
+.variation-field {
+  max-width: 100%;
 }
 
 #export-download {

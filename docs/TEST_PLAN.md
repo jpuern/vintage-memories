@@ -164,3 +164,32 @@ Na inspeção da prancha sintética, as amostras de tons escuros, pele, creme e 
 No Chrome 159, o pacote completo com os dois cubos ocupou **885.145 bytes (0,84 MiB)**. A composição completa carregou **855.667 bytes comprimidos** e reteve **2.334.619 bytes (2,23 MiB)** em LUT, planos escalares e níveis reduzidos. Mudar para o estágio papel reutilizou esse conjunto, e o descarte reduziu a contagem a zero. Dois contextos equivalentes simultâneos somariam cerca de **4,45 MiB** nessas estruturas. A contagem de buffers não mede bitmap, canvas, decodificação temporária ou memória total do navegador. Os recursos definitivos terão nova medição.
 
 A preparação autoral foi exercitada a partir de fixtures locais. Produziu um atlas de cantos de 1024 × 1024 RGBA e 47.944 bytes e um WebP opaco de papel de 2048 × 2048 e 1.579.662 bytes. Esses derivados serviram para verificar o utilitário e ficaram fora do pacote. O funcionamento e o orçamento devem ser reavaliados em celulares reais e com os materiais definitivos.
+
+## Validação dos recursos autorais Hybrid v1
+
+- A preparação reproduziu o mesmo SHA-256 para os cinco arquivos. Foram verificados dimensão, formato, RGB branco nas máscaras, alfa parcial, ocupação por faixa e célula, sobreposição da luz e sombra dos vincos, partículas esparsas, neutralidade do papel e igualdade dos pixels em bordas opostas.
+- A suíte E2E compara os dois grupos nos estágios LUT, LUT + grão, LUT + papel e composição completa. Verifica 0%, 85% e 100%, retrato, paisagem, quadrado, troca de pacote, alfa, PNG e reabertura do build seguida de exportação sem rede.
+- Uma comparação adicional no Chrome 159 usou a mesma matriz sintética de 1800 × 1200 px e a mesma seed a 85%. O PNG integral redimensionado para a prévia de 900 × 600 px apresentou diferença absoluta média de 1,14 por canal RGB na escala de 0 a 255. O teste E2E registra igualdade dos pixels quando a prévia e a exportação têm o mesmo tamanho. A reamostragem afeta principalmente grão, fibras e partículas.
+- A validação de memórias e os limites de distribuição constam no [inventário autoral](HYBRID_AUTHORED_V1.md). Ainda falta avaliar fotos autorizadas em resolução integral e medir em aparelhos móveis físicos.
+
+A suíte final no Chrome 159 para Windows aprovou 44 testes unitários e 26 E2E. Também passaram lint, typecheck e build de produção com geração do service worker. O seletor foi validado a 320 CSS px.
+
+### Benchmark de exportação
+
+Windows desktop, Intel Core i7-8750H, 16 GiB, Chrome 159.0.8154.60 e Node 22.13.0. Imagens sintéticas de 4000 × 3000 e 6000 × 4000, composição completa a 85% e JPEG a 95%. Duas exportações por cenário. Os tempos são medianas. A coluna RSS registra o maior aumento amostrado na soma dos processos observados do navegador durante a exportação, com possíveis variações por escalonamento, coleta e alocações de Canvas. Os números não representam aparelhos móveis.
+
+| Pacote | Entrada | Processamento (ms) | Total (ms) | Saída (KiB) | Aumento de RSS (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sintético | 12 MP | 5.092 | 5.413 | 2.259 | 92,4 |
+| Autoral | 12 MP | 7.592 | 8.158 | 2.218 | 111,6 |
+| Sintético | 24 MP | 10.959 | 11.416 | 3.734 | 189,2 |
+| Autoral | 24 MP | 11.757 | 12.341 | 3.670 | 194,9 |
+
+```powershell
+$env:PLAYWRIGHT_CHANNEL = 'chrome'
+$env:BENCH_HYBRID = 'synthetic'
+npm run bench:export
+$env:BENCH_HYBRID = 'authored'
+npm run bench:export
+npm run bench:hybrid
+```

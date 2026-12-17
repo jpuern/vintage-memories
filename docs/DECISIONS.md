@@ -63,3 +63,9 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 - [OffscreenCanvas e uso em worker](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas)
 - [Requisitos de instalação de PWAs](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable)
 - [Emulação no Playwright](https://playwright.dev/docs/emulation)
+
+## Integração do pacote autoral Hybrid v1
+
+- Versionar os cinco derivados em `vintage-hybrid-authored-v1` e preservar os PNG de origem fora do repositório. O [inventário autoral](HYBRID_AUTHORED_V1.md) registra identificação, autorização de integração, transformações e limites.
+- Compartilhar os cubos entre os pacotes para comparar as superfícies com a mesma gradação. Manter seed, modos de mesclagem e opacidades comuns. Recuperar a prévia já preparada ao ajustar a intensidade e liberar os planos autorais ao final da preparação.
+- Registrar o orçamento por pacote e também o total do cache offline. Manter os dois conjuntos no build de avaliação e deixar a decisão sobre o conjunto distribuído para depois da revisão visual.

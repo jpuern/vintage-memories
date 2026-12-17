@@ -1,5 +1,5 @@
 import type { Preset } from "../engine/effects";
-import { hybridOptions } from "../engine/hybrid-options";
+import { authoredHybridOptions, hybridOptions } from "../engine/hybrid-options";
 import { vintageClassic } from "../engine/vintage-classic";
 import { vintageOptions } from "../engine/vintage-variations";
 import { type ImportedPhoto, releasePreview } from "../image/preview";
@@ -53,11 +53,17 @@ export function initializeVintageControls(
       ),
     );
   }
-  const laboratory = document.createElement("optgroup");
-  laboratory.label = "Hybrid · recursos sintéticos";
-  for (const option of hybridOptions)
-    laboratory.append(new Option(option.name, option.id));
-  variation.add(laboratory);
+  const laboratories = [
+    { label: "Hybrid · recursos sintéticos", options: hybridOptions },
+    { label: "Hybrid · recursos autorais", options: authoredHybridOptions },
+  ];
+  for (const { label, options } of laboratories) {
+    const group = document.createElement("optgroup");
+    group.label = label;
+    for (const option of options)
+      group.append(new Option(option.name, option.id));
+    variation.add(group);
+  }
   let preset = vintageClassic;
   const defaults = vintageClassic.intensity;
   slider.min = String(defaults.min);
@@ -181,9 +187,11 @@ export function initializeVintageControls(
     refresh();
   });
   variation.addEventListener("change", () => {
-    const next = [...vintageOptions, ...hybridOptions].find(
-      ({ id }) => id === variation.value,
-    );
+    const next = [
+      ...vintageOptions,
+      ...hybridOptions,
+      ...authoredHybridOptions,
+    ].find(({ id }) => id === variation.value);
     if (!next || next === preset) return;
     preset = next;
     if (current) current.renderedAmount = undefined;

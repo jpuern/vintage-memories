@@ -1,6 +1,6 @@
 # Recursos autorais do Vintage Classic Hybrid
 
-O laboratório usa uma LUT autoral inicial e recursos gráficos sintéticos temporários. A aprovação desta etapa é técnica. A escolha estética depende dos recursos definitivos aplicados às fotografias de avaliação.
+O laboratório compartilha a LUT autoral entre os pacotes sintético e autoral. O pacote de recursos gráficos integrados e os detalhes de autoria, preparação e orçamento estão no [inventário do pacote autoral v1](HYBRID_AUTHORED_V1.md). A escolha estética depende da avaliação das exportações.
 
 ## Armazenamento e autoria
 
@@ -32,7 +32,7 @@ Os planos de papel são cinza em sRGB normalizado, opacos e sem perfil de cor ex
 
 ## Ciclo de vida e offline
 
-Cada contexto de processamento tem um cache de recursos decodificados, reaproveitado entre as etapas do laboratório daquela foto. O Worker da prévia termina ao remover ou trocar a foto. Uma renderização procedural libera os recursos híbridos no contexto ativo. O Worker de exportação mantém seu conjunto apenas pelo pedido e é encerrado ao final. O fallback usa o mesmo cache temporário no navegador. O decoder lê um arquivo por vez, extrai o plano e libera canvas e bitmap auxiliares.
+Cada contexto de processamento tem um cache de recursos decodificados, reaproveitado entre as etapas do laboratório daquela foto. O Worker da prévia termina ao remover ou trocar a foto. Uma renderização procedural libera os recursos híbridos no contexto ativo. A troca de pacote invalida os planos e a prévia autoral descarta seu cache de planos após cada preparação completa. O Worker de exportação mantém seu conjunto apenas pelo pedido e é encerrado ao final. O fallback usa o mesmo cache temporário no navegador. O decoder lê um arquivo por vez, extrai o plano e libera canvas e bitmap auxiliares.
 
 A medição de residência soma `byteLength` dos planos escalares, dos níveis reduzidos e das LUTs no cache. A estatística não inclui canvas, fotografia, memória temporária do decoder ou memória de execução interna do navegador. O total comprimido do pacote inclui os dois cubos e todos os arquivos distribuídos. Para estimar prévia e exportação simultâneas, somar os dois caches. O protótipo carrega a LUT de 33³ na interface. O cubo de 17³ está disponível para comparação técnica.
 

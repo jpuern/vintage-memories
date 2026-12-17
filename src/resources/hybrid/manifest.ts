@@ -1,4 +1,6 @@
 export const hybridPack = "vintage-hybrid-fixture-v1";
+export const authoredHybridPack = "vintage-hybrid-authored-v1";
+export type HybridPack = typeof hybridPack | typeof authoredHybridPack;
 export const compressedLimit = 2 * 1024 ** 2;
 export const residentLimit = 12 * 1024 ** 2;
 
@@ -40,3 +42,38 @@ export const hybridManifest = {
 export type ResourceId = keyof typeof hybridManifest;
 export type LutId = "lut17" | "lut33";
 export type PlaneId = Exclude<ResourceId, LutId>;
+
+export const authoredHybridManifest = {
+  lut17: hybridManifest.lut17,
+  lut33: hybridManifest.lut33,
+  paper: {
+    file: "paper/papel-neutro.webp",
+    width: 2048,
+    height: 2048,
+    channel: "red",
+  },
+  edges: {
+    file: "masks/abrasao-bordas.png",
+    width: 2048,
+    height: 512,
+    channel: "alpha",
+  },
+  corners: {
+    file: "masks/cantos-assimetricos.png",
+    width: 1024,
+    height: 1024,
+    channel: "alpha",
+  },
+  creases: {
+    file: "masks/vincos-rachaduras.png",
+    width: 1024,
+    height: 512,
+    channel: "alpha",
+  },
+  dust: {
+    file: "masks/poeira-imperfeicoes.png",
+    width: 512,
+    height: 512,
+    channel: "alpha",
+  },
+} as const;

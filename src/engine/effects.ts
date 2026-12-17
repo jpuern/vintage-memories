@@ -1,4 +1,8 @@
-import type { LutId, PlaneId } from "../resources/hybrid/manifest.ts";
+import type {
+  HybridPack,
+  LutId,
+  PlaneId,
+} from "../resources/hybrid/manifest.ts";
 import type { BlendMode } from "./blend-modes.ts";
 import type { Placement } from "./hybrid-sampling.ts";
 import type { Interpolation } from "./lut3d.ts";
@@ -78,6 +82,7 @@ export type Effect =
     };
 
 export interface Preset {
+  hybridPack?: HybridPack;
   id: string;
   name: string;
   description: string;

@@ -2,7 +2,10 @@ import type { Preset } from "../../engine/effects.ts";
 import { mipmaps, type SurfacePlane } from "../../engine/hybrid-sampling.ts";
 import { type Lut3D, readLut } from "../../engine/lut3d.ts";
 import {
+  authoredHybridManifest,
+  authoredHybridPack,
   compressedLimit,
+  type HybridPack,
   hybridManifest,
   hybridPack,
   type ResourceId,
@@ -74,12 +77,14 @@ export function createHybridCache(signal?: AbortSignal) {
   const decoded: Partial<Record<ResourceId, Lut3D | SurfacePlane>> = {};
   let compressedBytes = 0;
   let residentBytes = 0;
+  let activePack: HybridPack | undefined;
 
   const clear = () => {
     for (const id of Object.keys(hybridManifest) as ResourceId[])
       delete decoded[id];
     compressedBytes = 0;
     residentBytes = 0;
+    activePack = undefined;
   };
 
   return {
@@ -98,13 +103,20 @@ export function createHybridCache(signal?: AbortSignal) {
         return undefined;
       }
 
+      const pack = preset.hybridPack ?? hybridPack;
+      if (pack !== activePack) clear();
+      activePack = pack;
+      const manifest =
+        pack === authoredHybridPack ? authoredHybridManifest : hybridManifest;
+
       // The host serializes requests. Decode one resource at a time to release its RGBA scratch buffer.
       for (const id of ids) {
         if (decoded[id]) continue;
         signal?.throwIfAborted();
-        const item = hybridManifest[id];
+        const item = manifest[id];
+        const assetPack = "size" in item ? hybridPack : pack;
         const path = new URL(
-          `hybrid/${hybridPack}/${item.file}`,
+          `hybrid/${assetPack}/${item.file}`,
           new URL(import.meta.env.BASE_URL, location.origin),
         );
         const response = await fetch(path, { signal });

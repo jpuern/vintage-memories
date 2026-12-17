@@ -115,14 +115,20 @@ try {
       const { createHybridCache } = await import(
         "/src/resources/hybrid/cache.ts"
       );
-      const { hybridOptions } = await import("/src/engine/hybrid-options.ts");
+      const { authoredHybridOptions, hybridOptions } = await import(
+        "/src/engine/hybrid-options.ts"
+      );
       const cache = createHybridCache();
       await cache.load(hybridOptions[3]);
       const full = cache.totals();
       await cache.load(hybridOptions[2]);
       const reused = cache.totals();
+      await cache.load(authoredHybridOptions[3]);
+      const authored = cache.totals();
+      await cache.load(hybridOptions[3]);
+      const switchedBack = cache.totals();
       cache.clear();
-      return { full, reused, released: cache.totals() };
+      return { full, reused, authored, switchedBack, released: cache.totals() };
     });
     console.log({ browser: browser.version(), packaged, ...result });
   } finally {

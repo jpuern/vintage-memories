@@ -9,6 +9,8 @@ import { compileLut, readLut } from "../../src/engine/lut3d.ts";
 import { blendIntensity, compilePreset } from "../../src/engine/pipeline.ts";
 import { inspectPhoto } from "../../src/image/inspect-photo.ts";
 import {
+  authoredHybridManifest,
+  authoredHybridPack,
   compressedLimit,
   hybridManifest,
   hybridPack,
@@ -150,30 +152,39 @@ test("hybrid compartilha coordenadas por faixas, preserva alfa e aplica intensid
   assert.deepEqual(bands, pixels);
 });
 
-test("valida dimensões, canais e orçamento dos recursos realmente distribuídos", async () => {
-  const root = new URL(`../../public/hybrid/${hybridPack}/`, import.meta.url);
-  let bytes = 0;
-  for (const item of Object.values(hybridManifest)) {
-    const asset = await readFile(new URL(item.file, root));
-    bytes += asset.byteLength;
-    if ("size" in item) {
-      assert.equal(
-        readLut(Uint8Array.from(asset).buffer, item.size).size,
-        item.size,
+for (const [pack, manifest] of [
+  [hybridPack, hybridManifest],
+  [authoredHybridPack, authoredHybridManifest],
+] as const) {
+  test(`valida dimensões, canais e orçamento de ${pack}`, async () => {
+    let bytes = 0;
+    for (const item of Object.values(manifest)) {
+      const assetPack = "size" in item ? hybridPack : pack;
+      const root = new URL(
+        `../../public/hybrid/${assetPack}/`,
+        import.meta.url,
       );
-    } else {
-      const info = await inspectPhoto(new Blob([asset]));
-      assert.deepEqual(
-        [info.width, info.height, info.orientation],
-        [item.width, item.height, 1],
-      );
-      if (item.channel === "alpha") {
-        assert.equal(info.mime, "image/png");
-        assert.equal(asset[25], 6, "canal alfa explícito");
+      const asset = await readFile(new URL(item.file, root));
+      bytes += asset.byteLength;
+      if ("size" in item) {
+        assert.equal(
+          readLut(Uint8Array.from(asset).buffer, item.size).size,
+          item.size,
+        );
       } else {
-        assert.equal(info.mime, "image/webp");
+        const info = await inspectPhoto(new Blob([asset]));
+        assert.deepEqual(
+          [info.width, info.height, info.orientation],
+          [item.width, item.height, 1],
+        );
+        if (item.channel === "alpha") {
+          assert.equal(info.mime, "image/png");
+          assert.equal(asset[25], 6, "canal alfa explícito");
+        } else {
+          assert.equal(info.mime, "image/webp");
+        }
       }
     }
-  }
-  assert.ok(bytes <= compressedLimit);
-});
+    assert.ok(bytes <= compressedLimit);
+  });
+}

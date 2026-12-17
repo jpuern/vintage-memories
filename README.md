@@ -4,7 +4,7 @@ Editor de fotos vintage em português do Brasil, planejado como uma PWA de pági
 
 ## Estado do projeto
 
-A VM-04 entrega o salvamento local em JPEG e PNG na resolução original orientada. A fase de refinamento oferece Vintage Classic v1, Soft Vintage, Classic Amber e Antique Print em **Comparação experimental**. O v1 continua como padrão. O mesmo seletor tem um grupo Hybrid com estágios isolados e recursos sintéticos de avaliação. A escolha do Vintage Classic definitivo aguarda os recursos autorais e a avaliação das exportações.
+A VM-04 entrega o salvamento local em JPEG e PNG na resolução original orientada. A fase de refinamento oferece Vintage Classic v1, Soft Vintage, Classic Amber e Antique Print em **Comparação experimental**. O v1 continua como padrão. O mesmo seletor oferece dois grupos Hybrid, com recursos sintéticos e autorais, cada um com quatro estágios. A escolha do Vintage Classic definitivo aguarda a avaliação das exportações autorais.
 
 ## Executar localmente
 
@@ -55,6 +55,7 @@ Na Foundation, o sandbox negou a resolução DNS e o npm mostrou `ENOTFOUND`. O 
 - [Design e experiência](docs/DESIGN.md)
 - [Motor e catálogo de filtros](docs/FILTERS.md)
 - [Recursos do Vintage Classic Hybrid](docs/HYBRID_ASSETS.md)
+- [Inventário do pacote autoral e orçamento](docs/HYBRID_AUTHORED_V1.md)
 - [Comparação experimental do Vintage Classic](docs/VINTAGE_EVALUATION.md)
 - [Fases de desenvolvimento](docs/ROADMAP.md)
 - [Plano de testes e resultados por fase](docs/TEST_PLAN.md)

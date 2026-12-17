@@ -30,6 +30,12 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 | D20 | Worker dedicado, um Canvas integral e faixas de processamento. | Fecha o bitmap antes de filtrar e mantém pequenos buffers RGBA temporários. O fallback inclui pausas cooperativas e as falhas após início do Worker não disparam outra alocação integral. |
 | D21 | Snapshot de exportação, cancelamento por troca ou remoção e download por Blob. | A intensidade e o formato permanecem estáveis no pedido. Terminar o Worker e bloquear cliques concorrentes evita salvar uma foto obsoleta. A nova URL permanece disponível brevemente para download manual. |
 
+## Refinamento experimental do Vintage Classic
+
+- Manter o v1 como opção padrão com o mesmo identificador, parâmetros e seed. As três variantes são experimentais e compartilham a família procedural v2.
+- Aplicar split toning por luminância e cromaticidade, fibras em escalas mais finas e desgaste em segmentos retos com cantos assimétricos. Eles são efeitos novos, separados dos usados pelo v1.
+- Enviar a configuração escolhida ao mesmo Worker de prévia e exportação. Reutilizar a foto decodificada e manter só a renderização completa da variante corrente no cache de prévia.
+
 ## Riscos e oportunidades
 
 | Risco ou oportunidade | Impacto | Tratamento |

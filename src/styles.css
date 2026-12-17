@@ -308,6 +308,7 @@ button:focus-visible {
   font-size: 0.875rem;
 }
 
+.variation-field select,
 .export-format-field select {
   min-height: 2.75rem;
   padding: 0.4rem 0.6rem;
@@ -327,6 +328,7 @@ button:focus-visible {
   text-underline-offset: 0.22em;
 }
 
+.variation-field select:focus-visible,
 .export-format-field select:focus-visible,
 #export-download a:focus-visible {
   outline: 2px solid var(--accent);
@@ -336,4 +338,13 @@ button:focus-visible {
 #save-photo:disabled {
   opacity: 0.63;
   cursor: default;
+}
+
+.variation-field {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  font-size: 0.875rem;
 }

@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 implementada e entregue para aprovação.** A próxima tarefa de implementação aguarda a aprovação da VM-04. Dependências indicam os pré-requisitos mínimos.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** Refinamento Vintage Classic v2 disponível para avaliação. VM-05 aguarda a decisão sobre a variante. Dependências indicam os pré-requisitos mínimos.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -16,6 +16,8 @@ P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de 
 | VM-10 | 5 / P0 | Executar regressão ponta a ponta e finalizar documentação. Depende de VM-07, VM-08 e VM-09. | Resultados e lacunas constam no plano de testes. README explica executar, testar, instalar e usar offline. Preparação para publicação concluída no ambiente local. |
 
 ## Refinamento visual do Vintage Classic após a VM-04
+
+A entrega experimental inclui o v1 e três variantes com comparação e exportação. A validação visual das fotos exportadas e a escolha do v2 estão pendentes. [Parâmetros e diferenças](VINTAGE_EVALUATION.md)
 
 - Reduzir a tendência amarelada ou esverdeada e explorar tonalidades mais quentes e âmbar.
 - Refinar o contraste mantendo detalhes nas sombras e nos realces.

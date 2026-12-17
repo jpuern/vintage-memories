@@ -1,3 +1,4 @@
+import type { Preset } from "../engine/effects";
 import {
   createVintageSession,
   type PreviewSource,
@@ -68,7 +69,7 @@ export function createVintageRenderer(photo: ImportedPhoto) {
   }
 
   return {
-    async render(intensity: number): Promise<ImageData> {
+    async render(intensity: number, preset: Preset): Promise<ImageData> {
       cancellation.signal.throwIfAborted();
       let pixels: Uint8ClampedArray<ArrayBuffer> | undefined;
       const active = worker;
@@ -79,6 +80,7 @@ export function createVintageRenderer(photo: ImportedPhoto) {
             active.postMessage({
               kind: "render",
               intensity,
+              preset,
             } satisfies WorkerRequest);
           });
         } catch (error) {
@@ -90,6 +92,7 @@ export function createVintageRenderer(photo: ImportedPhoto) {
         fallback ??= createVintageSession(readSource());
         pixels = await fallback.renderCooperatively(
           intensity,
+          preset,
           cancellation.signal,
         );
       }

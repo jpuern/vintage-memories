@@ -1,5 +1,6 @@
 import type { Preset } from "../engine/effects";
 import { vintageClassic } from "../engine/vintage-classic";
+import { vintageOptions } from "../engine/vintage-variations";
 import { type ImportedPhoto, releasePreview } from "../image/preview";
 import { createVintageRenderer } from "../image/vintage-renderer";
 
@@ -23,6 +24,8 @@ export function initializeVintageControls(
     document.querySelector<HTMLButtonElement>("#view-original");
   const vintageButton =
     document.querySelector<HTMLButtonElement>("#view-vintage");
+  const variation =
+    document.querySelector<HTMLSelectElement>("#vintage-variation");
   const slider = document.querySelector<HTMLInputElement>("#vintage-intensity");
   const value = document.querySelector("#intensity-value");
   const reset = document.querySelector<HTMLButtonElement>("#reset-intensity");
@@ -32,6 +35,7 @@ export function initializeVintageControls(
     !controls ||
     !originalButton ||
     !vintageButton ||
+    !variation ||
     !slider ||
     !value ||
     !reset ||
@@ -40,6 +44,15 @@ export function initializeVintageControls(
     throw new Error("Controles do filtro indisponíveis.");
   }
 
+  for (const option of vintageOptions) {
+    variation.add(
+      new Option(
+        option === vintageClassic ? "Vintage Classic v1" : option.name,
+        option.id,
+      ),
+    );
+  }
+  let preset = vintageClassic;
   const defaults = vintageClassic.intensity;
   slider.min = String(defaults.min);
   slider.max = String(defaults.max);
@@ -54,8 +67,9 @@ export function initializeVintageControls(
     slider.setAttribute("aria-valuetext", `${intensity}%`);
     value.textContent = `${intensity}%`;
 
+    vintageButton.textContent = preset.name;
     onReady(
-      vintageClassic,
+      preset,
       current && (intensity === 0 || current.renderedAmount === intensity)
         ? intensity
         : undefined,
@@ -107,10 +121,11 @@ export function initializeVintageControls(
     }
     const revision = source.revision;
     const amount = intensity;
+    const appearance = preset;
     source.rendering = true;
 
     try {
-      const pixels = await source.renderer.render(amount);
+      const pixels = await source.renderer.render(amount, appearance);
       if (current !== source || revision !== source.revision) {
         return;
       }
@@ -122,7 +137,7 @@ export function initializeVintageControls(
       source.renderedAmount = amount;
       source.filtered.setAttribute(
         "aria-label",
-        `Prévia Vintage Classic, intensidade ${amount}%`,
+        `Prévia ${appearance.name}, intensidade ${amount}%`,
       );
     } catch {
       if (current === source && revision === source.revision) {
@@ -156,6 +171,13 @@ export function initializeVintageControls(
   vintageButton.addEventListener("click", () => {
     view = "vintage";
     refresh();
+  });
+  variation.addEventListener("change", () => {
+    const next = vintageOptions.find(({ id }) => id === variation.value);
+    if (!next || next === preset) return;
+    preset = next;
+    if (current) current.renderedAmount = undefined;
+    updateIntensity(intensity);
   });
   slider.addEventListener("input", () => updateIntensity(slider.valueAsNumber));
   reset.addEventListener("click", () => updateIntensity(defaults.default));

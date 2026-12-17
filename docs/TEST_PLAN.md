@@ -126,3 +126,20 @@ Os testes leram os bytes dos arquivos efetivamente baixados. Cobriram JPEG e PNG
 | 24 MP | PNG | 8630 | 9141 | 15594 | 145,5 |
 
 Os tempos são medianas das duas medições por cenário. Os tamanhos são das primeiras saídas geradas por cenário. O pico de memória é o maior das duas amostragens. O teto de alocação, a estabilidade e o destino de download em Android e iOS reais permanecem na matriz da VM-08. As diferenças inevitáveis no detalhe fino entre prévia e exportação estão registradas em [FILTERS.md](FILTERS.md).
+
+## Refinamento experimental do Vintage Classic
+
+Lint, typecheck e build passaram. A suíte final teve 37 testes unitários e 22 E2E. Os 22 E2E passaram tanto no Chrome quanto no Edge.
+
+O teste E2E alterna as quatro opções na mesma foto e a 67%, confere a intensidade em cada versão, compara o PNG exportado da variante selecionada com os pixels da prévia e verifica troca rápida e 0%. Os testes unitários verificam contraste e gradação, textura e desgaste isolados, bordas com trechos intactos e cantos assimétricos, determinismo, alfa e renderização por faixas. A comparação sintética inspecionada usa uma natureza-morta criada em Canvas, com amostras cromáticas e dois recortes de canto por versão, a 85%.
+
+O benchmark `npm run bench:variations` processou o mesmo JPEG sintético de 12 MP duas vezes por versão, com exportação JPEG a 85% e ajuste subsequente de prévia de 85% a 52%. Windows, Intel Core i7-8750H, 16 GiB, Chrome headless 159.0.8154.60 e Node 22.13.0. A prévia inclui importação. A exportação total inclui decodificação, processamento e codificação até receber o Blob.
+
+| Versão | Importação até prévia (ms) | Ajuste (ms) | Efeito na exportação (ms) | Exportação total (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Vintage Classic v1 | 742 | 33 | 4429 | 4638 |
+| Soft Vintage | 557 | 34 | 4770 | 4958 |
+| Classic Amber | 543 | 36 | 4450 | 4642 |
+| Antique Print | 547 | 42 | 4478 | 4675 |
+
+Na amostra, Soft Vintage acrescentou 320 ms ao total de exportação em relação ao v1. Classic Amber e Antique Print ficaram dentro de 37 ms do v1. São médias de duas repetições em desktop. A validação visual com as fotografias exportadas e o desempenho móvel continuam pendentes.

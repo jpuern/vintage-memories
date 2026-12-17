@@ -12,12 +12,20 @@ import { effectSeed } from "./fields.ts";
 import { compileGrain, compileVignette } from "./film.ts";
 import { compileMarks } from "./marks.ts";
 import { compileBorders, compilePaper } from "./paper.ts";
+import { compileFibers, compilePrintWear } from "./print-surface.ts";
 import { normalizedPixelCenter } from "./sampling.ts";
+import { compileSplitTone } from "./split-tone.ts";
 
 function compileEffect(effect: Effect, context: EffectContext): PixelEffect {
   switch (effect.kind) {
     case "tone":
       return compileTone(effect);
+    case "split-tone":
+      return compileSplitTone(effect);
+    case "fibers":
+      return compileFibers(effect, context);
+    case "print-wear":
+      return compilePrintWear(effect, context);
     case "grain":
       return compileGrain(effect, context);
     case "vignette":
@@ -51,7 +59,10 @@ export function compilePreset(
   const operations = preset.effects.map((effect) =>
     compileEffect(effect, {
       seed: effectSeed(
-        effectSeed(seed, `${preset.id}:${preset.version}`),
+        effectSeed(
+          seed,
+          preset.patternFamily ?? `${preset.id}:${preset.version}`,
+        ),
         effect.kind,
       ),
       spanX: original.width / longest,

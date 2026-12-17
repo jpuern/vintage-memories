@@ -1,3 +1,5 @@
+import type { SplitToneParameters } from "./split-tone.ts";
+
 export type Rgb = [number, number, number];
 export type PixelEffect = (pixel: Rgb, u: number, v: number) => void;
 
@@ -37,6 +39,17 @@ export interface MarkParameters {
 
 export type Effect =
   | ({ kind: "tone" } & ToneParameters)
+  | ({ kind: "split-tone" } & SplitToneParameters)
+  | { kind: "fibers"; strength: number; scale: number }
+  | {
+      kind: "print-wear";
+      width: number;
+      cornerRadius: number;
+      chips: number;
+      opacity: number;
+      folds: number;
+      tint: Rgb;
+    }
   | { kind: "grain"; strength: number; scale: number; variation: number }
   | { kind: "vignette"; start: number; strength: number; warmBias: number }
   | { kind: "paper"; strength: number; scale: number; warmth: number }
@@ -55,6 +68,7 @@ export interface Preset {
   name: string;
   description: string;
   version: number;
+  patternFamily?: string;
   intensity: { min: number; max: number; default: number; step: number };
   effects: readonly Effect[];
 }

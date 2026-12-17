@@ -1,3 +1,4 @@
+import type { Preset } from "../engine/effects.ts";
 import {
   createVintageSession,
   type PreviewSource,
@@ -5,7 +6,7 @@ import {
 
 export type WorkerRequest =
   | { kind: "source"; source: PreviewSource }
-  | { kind: "render"; intensity: number };
+  | { kind: "render"; intensity: number; preset: Preset };
 export type WorkerResult =
   { pixels: Uint8ClampedArray<ArrayBuffer> } | { error: true };
 
@@ -26,7 +27,7 @@ port.onmessage = ({ data }) => {
     if (!session) {
       throw new Error("A prévia ainda não tem uma foto.");
     }
-    const pixels = session.render(data.intensity);
+    const pixels = session.render(data.intensity, data.preset);
     port.postMessage({ pixels }, [pixels.buffer]);
   } catch {
     port.postMessage({ error: true });

@@ -1,6 +1,5 @@
-import type { Frame } from "./effects.ts";
+import type { Frame, Preset } from "./effects.ts";
 import { blendIntensity, compilePreset } from "./pipeline.ts";
-import { vintageClassic } from "./vintage-classic.ts";
 
 export interface PreviewSource {
   pixels: Uint8ClampedArray<ArrayBuffer>;
@@ -16,13 +15,15 @@ export function createVintageSession({
   seed,
 }: PreviewSource) {
   let full: Uint8ClampedArray<ArrayBuffer> | undefined;
-  let prepared = false;
+  let prepared: string | undefined;
+  const identity = (preset: Preset) => `${preset.id}:${preset.version}`;
 
-  const prepare = (signal?: AbortSignal) => {
+  const prepare = (preset: Preset, signal?: AbortSignal) => {
     signal?.throwIfAborted();
     const output = new Uint8ClampedArray(pixels.length);
+    prepared = undefined;
     full = output;
-    const renderRows = compilePreset(vintageClassic, seed, frame, original);
+    const renderRows = compilePreset(preset, seed, frame, original);
     const stride = frame.width * 4;
     return (first: number, end: number) =>
       renderRows(
@@ -39,19 +40,23 @@ export function createVintageSession({
   };
 
   return {
-    render(intensity: number) {
-      if (intensity > 0 && !prepared) {
-        prepare()(0, frame.height);
-        prepared = true;
+    render(intensity: number, preset: Preset) {
+      if (intensity > 0 && prepared !== identity(preset)) {
+        prepare(preset)(0, frame.height);
+        prepared = identity(preset);
       }
       return blend(intensity);
     },
 
-    async renderCooperatively(intensity: number, signal: AbortSignal) {
+    async renderCooperatively(
+      intensity: number,
+      preset: Preset,
+      signal: AbortSignal,
+    ) {
       const pause = () =>
         new Promise<void>((resolve) => setTimeout(resolve, 0));
-      if (intensity > 0 && !prepared) {
-        const renderRows = prepare(signal);
+      if (intensity > 0 && prepared !== identity(preset)) {
+        const renderRows = prepare(preset, signal);
         // Limit work by pixel count so tall and wide photos both yield between rows.
         const rows = Math.max(1, Math.floor(21_000 / frame.width));
         for (let row = 0; row < frame.height; row += rows) {
@@ -59,7 +64,7 @@ export function createVintageSession({
           renderRows(row, Math.min(row + rows, frame.height));
           await pause();
         }
-        prepared = true;
+        prepared = identity(preset);
       }
       signal.throwIfAborted();
       return blend(intensity);

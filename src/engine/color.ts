@@ -7,7 +7,7 @@ import {
   type ToneParameters,
 } from "./effects.ts";
 
-function toneLookup(parameters: ToneParameters): Float32Array {
+export function toneLookup(parameters: ToneParameters): Float32Array {
   const size = 1024;
   const lookup = new Float32Array(size + 1);
   let segment = 0;

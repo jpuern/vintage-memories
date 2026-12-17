@@ -1,5 +1,7 @@
 # Motor e estilos fotográficos
 
+As três variantes v2 e o v1 coexistem na comparação. A análise das três referências, os parâmetros comparativos e o fluxo de avaliação estão em [Avaliação experimental](VINTAGE_EVALUATION.md).
+
 ## Leitura das referências do Vintage Classic
 
 As duas imagens anexadas foram usadas como referência visual privada. A comparação foi feita pela aparência geral da impressão, com atenção às superfícies neutras, às áreas de cor e às marcas físicas. As fotos pessoais ficaram fora do repositório, dos testes e do build.

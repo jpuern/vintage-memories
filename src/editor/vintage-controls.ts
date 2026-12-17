@@ -1,4 +1,5 @@
 import type { Preset } from "../engine/effects";
+import { hybridOptions } from "../engine/hybrid-options";
 import { vintageClassic } from "../engine/vintage-classic";
 import { vintageOptions } from "../engine/vintage-variations";
 import { type ImportedPhoto, releasePreview } from "../image/preview";
@@ -52,6 +53,11 @@ export function initializeVintageControls(
       ),
     );
   }
+  const laboratory = document.createElement("optgroup");
+  laboratory.label = "Hybrid · recursos sintéticos";
+  for (const option of hybridOptions)
+    laboratory.append(new Option(option.name, option.id));
+  variation.add(laboratory);
   let preset = vintageClassic;
   const defaults = vintageClassic.intensity;
   slider.min = String(defaults.min);
@@ -86,7 +92,9 @@ export function initializeVintageControls(
     current.original.hidden = showFiltered;
     current.filtered.hidden = !showFiltered;
     status.textContent = current.failed
-      ? "Não foi possível aplicar o efeito. Ajuste a intensidade para tentar novamente."
+      ? preset.id.startsWith("hybrid-")
+        ? "O pacote experimental não pôde ser carregado. Tente novamente ou selecione uma versão procedural."
+        : "Não foi possível aplicar o efeito. Ajuste a intensidade para tentar novamente."
       : view === "vintage" &&
           intensity > 0 &&
           current.renderedAmount !== intensity
@@ -173,7 +181,9 @@ export function initializeVintageControls(
     refresh();
   });
   variation.addEventListener("change", () => {
-    const next = vintageOptions.find(({ id }) => id === variation.value);
+    const next = [...vintageOptions, ...hybridOptions].find(
+      ({ id }) => id === variation.value,
+    );
     if (!next || next === preset) return;
     preset = next;
     if (current) current.renderedAmount = undefined;

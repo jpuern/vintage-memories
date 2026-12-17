@@ -143,3 +143,24 @@ O benchmark `npm run bench:variations` processou o mesmo JPEG sintético de 12 M
 | Antique Print | 547 | 42 | 4478 | 4675 |
 
 Na amostra, Soft Vintage acrescentou 320 ms ao total de exportação em relação ao v1. Classic Amber e Antique Print ficaram dentro de 37 ms do v1. São médias de duas repetições em desktop. A validação visual com as fotografias exportadas e o desempenho móvel continuam pendentes.
+
+## Infraestrutura do Vintage Classic Hybrid
+
+Lint, typecheck e build passaram. Os 24 testes E2E passaram no Chrome e no Edge. Os 43 testes unitários passaram, incluindo dimensões, canais e orçamento dos arquivos distribuídos.
+
+O laboratório permite comparar a imagem original e quatro estágios. O E2E confirma diferenças entre os estágios, igualdade entre a prévia e o PNG exportado na mesma resolução e reabertura, importação e exportação híbridas sem rede após o primeiro cache. Testes unitários cobrem validação binária e ordem dos eixos da LUT, interpolação em cubos não lineares, modos de mesclagem, cobertura de máscaras, amostragem física nos dois eixos, determinismo por faixas, alfa e intensidade zero.
+
+Benchmark com `npm run bench:hybrid`. A parte de LUT mediu a mediana de sete repetições de 400 mil pixels após uma passagem de aquecimento, no Node 22.13.0 em Windows desktop com Intel Core i7-8750H e 16 GiB. O erro é a distância absoluta à transformação autoral, em códigos RGB de 8 bits, numa grade independente de 52³ entradas. O peso refere-se ao binário e à sua tabela RGB16 decodificada. Isso mede a interpolação em isolamento. Tempos completos de processamento e extração de texturas não estão nessa tabela.
+
+| Cubo | Interpolação | RGB16 (KiB) | Mediana (ms) | Erro médio | Erro máximo |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 17³ | Trilinear | 28,79 | 26,13 | 0,103 | 2,149 |
+| 17³ | Tetraédrica | 28,79 | 27,52 | 0,092 | 2,295 |
+| 33³ | Trilinear | 210,57 | 48,92 | 0,028 | 1,150 |
+| 33³ | Tetraédrica | 210,57 | 38,24 | 0,024 | 1,197 |
+
+Na inspeção da prancha sintética, as amostras de tons escuros, pele, creme e rosa arredondaram para os mesmos valores nos quatro casos. Verde-água variou um nível por canal entre 17³ trilinear e as outras opções. Na grade mais ampla, 33³ tetraédrica teve o menor erro médio e foi mais rápida do que 33³ trilinear nesta execução. 33³ trilinear apresentou o menor erro máximo. A configuração inicial do laboratório usa 33³ tetraédrica; 17³ permanece uma opção de menor peso para avaliar com as máscaras definitivas.
+
+No Chrome 159, o pacote completo com os dois cubos ocupou **885.145 bytes (0,84 MiB)**. A composição completa carregou **855.667 bytes comprimidos** e reteve **2.334.619 bytes (2,23 MiB)** em LUT, planos escalares e níveis reduzidos. Mudar para o estágio papel reutilizou esse conjunto, e o descarte reduziu a contagem a zero. Dois contextos equivalentes simultâneos somariam cerca de **4,45 MiB** nessas estruturas. A contagem de buffers não mede bitmap, canvas, decodificação temporária ou memória total do navegador. Os recursos definitivos terão nova medição.
+
+A preparação autoral foi exercitada a partir de fixtures locais. Produziu um atlas de cantos de 1024 × 1024 RGBA e 47.944 bytes e um WebP opaco de papel de 2048 × 2048 e 1.579.662 bytes. Esses derivados serviram para verificar o utilitário e ficaram fora do pacote. O funcionamento e o orçamento devem ser reavaliados em celulares reais e com os materiais definitivos.

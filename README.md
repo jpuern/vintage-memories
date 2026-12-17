@@ -4,7 +4,7 @@ Editor de fotos vintage em português do Brasil, planejado como uma PWA de pági
 
 ## Estado do projeto
 
-A VM-04 entrega o salvamento local em JPEG e PNG na resolução original orientada. A fase de refinamento oferece Vintage Classic v1, Soft Vintage, Classic Amber e Antique Print em **Comparação experimental**. O v1 continua como padrão. A escolha do v2 aguarda avaliação visual.
+A VM-04 entrega o salvamento local em JPEG e PNG na resolução original orientada. A fase de refinamento oferece Vintage Classic v1, Soft Vintage, Classic Amber e Antique Print em **Comparação experimental**. O v1 continua como padrão. O mesmo seletor tem um grupo Hybrid com estágios isolados e recursos sintéticos de avaliação. A escolha do Vintage Classic definitivo aguarda os recursos autorais e a avaliação das exportações.
 
 ## Executar localmente
 
@@ -39,7 +39,7 @@ Remove-Item Env:PLAYWRIGHT_CHANNEL
 
 `npm run format` formata os arquivos de código e configuração. O lockfile é gerado pelo npm.
 
-Para repetir as medições de importação e prévia em desktop, configure o mesmo canal de navegador e execute `npm run bench:preview` com a porta local 5173 livre. O script gera as imagens sintéticas no dispositivo. Para comparar as versões a 12 MP, use `npm run bench:variations`. Para medir a prévia vintage, use `npm run bench:vintage` com a mesma configuração. Execute `npm run bench:export` para medir processamento, tempo total, tamanho dos arquivos e memória observável da exportação sintética.
+Para repetir as medições de importação e prévia em desktop, configure o mesmo canal de navegador e execute `npm run bench:preview` com a porta local 5173 livre. O script gera as imagens sintéticas no dispositivo. Para comparar as versões a 12 MP, use `npm run bench:variations`. Para medir a prévia vintage, use `npm run bench:vintage` com a mesma configuração. Execute `npm run bench:export` para medir a exportação sintética e `npm run bench:hybrid` para comparar LUTs e conferir o orçamento gráfico.
 
 O aplicativo tem zero dependências de produção. As dependências de desenvolvimento são Vite, TypeScript, tipos do Node.js, Biome e Playwright Test. [Registro de decisões e versões](docs/DECISIONS.md)
 
@@ -54,6 +54,7 @@ Na Foundation, o sandbox negou a resolução DNS e o npm mostrou `ENOTFOUND`. O 
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Design e experiência](docs/DESIGN.md)
 - [Motor e catálogo de filtros](docs/FILTERS.md)
+- [Recursos do Vintage Classic Hybrid](docs/HYBRID_ASSETS.md)
 - [Comparação experimental do Vintage Classic](docs/VINTAGE_EVALUATION.md)
 - [Fases de desenvolvimento](docs/ROADMAP.md)
 - [Plano de testes e resultados por fase](docs/TEST_PLAN.md)

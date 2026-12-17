@@ -3,6 +3,7 @@ import {
   createVintageSession,
   type PreviewSource,
 } from "../engine/vintage-preview";
+import { createHybridCache } from "../resources/hybrid/cache";
 import type { WorkerRequest, WorkerResult } from "../worker/vintage.worker";
 import type { ImportedPhoto } from "./preview";
 
@@ -17,6 +18,7 @@ export function createVintageRenderer(photo: ImportedPhoto) {
         reject(error: unknown): void;
       }
     | undefined;
+  const resources = createHybridCache(cancellation.signal);
   let fallback: ReturnType<typeof createVintageSession> | undefined;
 
   function readSource(): PreviewSource {
@@ -94,6 +96,7 @@ export function createVintageRenderer(photo: ImportedPhoto) {
           intensity,
           preset,
           cancellation.signal,
+          await resources.load(preset),
         );
       }
       return new ImageData(pixels, frame.width, frame.height);
@@ -102,6 +105,7 @@ export function createVintageRenderer(photo: ImportedPhoto) {
     dispose(): void {
       cancellation.abort();
       closeWorker(cancellation.signal.reason);
+      resources.clear();
       fallback = undefined;
     },
   };

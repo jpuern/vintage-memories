@@ -1,3 +1,4 @@
+import type { HybridResources } from "../resources/hybrid/cache.ts";
 import { compileTone } from "./color.ts";
 import {
   type Effect,
@@ -10,14 +11,32 @@ import {
 } from "./effects.ts";
 import { effectSeed } from "./fields.ts";
 import { compileGrain, compileVignette } from "./film.ts";
+import { compileOverlay } from "./hybrid.ts";
+import { compileLut } from "./lut3d.ts";
 import { compileMarks } from "./marks.ts";
 import { compileBorders, compilePaper } from "./paper.ts";
 import { compileFibers, compilePrintWear } from "./print-surface.ts";
 import { normalizedPixelCenter } from "./sampling.ts";
 import { compileSplitTone } from "./split-tone.ts";
 
-function compileEffect(effect: Effect, context: EffectContext): PixelEffect {
+function compileEffect(
+  effect: Effect,
+  context: EffectContext,
+  resources?: HybridResources,
+): PixelEffect {
   switch (effect.kind) {
+    case "lut3d": {
+      const resource = resources?.[effect.resource];
+      if (!resource || !("values" in resource))
+        throw new Error("LUT híbrida ausente.");
+      return compileLut(resource, effect.interpolation);
+    }
+    case "surface-overlay": {
+      const resource = resources?.[effect.resource];
+      if (!resource || !("data" in resource))
+        throw new Error("Máscara híbrida ausente.");
+      return compileOverlay(effect, context, resource);
+    }
     case "tone":
       return compileTone(effect);
     case "split-tone":
@@ -46,6 +65,7 @@ export function compilePreset(
   seed: number,
   frame: Frame,
   original: Frame = frame,
+  resources?: HybridResources,
 ) {
   const longest = Math.max(original.width, original.height);
   const { width, height } = frame;
@@ -57,18 +77,22 @@ export function compilePreset(
     throw new RangeError("Dimensões inválidas para processar a foto.");
   }
   const operations = preset.effects.map((effect) =>
-    compileEffect(effect, {
-      seed: effectSeed(
-        effectSeed(
-          seed,
-          preset.patternFamily ?? `${preset.id}:${preset.version}`,
+    compileEffect(
+      effect,
+      {
+        seed: effectSeed(
+          effectSeed(
+            seed,
+            preset.patternFamily ?? `${preset.id}:${preset.version}`,
+          ),
+          effect.kind,
         ),
-        effect.kind,
-      ),
-      spanX: original.width / longest,
-      spanY: original.height / longest,
-      samplingEdge: Math.max(width, height),
-    }),
+        spanX: original.width / longest,
+        spanY: original.height / longest,
+        samplingEdge: Math.max(width, height),
+      },
+      resources,
+    ),
   );
 
   const columns = Float64Array.from({ length: width }, (_, column) =>

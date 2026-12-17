@@ -30,6 +30,12 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 | D20 | Worker dedicado, um Canvas integral e faixas de processamento. | Fecha o bitmap antes de filtrar e mantém pequenos buffers RGBA temporários. O fallback inclui pausas cooperativas e as falhas após início do Worker não disparam outra alocação integral. |
 | D21 | Snapshot de exportação, cancelamento por troca ou remoção e download por Blob. | A intensidade e o formato permanecem estáveis no pedido. Terminar o Worker e bloquear cliques concorrentes evita salvar uma foto obsoleta. A nova URL permanece disponível brevemente para download manual. |
 
+## Infraestrutura do Vintage Classic Hybrid
+
+- Usar cubos RGB16 sRGB autorais, validados pelo tamanho exato do binário. A interface usa 33³ tetraédrica inicialmente. Manter as duas resoluções e interpolações disponíveis para comparação.
+- Amostrar planos de papel e máscaras em coordenadas do lado menor, com níveis pré-filtrados para papel e isolamento das células do atlas. Preservar alfa e o mesmo contrato no pipeline de prévia e exportação.
+- Distribuir o pacote sintético versionado no mesmo domínio e preparar o cache offline de produção como unidade. A instalação completa de PWA e a validação móvel permanecem previstas para a fase correspondente.
+
 ## Refinamento experimental do Vintage Classic
 
 - Manter o v1 como opção padrão com o mesmo identificador, parâmetros e seed. As três variantes são experimentais e compartilham a família procedural v2.

@@ -1,3 +1,7 @@
+import type { LutId, PlaneId } from "../resources/hybrid/manifest.ts";
+import type { BlendMode } from "./blend-modes.ts";
+import type { Placement } from "./hybrid-sampling.ts";
+import type { Interpolation } from "./lut3d.ts";
 import type { SplitToneParameters } from "./split-tone.ts";
 
 export type Rgb = [number, number, number];
@@ -38,6 +42,16 @@ export interface MarkParameters {
 }
 
 export type Effect =
+  | { kind: "lut3d"; resource: LutId; interpolation: Interpolation }
+  | {
+      kind: "surface-overlay";
+      resource: PlaneId;
+      placement: Placement;
+      mode: BlendMode;
+      tint: Rgb;
+      opacity: number;
+      creaseLight?: boolean;
+    }
   | ({ kind: "tone" } & ToneParameters)
   | ({ kind: "split-tone" } & SplitToneParameters)
   | { kind: "fibers"; strength: number; scale: number }

@@ -41,6 +41,8 @@ Usar o arquivo selecionado apenas no processamento local, sem requisições de u
 
 ## Persistência e PWA
 
+O laboratório híbrido acrescenta recursos estáticos versionados, LUT e máscaras ao compilador comum. Cada Worker carrega os planos exigidos, reutiliza-os na sessão e libera-os quando termina. O fallback usa as mesmas operações. A geração de produção já inclui cache versionado do shell e dos recursos híbridos; a instalação e a matriz de dispositivos continuam na fase de PWA. [Contrato dos recursos](HYBRID_ASSETS.md)
+
 - Usar uma chave versionada no LocalStorage para o estilo. Tratar indisponibilidade, valor malformado e ID desconhecido. Nenhuma foto, miniatura ou histórico de importação é gravado.
 - Registrar o service worker no build de produção, em HTTPS ou localhost. Gerar no build uma lista versionada dos recursos estáticos obrigatórios, incluindo o worker de imagem, seus chunks, CSS, ícones e o manifesto.
 - Precarregar o conjunto de recursos como unidade. Se faltar um arquivo obrigatório, a nova versão não é ativada. Atualizar o shell de forma consistente, evitando misturar arquivos de builds e evitando recarregar uma edição em andamento.

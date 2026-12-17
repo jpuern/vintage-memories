@@ -1,5 +1,6 @@
 import type { Preset } from "../engine/effects.ts";
 import { blendIntensity, compilePreset } from "../engine/pipeline.ts";
+import { createHybridCache } from "../resources/hybrid/cache.ts";
 import { drawPhoto, orientSize } from "./draw-photo.ts";
 import { type ExportFormat, jpegBackground } from "./export-settings.ts";
 import type { InspectedPhoto } from "./inspect-photo.ts";
@@ -45,8 +46,10 @@ export async function renderExport(
     { width: photo.width, height: photo.height },
     photo.orientation,
   );
+  const cache = createHybridCache(signal);
   let surface: ExportSurface | undefined;
   try {
+    const resources = intensity > 0 ? await cache.load(preset) : undefined;
     const decoded = await decode();
     try {
       signal?.throwIfAborted();
@@ -59,7 +62,7 @@ export async function renderExport(
     report("processing");
     const { context } = surface;
     if (intensity > 0) {
-      const renderRows = compilePreset(preset, seed, frame);
+      const renderRows = compilePreset(preset, seed, frame, frame, resources);
       // Limit workspace by pixel count. The main-thread fallback yields more frequently.
       const rows = Math.max(
         1,
@@ -111,6 +114,7 @@ export async function renderExport(
     }
     return blob;
   } finally {
+    cache.clear();
     surface?.release();
   }
 }

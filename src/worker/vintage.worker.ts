@@ -3,6 +3,7 @@ import {
   createVintageSession,
   type PreviewSource,
 } from "../engine/vintage-preview.ts";
+import { createHybridCache } from "../resources/hybrid/cache.ts";
 
 export type WorkerRequest =
   | { kind: "source"; source: PreviewSource }
@@ -18,16 +19,23 @@ const port = self as unknown as {
 
 let session: ReturnType<typeof createVintageSession> | undefined;
 
-port.onmessage = ({ data }) => {
+const resources = createHybridCache();
+
+port.onmessage = async ({ data }) => {
   try {
     if (data.kind === "source") {
+      resources.clear();
       session = createVintageSession(data.source);
       return;
     }
     if (!session) {
       throw new Error("A prévia ainda não tem uma foto.");
     }
-    const pixels = session.render(data.intensity, data.preset);
+    const pixels = session.render(
+      data.intensity,
+      data.preset,
+      await resources.load(data.preset),
+    );
     port.postMessage({ pixels }, [pixels.buffer]);
   } catch {
     port.postMessage({ error: true });

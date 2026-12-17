@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** Refinamento Vintage Classic v2 disponível para avaliação. VM-05 aguarda a decisão sobre a variante. Dependências indicam os pré-requisitos mínimos.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** A avaliação concluiu sem escolha definitiva. A arquitetura híbrida foi aprovada. A infraestrutura experimental está implementada e aguarda os recursos definitivos e a avaliação visual. VM-05 permanece planejada para depois da avaliação estética do híbrido. Dependências indicam os pré-requisitos mínimos.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -17,7 +17,9 @@ P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de 
 
 ## Refinamento visual do Vintage Classic após a VM-04
 
-A entrega experimental inclui o v1 e três variantes com comparação e exportação. A validação visual das fotos exportadas e a escolha do v2 estão pendentes. [Parâmetros e diferenças](VINTAGE_EVALUATION.md)
+A [arquitetura híbrida](VINTAGE_HYBRID_PROPOSAL.md) está aprovada. O laboratório foi implementado com fixtures. A próxima etapa é produzir, preparar e avaliar os [recursos autorais definitivos](HYBRID_ASSETS.md). O v1 e as três variantes seguem como referências de comparação.
+
+A entrega experimental inclui o v1 e três variantes com comparação e exportação. A avaliação visual das quatro versões foi concluída sem aprovação. A próxima validação usará o protótipo híbrido, após aprovação do plano. [Parâmetros e diferenças](VINTAGE_EVALUATION.md)
 
 - Reduzir a tendência amarelada ou esverdeada e explorar tonalidades mais quentes e âmbar.
 - Refinar o contraste mantendo detalhes nas sombras e nos realces.

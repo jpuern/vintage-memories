@@ -1,3 +1,4 @@
+import type { HybridResources } from "../resources/hybrid/cache.ts";
 import type { Frame, Preset } from "./effects.ts";
 import { blendIntensity, compilePreset } from "./pipeline.ts";
 
@@ -18,12 +19,16 @@ export function createVintageSession({
   let prepared: string | undefined;
   const identity = (preset: Preset) => `${preset.id}:${preset.version}`;
 
-  const prepare = (preset: Preset, signal?: AbortSignal) => {
+  const prepare = (
+    preset: Preset,
+    resources?: HybridResources,
+    signal?: AbortSignal,
+  ) => {
     signal?.throwIfAborted();
     const output = new Uint8ClampedArray(pixels.length);
     prepared = undefined;
     full = output;
-    const renderRows = compilePreset(preset, seed, frame, original);
+    const renderRows = compilePreset(preset, seed, frame, original, resources);
     const stride = frame.width * 4;
     return (first: number, end: number) =>
       renderRows(
@@ -40,9 +45,9 @@ export function createVintageSession({
   };
 
   return {
-    render(intensity: number, preset: Preset) {
+    render(intensity: number, preset: Preset, resources?: HybridResources) {
       if (intensity > 0 && prepared !== identity(preset)) {
-        prepare(preset)(0, frame.height);
+        prepare(preset, resources)(0, frame.height);
         prepared = identity(preset);
       }
       return blend(intensity);
@@ -52,11 +57,12 @@ export function createVintageSession({
       intensity: number,
       preset: Preset,
       signal: AbortSignal,
+      resources?: HybridResources,
     ) {
       const pause = () =>
         new Promise<void>((resolve) => setTimeout(resolve, 0));
       if (intensity > 0 && prepared !== identity(preset)) {
-        const renderRows = prepare(preset, signal);
+        const renderRows = prepare(preset, resources, signal);
         // Limit work by pixel count so tall and wide photos both yield between rows.
         const rows = Math.max(1, Math.floor(21_000 / frame.width));
         for (let row = 0; row < frame.height; row += rows) {

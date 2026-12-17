@@ -17,7 +17,9 @@ A paleta é uma proposta para a primeira implementação. Validar contraste nos 
 
 ## Uma tela
 
-Na abertura, mostrar um espaço de foto com uma ação clara, **Escolher foto**. Após importar, mostrar a foto e o alternador **Original / Editada**, os seis estilos, a intensidade e **Salvar foto**. **Trocar foto** usa o mesmo seletor. Em telas largas, organizar os controles ao lado da imagem quando isso preservar sua área útil. Em telas estreitas, exibir os controles abaixo da foto, sem rolagem horizontal da página. Usar o mesmo fluxo para fotos horizontais, verticais e quadradas.
+Na Foundation, a abertura mostra **Escolher foto**, os formatos previstos e o aviso de privacidade. Ao selecionar, a tela confirma o nome com anúncio acessível e permite trocar ou remover o arquivo. Os controles de edição aparecem a partir do fluxo vertical.
+
+No editor completo, a abertura mostra um espaço de foto com uma ação clara, **Escolher foto**. Após importar, mostrar a foto e o alternador **Original / Editada**, os seis estilos, a intensidade e **Salvar foto**. **Trocar foto** usa o mesmo seletor. Em telas largas, organizar os controles ao lado da imagem quando isso preservar sua área útil. Em telas estreitas, exibir os controles abaixo da foto, sem rolagem horizontal da página. Usar o mesmo fluxo para fotos horizontais, verticais e quadradas.
 
 A comparação mantém o canvas de prévia no mesmo lugar. O controle de intensidade apresenta valor percentual e aceita teclado. Estilos têm rótulos completos e indicação de seleção por texto ou forma, além da cor. O editor apresenta mensagens de processamento, erro e conclusão, sem bloquear a navegação de modo desnecessário. Ao falhar uma nova importação, preservar a edição anterior.
 

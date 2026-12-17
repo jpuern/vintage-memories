@@ -22,15 +22,15 @@ A primeira visita prepara a versão offline. Depois que o aplicativo concluir o 
 | Comparação | Alternância imediata entre original e editada, acessível por toque e teclado, mantendo escala e enquadramento. |
 | Preferência | Memorizar somente o ID do último estilo selecionado. Intensidade volta a 100 ao importar outra foto. Uma preferência inválida ou indisponível usa Vintage Classic. |
 | Exportação | JPEG para JPEG de origem e PNG para PNG ou WebP de origem. Preservar transparência no PNG fora da moldura; JPEG usa qualidade inicial 0,92. Registrar o resultado em uma nova imagem. |
-| Privacidade | Processamento no dispositivo. Sem contas, anúncios, telemetria, backend, APIs remotas ou armazenamento persistente de fotos. |
+| Privacidade | Processamento no dispositivo. Sem contas, anúncios, analytics, telemetria, backend ou envio de fotos a serviços externos. O MVP usa memória de sessão e salva somente a foto que a pessoa pedir para exportar. |
 | Usabilidade | Uma tela, interface pt-BR, mobile-first, controles acessíveis e feedback de progresso e erros. |
 | PWA | Manifesto, ícones, instalação quando suportada e operação offline após a preparação do cache. |
 
 ## Contrato da imagem
 
-Uma foto de 4032 × 3024 com orientação EXIF de rotação de 90° é tratada e exportada como 3024 × 4032. O exportador mantém as dimensões orientadas sem recorte ou distorção. A moldura Polaroid ocupa parte da própria tela de saída e acomoda toda a foto em seu interior. O valor 0 desativa efeitos e moldura. A exportação recodifica a foto, portanto os bytes e metadados do arquivo de origem ficam fora do contrato. A qualidade da aparência e a preservação da composição são avaliadas com fotos autorizadas de referência.
+Uma foto de 4032 × 3024 com orientação EXIF de rotação de 90° é tratada e exportada como 3024 × 4032. O exportador mantém as dimensões orientadas e a proporção. O motor proíbe deformações de rostos ou pessoas, cortes automáticos e mudanças de geometria além da normalização EXIF e do ajuste proporcional para prévia ou moldura. A moldura Polaroid ocupa parte da própria tela de saída e acomoda toda a foto em seu interior. O valor 0 desativa efeitos e moldura. O exportador gera JPEG ou PNG a partir dos pixels e descarta metadados sensíveis de origem, como coordenadas GPS, anotações pessoais e miniaturas EXIF. O resultado pode conter os descritores técnicos que o próprio encoder gerar. A qualidade visual e a preservação da composição serão avaliadas com fotos autorizadas. As referências do Vintage Classic serão fornecidas durante a implementação e o refinamento do motor.
 
-A meta inicial de validação em celular é editar e exportar fotos de 12 megapixels com 4032 × 3024 pixels, inclusive na orientação vertical. A proteção inicial de entrada é 64 MiB de arquivo e 24 megapixels, sujeita aos limites demonstrados pelo navegador e ao perfil de memória da matriz de testes. Respeitar os dois limites é condição necessária para aceitação do arquivo. A garantia de capacidade depende dos testes de decodificação, renderização e codificação.
+A meta inicial de validação em celular é editar e exportar fotos de 12 megapixels com 4032 × 3024 pixels, inclusive na orientação vertical. As proteções iniciais de entrada são configuráveis, com 64 MiB de arquivo e 24 megapixels como valores de partida. Ajustar os limites com base no perfil de memória da matriz de testes e nas capacidades do navegador. Respeitar os dois limites é condição necessária para aceitação do arquivo. A garantia de capacidade depende dos testes de decodificação, renderização e codificação.
 
 ## Fora do MVP
 

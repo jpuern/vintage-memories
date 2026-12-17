@@ -10,10 +10,10 @@ A fase atual e seus marcos estão em [ROADMAP.md](docs/ROADMAP.md). Respeite os 
 
 - Preserve o fluxo de edição em uma tela, com a fotografia em destaque, interface mobile-first e textos voltados ao usuário em pt-BR.
 - Mantenha o projeto estático e leve. Use TypeScript, Vite, HTML, CSS e APIs nativas. Justifique novas dependências e meça antes de introduzir WebGL ou alterar a estratégia de processamento.
-- Processe fotos localmente. Preserve a geometria e as características das pessoas. É proibido enviar, reconstruir ou retocar pessoas com IA generativa. Persista apenas as preferências previstas no PRD.
-- Preserve as dimensões orientadas e a proporção da foto exportada. Trate limites de decodificação, Canvas e codificação com mensagens recuperáveis.
+- Processe fotos localmente, preserve a geometria das pessoas e dispense ferramentas de analytics e telemetria. É proibido enviar fotografias a serviços externos ou usá-las para reconstrução ou retoque com IA generativa. Persista apenas as preferências previstas no PRD. Descarte metadados sensíveis de origem na exportação.
+- Preserve as dimensões orientadas, a proporção e a composição da foto exportada. Aplique molduras sem corte automático. Mantenha limites de arquivo e resolução configuráveis e trate falhas de decodificação, Canvas e codificação com mensagens recuperáveis.
 - Preserve acessibilidade, privacidade, uso offline e navegação por teclado ao alterar o fluxo.
-- Implemente estilos como configurações do motor comum. Mantenha IDs de presets estáveis, efeitos determinísticos e cópias de memória limitadas.
+- Implemente estilos como configurações do motor comum. Mantenha IDs de presets estáveis, seeds determinísticas e coordenadas normalizadas compartilhadas pela prévia e pela exportação. Limite cópias e libere recursos ao terminar.
 
 ## Entrega e verificação
 

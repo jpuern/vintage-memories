@@ -1,24 +1,49 @@
 # Vintage Memories
 
-Editor de fotos vintage em português do Brasil. O MVP foi planejado como uma PWA de página única, com processamento local via Canvas, ajustes simples e exportação nas dimensões da foto importada.
+Editor de fotos vintage em português do Brasil, planejado como uma PWA de página única com processamento local via Canvas.
 
 ## Estado do projeto
 
-Fundação documental. A implementação começa após a aprovação do planejamento. Os comandos de instalação, desenvolvimento, build e testes serão documentados após o bootstrap.
+A fase Foundation entrega a estrutura TypeScript/Vite, uma tela responsiva de seleção local e utilitários de geometria e amostragem procedural. A tela permite escolher, trocar e remover o arquivo selecionado. A decodificação, a aplicação de filtros, a exportação e a PWA pertencem às fases seguintes. A Fase 2 aguarda aprovação.
 
-## Ambiente inspecionado
+## Executar localmente
 
-| Item | Resultado |
-| --- | --- |
-| Diretório inicial | Vazio, sem código, dependências locais ou repositório Git |
-| Sistema e shell | Windows e PowerShell |
-| Node.js | 22.13.0 |
-| npm | 11.10.1 |
-| Git | 2.53.0.windows.1 |
-| Navegadores locais | Google Chrome e Microsoft Edge disponíveis |
-| Registro npm | A consulta a `registry.npmjs.org` retornou `ENOTFOUND` na sessão. Bootstrap e instalação de navegadores de teste precisam de acesso ao registro e aos binários, ou de caches verificados. |
+Requer Node.js 22.12+ na linha 22, ou Node.js 24+, e npm. O ambiente usado na Foundation tem Windows, PowerShell, Node.js 22.13.0 e npm 11.10.1.
 
-O Node.js local atende ao requisito documentado do Vite 8. A seleção das versões exatas e a instalação ficam para a fase de bootstrap. [Guia do Vite](https://vite.dev/guide/)
+```sh
+npm ci --ignore-scripts
+npm run dev
+```
+
+Abra o endereço que o Vite informar, normalmente `http://localhost:5173`.
+
+## Validação
+
+```sh
+npm run lint
+npm run typecheck
+npm run test:unit
+npx playwright install chromium
+npm run test:e2e
+npm run build
+npm run preview
+```
+
+`npm test` executa a suíte completa. O E2E gera seu próprio build e inicia o servidor em loopback na porta 4173. Se o Chromium do Playwright estiver indisponível, use uma instalação local do Google Chrome ou Microsoft Edge. Exemplo para PowerShell:
+
+```powershell
+$env:PLAYWRIGHT_CHANNEL = 'chrome'
+npm test
+Remove-Item Env:PLAYWRIGHT_CHANNEL
+```
+
+`npm run format` formata os arquivos de código e configuração. O lockfile é gerado pelo npm.
+
+O aplicativo tem zero dependências de produção. As dependências de desenvolvimento são Vite, TypeScript, tipos do Node.js, Biome e Playwright Test. [Registro de decisões e versões](docs/DECISIONS.md)
+
+### Acesso ao registro npm
+
+Nesta sessão, o sandbox negou a resolução DNS e o npm mostrou `ENOTFOUND`. O teste com permissão de rede resolveu o domínio e recebeu `PONG` de `https://registry.npmjs.org/` com `strict-ssl=true`. A instalação usou essa mesma permissão. Em um ambiente gerenciado, teste `npm ping` e use o acesso autorizado pelo ambiente ou um cache verificado.
 
 ## Documentação
 
@@ -28,6 +53,6 @@ O Node.js local atende ao requisito documentado do Vite 8. A seleção das vers�
 - [Design e experiência](docs/DESIGN.md)
 - [Motor e catálogo de filtros](docs/FILTERS.md)
 - [Fases de desenvolvimento](docs/ROADMAP.md)
-- [Plano de testes](docs/TEST_PLAN.md)
+- [Plano de testes e resultados da Foundation](docs/TEST_PLAN.md)
 - [Backlog e critérios de aceitação](docs/TASKS.md)
 - [Registro de decisões e riscos](docs/DECISIONS.md)

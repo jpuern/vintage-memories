@@ -1,6 +1,6 @@
 # Decisões e riscos
 
-As decisões a seguir sustentam o planejamento inicial. O início da implementação depende da aprovação da fundação.
+As decisões D01 a D08 foram aprovadas na fundação documental. As decisões D09 a D12 detalham a primeira implementação.
 
 | ID | Decisão | Justificativa e consequência |
 | --- | --- | --- |
@@ -13,6 +13,11 @@ As decisões a seguir sustentam o planejamento inicial. O início da implementa�
 | D07 | JPEG com qualidade inicial 0,92 e limites de entrada de 64 MiB e 24 MP. | Pontos de partida que serão aferidos no ambiente móvel. 12 MP é a meta de validação funcional, com recuperação para limites inferiores de capacidade do navegador. |
 | D08 | Suíte unitária com ferramentas do Node e Playwright para navegador. | Cobre a lógica pura com pouca infraestrutura e usa decodificadores, Canvas e armazenamento reais para validar integração e E2E. |
 
+| D09 | Vite 8.4.4, TypeScript 5.9.3, tipos Node 22.20.8, Biome 2.6.11 e Playwright Test 1.66.0. | Vite serve e empacota. TypeScript e os tipos do Node verificam código e testes. Biome reúne lint e formatação. Playwright executa E2E em navegador real. Todas são dependências de desenvolvimento fixadas no lockfile. |
+| D10 | Seeds estáveis por fonte com amostragem por coordenadas normalizadas globais. | Faixas, redimensionamento e execução fora de ordem preservam o mesmo campo procedural. O refinamento visual valida a consistência entre tamanhos. |
+| D11 | Recodificar a partir dos pixels e descartar metadados sensíveis de origem. | Reduz o risco de divulgar localização e dados pessoais. O exportador terá testes para JPEG e PNG com fixtures contendo metadados. |
+| D12 | Resolver o acesso ao npm com permissão de rede do ambiente gerenciado. | DNS foi negado no sandbox. A consulta autorizada fora dele recebeu `PONG`, com `strict-ssl=true` e sem alterar DNS, proxy ou TLS. A instalação usou HTTPS e scripts de ciclo de vida desativados. |
+
 ## Riscos e oportunidades
 
 | Risco ou oportunidade | Impacto | Tratamento |
@@ -23,7 +28,7 @@ As decisões a seguir sustentam o planejamento inicial. O início da implementa�
 | HEIC e fotos animadas | Arquivos comuns em alguns aparelhos podem ficar fora do conjunto inicial. | Usar mensagens específicas e avaliar arquivos reais antes de assumir custo de codecs adicionais. |
 | Quota, eliminação de cache ou atualização interrompida | A primeira visita incompleta ou o cache removido impedem reabertura offline. | Exibir estado de prontidão real, testar novo acesso depois de limpar cache e preservar a versão ativa durante atualizações incompletas. |
 | Regressões de aparência | Marcas fortes podem cobrir detalhes de rosto ou divergir entre prévia e saída. | Calibrar com retratos e paisagens autorizados. Usar ruído e geometria determinísticos, limitar opacidades e revisar a exportação redimensionada. |
-| Acesso ao registro npm e binários de teste | A verificação local do registro falhou com `ENOTFOUND`. A disponibilidade de instalação ainda precisa ser validada. | Verificar registro e caches no bootstrap. Registrar qualquer limitação de rede ou instalação antes de afirmar que o build ou a matriz de testes passou. |
+| Acesso ao registro npm e binários de teste | O DNS do sandbox retornou acesso negado, apresentado pelo npm como `ENOTFOUND`. A rede autorizada permitiu instalar as dependências. | Manter o registro oficial e TLS ativo. Para E2E nesta máquina, usar o Chrome instalado. Verificar disponibilidade de binários ou caches ao ampliar a matriz. |
 | Disponibilidade de aparelhos físicos | Emulação não valida limites de memória, instalação ou destino de arquivo reais. | Definir os aparelhos de referência na Fase 4 e registrar a cobertura física antes de encerrar o MVP. |
 
 ## Referências técnicas

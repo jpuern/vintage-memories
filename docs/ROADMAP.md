@@ -1,11 +1,11 @@
 # Fases de desenvolvimento
 
-**Fase atual:** fundação documental preparada para revisão. O início da Fase 1 depende da aprovação do responsável pelo produto.
+**Fase atual:** Foundation (Fase 1), entregue para revisão. A fundação documental foi aprovada. O fluxo vertical e o motor completo aguardam aprovação desta entrega.
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |
 | 0. Fundação | Inspecionar ambiente, rever o escopo, documentar arquitetura, design, testes e backlog. | Documentação revisada, riscos conhecidos registrados e aprovação para implementar. |
-| 1. Bootstrap | Configurar Vite e TypeScript, build reprodutível, testes de unidade e automação de navegador. | Build, checagem de tipos e testes mínimos executados com comandos documentados. |
+| 1. Foundation | Configurar Vite, TypeScript, lint, formatação e testes. Criar a tela inicial e utilitários do motor. | Instalação reprodutível, build, lint, tipos e testes executados com comandos documentados. |
 | 2. Fluxo vertical | Importação, orientação, motor Canvas, Vintage Classic, comparação, intensidade e JPEG/PNG. | Fluxo importação → prévia → comparação → exportação testado com uma imagem comum e amostras com EXIF e transparência. |
 | 3. Catálogo e UX | Implementar cinco estilos restantes, calibrar os seis, persistir estilo e concluir os estados de interface. | Presets revisados com fixtures, controles acessíveis e fluxo responsivo validado. |
 | 4. PWA e robustez | Manifesto, cache, instalação, limites e medições de desempenho. | Fluxo offline e atualização testados no build. Importação e exportação de 12 MP aferidas na matriz móvel. |

@@ -39,7 +39,7 @@ try {
         inspectorModule
       )) as typeof import("../../src/image/inspect-photo.ts");
       const {
-        decodePreview,
+        decodePhoto,
         getPreviewDecodeSize,
         renderPreview,
         releasePreview,
@@ -72,7 +72,7 @@ try {
             const photo = await inspectPhoto(file);
             const size = getPreviewDecodeSize(photo);
             const inspected = performance.now();
-            const decoded = await decodePreview(photo, size);
+            const decoded = await decodePhoto(photo, size);
             const decodeFinished = performance.now();
             let rendered: number;
             try {

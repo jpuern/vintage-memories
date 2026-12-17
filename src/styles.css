@@ -284,3 +284,56 @@ button:focus-visible {
   min-height: 1.3em;
   margin-top: 0;
 }
+
+.export-controls:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 31rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: end;
+  gap: 0.65rem;
+}
+
+.export-format-field {
+  display: grid;
+  gap: 0.25rem;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.export-format-field select {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.25rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+
+#export-download {
+  margin-top: 0.35rem;
+}
+
+#export-download a {
+  color: var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+.export-format-field select:focus-visible,
+#export-download a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#save-photo:disabled {
+  opacity: 0.63;
+  cursor: default;
+}

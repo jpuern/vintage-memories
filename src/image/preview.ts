@@ -1,13 +1,9 @@
 import { fitWithinMaxEdge } from "../engine/geometry.ts";
+import { drawPhoto, orientSize, type PhotoSize } from "./draw-photo.ts";
 import { PhotoImportError } from "./import-error.ts";
 import { type InspectedPhoto, inspectPhoto } from "./inspect-photo.ts";
 import { imageLimits } from "./limits.ts";
 import { seedPhoto } from "./photo-seed.ts";
-
-interface PreviewSize {
-  width: number;
-  height: number;
-}
 
 interface DecodedImage {
   source: ImageBitmap | HTMLImageElement;
@@ -19,15 +15,12 @@ interface DecodedImage {
 export interface ImportedPhoto {
   file: File;
   seed: number;
-  originalSize: PreviewSize;
+  source: InspectedPhoto;
+  originalSize: PhotoSize;
   canvas: HTMLCanvasElement;
 }
 
-function orientSize(size: PreviewSize, orientation: number): PreviewSize {
-  return orientation >= 5 ? { width: size.height, height: size.width } : size;
-}
-
-export function getPreviewDecodeSize(photo: InspectedPhoto): PreviewSize {
+export function getPreviewDecodeSize(photo: InspectedPhoto): PhotoSize {
   const displaySize = fitWithinMaxEdge(
     orientSize(photo, photo.orientation),
     imageLimits.previewMaxEdge,
@@ -58,20 +51,22 @@ async function decodeImageElement(blob: Blob): Promise<DecodedImage> {
   }
 }
 
-export async function decodePreview(
+export async function decodePhoto(
   photo: InspectedPhoto,
-  size: PreviewSize,
+  size?: PhotoSize,
 ): Promise<DecodedImage> {
   if (typeof createImageBitmap !== "function") {
     return decodeImageElement(photo.decodeBlob);
   }
 
   try {
-    const bitmap = await createImageBitmap(photo.decodeBlob, {
-      resizeWidth: size.width,
-      resizeHeight: size.height,
-      resizeQuality: "high",
-    });
+    const bitmap = size
+      ? await createImageBitmap(photo.decodeBlob, {
+          resizeWidth: size.width,
+          resizeHeight: size.height,
+          resizeQuality: "high",
+        })
+      : await createImageBitmap(photo.decodeBlob);
 
     return {
       source: bitmap,
@@ -91,43 +86,11 @@ export async function decodePreview(
   }
 }
 
-function orientationMatrix(
-  orientation: number,
-  { width, height }: PreviewSize,
-): [number, number, number, number, number, number] {
-  switch (orientation) {
-    case 2:
-      return [-1, 0, 0, 1, width, 0];
-    case 3:
-      return [-1, 0, 0, -1, width, height];
-    case 4:
-      return [1, 0, 0, -1, 0, height];
-    case 5:
-      return [0, 1, 1, 0, 0, 0];
-    case 6:
-      return [0, 1, -1, 0, height, 0];
-    case 7:
-      return [0, -1, -1, 0, height, width];
-    case 8:
-      return [0, -1, 1, 0, 0, width];
-    default:
-      return [1, 0, 0, 1, 0, 0];
-  }
-}
-
 export function renderPreview(
   photo: InspectedPhoto,
   decoded: DecodedImage,
-  decodeSize: PreviewSize,
+  decodeSize: PhotoSize,
 ): HTMLCanvasElement {
-  const isPreviewSize =
-    decoded.width === decodeSize.width && decoded.height === decodeSize.height;
-  const isSourceSize =
-    decoded.width === photo.width && decoded.height === photo.height;
-  if (!isPreviewSize && !isSourceSize) {
-    throw new PhotoImportError("decode");
-  }
-
   const size = orientSize(decodeSize, photo.orientation);
   const canvas = document.createElement("canvas");
   canvas.width = size.width;
@@ -139,15 +102,7 @@ export function renderPreview(
   }
 
   try {
-    context.setTransform(...orientationMatrix(photo.orientation, decodeSize));
-    context.imageSmoothingQuality = "high";
-    context.drawImage(
-      decoded.source,
-      0,
-      0,
-      decodeSize.width,
-      decodeSize.height,
-    );
+    drawPhoto(context, photo, decoded, decodeSize);
     return canvas;
   } catch {
     releasePreview(canvas);
@@ -168,13 +123,14 @@ export async function importPhoto(
   const seed = await seedPhoto(file, signal);
   const size = getPreviewDecodeSize(photo);
   signal.throwIfAborted();
-  const decoded = await decodePreview(photo, size);
+  const decoded = await decodePhoto(photo, size);
 
   try {
     signal.throwIfAborted();
     return {
       file,
       seed,
+      source: photo,
       originalSize: orientSize(
         { width: photo.width, height: photo.height },
         photo.orientation,

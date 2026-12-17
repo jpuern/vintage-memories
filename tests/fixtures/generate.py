@@ -52,6 +52,16 @@ def main():
             exif=exif(orientation),
         )
 
+    gps = exif(6)
+    gps[34853] = {
+        0: b"\x02\x03\x00\x00",
+        1: "N",
+        2: (0.0, 0.0, 0.0),
+        3: "E",
+        4: (0.0, 0.0, 0.0),
+    }
+    landscape.save(DIRECTORY / "gps-oriented.jpg", quality=95, subsampling=0, exif=gps)
+
     landscape.save(DIRECTORY / "progressive.jpg", quality=90, progressive=True)
     portrait.save(DIRECTORY / "portrait-alpha.png")
     landscape.save(DIRECTORY / "oriented.png", exif=exif(6))

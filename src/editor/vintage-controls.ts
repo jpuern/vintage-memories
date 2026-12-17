@@ -1,3 +1,4 @@
+import type { Preset } from "../engine/effects";
 import { vintageClassic } from "../engine/vintage-classic";
 import { type ImportedPhoto, releasePreview } from "../image/preview";
 import { createVintageRenderer } from "../image/vintage-renderer";
@@ -13,7 +14,10 @@ interface ActivePreview {
   failed: boolean;
 }
 
-export function initializeVintageControls(preview: HTMLElement) {
+export function initializeVintageControls(
+  preview: HTMLElement,
+  onReady: (preset: Preset, amount?: number) => void,
+) {
   const controls = document.querySelector<HTMLElement>("#vintage-controls");
   const originalButton =
     document.querySelector<HTMLButtonElement>("#view-original");
@@ -50,6 +54,12 @@ export function initializeVintageControls(preview: HTMLElement) {
     slider.setAttribute("aria-valuetext", `${intensity}%`);
     value.textContent = `${intensity}%`;
 
+    onReady(
+      vintageClassic,
+      current && (intensity === 0 || current.renderedAmount === intensity)
+        ? intensity
+        : undefined,
+    );
     if (!current) {
       status.textContent = "";
       return;

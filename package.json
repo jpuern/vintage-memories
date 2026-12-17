@@ -17,7 +17,8 @@
     "test:e2e": "npm run build && playwright test",
     "test": "npm run test:unit && npm run test:e2e",
     "bench:preview": "node --experimental-strip-types tests/performance/preview.ts",
-    "bench:vintage": "node --experimental-strip-types tests/performance/vintage.ts"
+    "bench:vintage": "node --experimental-strip-types tests/performance/vintage.ts",
+    "bench:export": "node --experimental-strip-types tests/performance/export.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

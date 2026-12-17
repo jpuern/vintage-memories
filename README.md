@@ -4,7 +4,7 @@ Editor de fotos vintage em português do Brasil, planejado como uma PWA de pági
 
 ## Estado do projeto
 
-A VM-03 entrega o motor modular e a prévia automática do **Vintage Classic**. O filtro aguarda avaliação visual. Exportação, outros presets e PWA permanecem nas próximas tarefas.
+A VM-04 entrega o salvamento local em JPEG e PNG na resolução original orientada. O preset Vintage Classic mantém os parâmetros da VM-03. O refinamento estético, os demais presets e a PWA permanecem nas próximas tarefas.
 
 ## Executar localmente
 
@@ -15,7 +15,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto de até 64 MiB e 24 megapixels. A prévia tem lado maior de até 1280 px. O arquivo fica em memória durante a edição. A prévia começa em 85%. Compare pelos botões **Original** e **Vintage Classic**, use o controle de 0 a 100% e selecione **Restaurar padrão** para voltar a 85%.
+Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto de até 64 MiB e 24 megapixels. A prévia tem lado maior de até 1280 px. O arquivo fica em memória durante a edição. A prévia começa em 85%. Compare pelos botões **Original** e **Vintage Classic**, use o controle de 0 a 100% e selecione **Restaurar padrão** para voltar a 85%. Quando a prévia estiver pronta, mantenha JPEG (padrão, 95%) ou selecione PNG e clique em **Salvar foto**. PNG preserva o alfa e JPEG usa fundo branco nas áreas transparentes. Para salvar sem efeito, ajuste a intensidade para 0%.
 
 ## Validação
 
@@ -39,7 +39,7 @@ Remove-Item Env:PLAYWRIGHT_CHANNEL
 
 `npm run format` formata os arquivos de código e configuração. O lockfile é gerado pelo npm.
 
-Para repetir as medições de importação e prévia em desktop, configure o mesmo canal de navegador e execute `npm run bench:preview` com a porta local 5173 livre. O script gera as imagens sintéticas no dispositivo. Para medir a prévia vintage, use `npm run bench:vintage` com a mesma configuração.
+Para repetir as medições de importação e prévia em desktop, configure o mesmo canal de navegador e execute `npm run bench:preview` com a porta local 5173 livre. O script gera as imagens sintéticas no dispositivo. Para medir a prévia vintage, use `npm run bench:vintage` com a mesma configuração. Execute `npm run bench:export` para medir processamento, tempo total, tamanho dos arquivos e memória observável da exportação sintética.
 
 O aplicativo tem zero dependências de produção. As dependências de desenvolvimento são Vite, TypeScript, tipos do Node.js, Biome e Playwright Test. [Registro de decisões e versões](docs/DECISIONS.md)
 

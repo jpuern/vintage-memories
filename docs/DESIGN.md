@@ -21,6 +21,8 @@ Na VM-02, a tela mostra **Escolher foto**, os formatos previstos e o aviso de pr
 
 Na VM-03, a prévia Vintage Classic aparece automaticamente em 85%. Os botões **Original** e **Vintage Classic** alternam os canvases na mesma área e mantêm a intensidade. O ajuste de 0 a 100% abre a visualização processada. Em 0%, o editor mostra a fonte original. **Restaurar padrão** repõe 85%. Ao trocar de foto, o próximo arquivo usa a intensidade padrão.
 
+Na VM-04, um seletor JPEG/PNG acompanha a ação principal **Salvar foto**. O botão fica disponível quando a intensidade atual está pronta e desabilitado durante o salvamento. A interface anuncia preparação, processamento e geração do arquivo. Um link permite repetir o download se a abertura automática for bloqueada pelo navegador. Trocar ou remover a foto cancela o salvamento pendente.
+
 No editor completo, a abertura mostra um espaço de foto com uma ação clara, **Escolher foto**. Após importar, mostrar a foto e o alternador **Original / Editada**, os seis estilos, a intensidade e **Salvar foto**. **Trocar foto** usa o mesmo seletor. Em telas largas, organizar os controles ao lado da imagem quando isso preservar sua área útil. Em telas estreitas, exibir os controles abaixo da foto, sem rolagem horizontal da página. Usar o mesmo fluxo para fotos horizontais, verticais e quadradas.
 
 A comparação mantém o canvas de prévia no mesmo lugar. O controle de intensidade apresenta valor percentual e aceita teclado. Estilos têm rótulos completos e indicação de seleção por texto ou forma, além da cor. O editor apresenta mensagens de processamento, erro e conclusão, sem bloquear a navegação de modo desnecessário. Ao falhar uma nova importação, preservar a edição anterior.

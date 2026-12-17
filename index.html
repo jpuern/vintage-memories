@@ -75,6 +75,25 @@
             </div>
             <p id="vintage-status" class="file-status" aria-live="polite"></p>
           </div>
+          <div class="export-controls" id="export-controls" hidden>
+            <div class="export-actions">
+              <div class="export-format-field">
+                <label for="export-format">Formato</label>
+                <select id="export-format" aria-describedby="export-hint">
+                  <option value="image/jpeg">JPEG</option>
+                  <option value="image/png">PNG</option>
+                </select>
+              </div>
+              <button id="save-photo" type="button" disabled>
+                Salvar foto
+              </button>
+            </div>
+            <p class="file-status" id="export-hint">
+              JPEG usa fundo branco nas áreas transparentes.
+            </p>
+          </div>
+          <p class="file-status" id="export-status" aria-live="polite"></p>
+          <div id="export-download" hidden></div>
           <p class="file-status" id="file-status" role="status"></p>
           <p class="file-error" id="file-error" role="alert"></p>
           <input

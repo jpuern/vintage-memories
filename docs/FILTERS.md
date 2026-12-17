@@ -35,13 +35,13 @@ O núcleo opera sobre buffers RGBA com dimensões fixas. A interface lê o Canva
 
 Uma seed é derivada do tamanho e de três janelas de até 16 KiB do arquivo. A seed, o ID e a versão do preset determinam as subseeds por efeito. Alterações de intensidade conservam a distribuição; outra codificação da mesma foto pode gerar outra seed. Os campos, a vinheta e as marcas usam coordenadas normalizadas no quadro orientado, com posições globais também em renderizações por faixa.
 
-Grão fino e cobertura de marcas subpixel ajustam amplitude ou cobertura conforme o tamanho da amostra. O redimensionamento e o arredondamento para pixels inteiros também mudam a amostra exata. Na futura exportação, usar o mesmo preset, a mesma seed e a mesma proporção orientada. Comparar aspecto, posição das marcas e densidade média após redimensionar a saída para o tamanho da prévia.
+Grão fino e cobertura de marcas subpixel ajustam amplitude ou cobertura conforme o tamanho da amostra. O redimensionamento e o arredondamento para pixels inteiros também mudam a amostra exata. A VM-04 reutiliza o preset, a seed, a intensidade e as coordenadas da foto orientada em resolução original. O teste redimensiona o PNG exportado para comparar com a prévia. Grão, poeira e arranhões finos podem ter outra cobertura por pixel. A compressão JPEG também pode suavizar detalhes finos. O refinamento definitivo usa as saídas em resolução integral.
 
 ## Catálogo
 
 | ID estável | Estilo | Estado |
 | --- | --- | --- |
-| `vintage-classic` | Vintage Classic | Implementado na VM-03, aguardando avaliação visual. |
+| `vintage-classic` | Vintage Classic | Implementado e funcionalmente aprovado na VM-03. Refinamento visual final previsto após avaliação dos arquivos exportados. |
 | `kodak-1970` | Kodak 1970 | Planejado para VM-05. Calor, saturação moderada, grão de filme e sombras elevadas. |
 | `polaroid` | Polaroid | Planejado para VM-05. Cores suaves e moldura branca que acomoda a foto inteira. |
 | `retro-1990` | Retro 1990 | Planejado para VM-05. Cores de câmera compacta, grão e vazamento de luz suave. |

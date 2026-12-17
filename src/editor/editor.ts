@@ -5,6 +5,7 @@ import {
   importPhoto,
   releasePreview,
 } from "../image/preview";
+import { initializeExportControls } from "./export-controls";
 import { initializeVintageControls } from "./vintage-controls";
 
 const importMessages: Record<PhotoImportError["code"], string> = {
@@ -44,14 +45,20 @@ export function initializeEditor(): void {
     throw new Error("Controles do editor indisponíveis.");
   }
 
-  const vintageControls = initializeVintageControls(preview);
+  const exportControls = initializeExportControls();
+  const vintageControls = initializeVintageControls(
+    preview,
+    exportControls.setPreviewSettings,
+  );
   let current: ImportedPhoto | undefined;
   let queued: File | undefined;
   let active: AbortController | undefined;
 
   const showState = (loading: boolean): void => {
+    exportControls.setLoading(loading);
     const hasSelection = Boolean(current || loading);
     chooseButton.textContent = hasSelection ? "Trocar foto" : "Escolher foto";
+    chooseButton.classList.toggle("secondary-button", hasSelection);
     removeButton.hidden = !hasSelection;
     photoHeading.textContent = current
       ? "Prévia da foto"
@@ -78,6 +85,7 @@ export function initializeEditor(): void {
         `Prévia da foto original, ${width} por ${height} pixels`,
       );
     }
+    exportControls.setPhoto(next);
     vintageControls.setPhoto(next);
     if (previous) {
       releasePreview(previous.canvas);

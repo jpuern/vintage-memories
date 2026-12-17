@@ -1,6 +1,6 @@
 # Decisões e riscos
 
-As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detalham a Foundation aprovada. D13 a D15 registram a VM-02 aprovada e D16 a D18 registram a VM-03.
+As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detalham a Foundation aprovada. D13 a D15 registram a VM-02 e D16 a D18 registram a VM-03 aprovada funcionalmente. D19 a D21 registram a exportação da VM-04.
 
 | ID | Decisão | Justificativa e consequência |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 | D04 | Moldura Polaroid inscrita na tela de saída. | Resolve o conflito entre moldura externa e contrato de dimensões. A imagem é redimensionada proporcionalmente dentro da moldura, preservando a composição. |
 | D05 | LocalStorage somente para o ID do estilo, com fallback seguro. | Um valor pequeno dispensa IndexedDB. Fotos e metadados de trabalho ficam restritos à sessão de edição. |
 | D06 | Cache versionado dos recursos empacotados, com confirmação de prontidão. | A edição offline depende do cache completo e do controle da sessão pelo service worker. A configuração de instalação depende da superfície do navegador. |
-| D07 | JPEG com qualidade inicial 0,92 e limites de entrada de 64 MiB e 24 MP. | Pontos de partida que serão aferidos no ambiente móvel. 12 MP é a meta de validação funcional, com recuperação para limites inferiores de capacidade do navegador. |
+| D07 | Limites de entrada de 64 MiB e 24 MP. A VM-04 define o JPEG a 95% em D19. | Pontos de partida que serão aferidos no ambiente móvel. 12 MP é a meta de validação funcional, com recuperação para limites inferiores de capacidade do navegador. |
 | D08 | Suíte unitária com ferramentas do Node e Playwright para navegador. | Cobre a lógica pura com pouca infraestrutura e usa decodificadores, Canvas e armazenamento reais para validar integração e E2E. |
 
 | D09 | Vite 8.4.4, TypeScript 5.9.3, tipos Node 22.20.8, Biome 2.6.11 e Playwright Test 1.66.0. | Vite serve e empacota. TypeScript e os tipos do Node verificam código e testes. Biome reúne lint e formatação. Playwright executa E2E em navegador real. Todas são dependências de desenvolvimento fixadas no lockfile. |
@@ -26,6 +26,10 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 | D17 | Armazenar a prévia original e o efeito completo no Worker. | A primeira aplicação calcula texturas e gradação. Ajustes interpolam os buffers prontos, sem decodificar a foto ou gerar novas marcas. O fallback usa o mesmo pipeline em faixas cooperativas. |
 | D18 | Vintage Classic v1 com padrão em 85% e efeitos físicos contidos. | A referência orientou o âmbar, os realces de papel e a periferia desgastada. O balanço de cor e a intensidade das marcas aguardam a revisão visual do produto. |
 
+| D19 | JPEG 95% por padrão e PNG selecionável. | Compor transparências sobre branco depois do filtro em JPEG. Preservar o alfa em PNG. Recodificar sem metadados da origem. |
+| D20 | Worker dedicado, um Canvas integral e faixas de processamento. | Fecha o bitmap antes de filtrar e mantém pequenos buffers RGBA temporários. O fallback inclui pausas cooperativas e as falhas após início do Worker não disparam outra alocação integral. |
+| D21 | Snapshot de exportação, cancelamento por troca ou remoção e download por Blob. | A intensidade e o formato permanecem estáveis no pedido. Terminar o Worker e bloquear cliques concorrentes evita salvar uma foto obsoleta. A nova URL permanece disponível brevemente para download manual. |
+
 ## Riscos e oportunidades
 
 | Risco ou oportunidade | Impacto | Tratamento |
@@ -38,7 +42,7 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 | Regressões de aparência | Marcas fortes podem cobrir detalhes de rosto ou divergir entre prévia e saída. | Calibrar com retratos e paisagens autorizados. Usar ruído e geometria determinísticos, limitar opacidades e revisar a exportação redimensionada. |
 | Acesso ao registro npm e binários de teste | O DNS do sandbox retornou acesso negado, apresentado pelo npm como `ENOTFOUND`. A rede autorizada permitiu instalar as dependências. | Manter o registro oficial e TLS ativo. Para E2E nesta máquina, usar o Chrome instalado. Verificar disponibilidade de binários ou caches ao ampliar a matriz. |
 | Decodificação nativa em andamento | `createImageBitmap` pode alocar pixels na resolução integral durante o decode e não oferece cancelamento em curso. A foto mais recente pode aguardar esse trabalho. | Manter só uma decodificação ativa, cancelar inspeções antigas e fechar o resultado descartado. Medir dispositivos móveis antes de revisar os limites. |
-| Texturas em escalas diferentes | Grão e marcas muito finas podem ser amostrados de forma diferente ao redimensionar. | Preservar a seed e o campo normalizado. Atenuar grão fino e integrar cobertura de marcas conforme a resolução. Comparar a futura exportação redimensionada com a prévia. |
+| Texturas em escalas diferentes | Grão e marcas muito finas podem ser amostrados de forma diferente ao redimensionar. | Preservar a seed e o campo normalizado. Atenuar grão fino e integrar cobertura de marcas conforme a resolução. Comparar a exportação redimensionada com a prévia. A avaliação estética final depende das amostras de resolução integral. |
 | Disponibilidade de aparelhos físicos | Emulação não valida limites de memória, instalação ou destino de arquivo reais. | Definir os aparelhos de referência na Fase 4 e registrar a cobertura física antes de encerrar o MVP. |
 
 ## Referências técnicas

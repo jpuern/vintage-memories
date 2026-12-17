@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** fluxo vertical (Fase 2). A Foundation e a VM-02 foram aprovadas. A VM-03 está implementada e aguarda avaliação visual. A VM-04 começa após essa aprovação.
+**Fase atual:** fluxo vertical (Fase 2). A Foundation, a VM-02 e a VM-03 foram aprovadas funcionalmente. A VM-04 está implementada e aguarda aprovação. A avaliação estética final do Vintage Classic usará arquivos em resolução original.
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |

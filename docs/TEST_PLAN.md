@@ -98,3 +98,31 @@ Essas medições descrevem as fixtures e o desktop testado. A capacidade real do
 | 24 MP | 384,5 | 374,0 | 516,0 / 566,4 | 33,5 | 33,3 | 19,5 |
 
 Vinte eventos em quatro quadros enviaram três pedidos ao Worker em cada amostra. A prévia processa apenas o quadro reduzido, de até 1280 px no lado maior. Por isso, o custo do preset depende da proporção da foto e do agendamento do navegador, além da resolução de origem. As colunas da VM-02 e da VM-03 vêm de sessões distintas e ilustram a diferença entre disponibilizar a foto original e disponibilizar a primeira versão vintage. A repetição de `npm run bench:preview` nesta entrega apresentou medianas JPEG de 55,6, 64,7, 81,7 e 131,7 ms. A diferença no caso de 24 MP reforça a variação entre sessões. A avaliação de desempenho em Android e iOS físicos, a matriz Firefox/Safari e a comparação com a futura exportação em resolução integral permanecem pendentes. A validação técnica não constitui aprovação estética.
+
+## Resultados da VM-04
+
+| Verificação | Resultado |
+| --- | --- |
+| `npm run lint` e `npm run typecheck` | Passaram. O Biome checou 52 arquivos sem diagnósticos. |
+| `npm run test:unit` | 32 testes passaram. |
+| `npm run test:e2e` | 21 testes passaram no Chrome e 21 no Edge. |
+| `npm run build` | Passou nas duas execuções E2E e gerou os Workers da prévia e da exportação. |
+
+Os testes leram os bytes dos arquivos efetivamente baixados. Cobriram JPEG e PNG, nomes, dimensões, EXIF 6, ausência de GPS, transparência em PNG e fundo branco em JPEG, intensidades 0%, 45% e 100%, clique duplo, snapshot, cancelamento por troca e remoção, erro de codificação e nova tentativa sem Worker. Na comparação PNG, a diferença RGB média ficou abaixo de 3 níveis de 8 bits depois de redimensionar o exportado para a prévia. Uma faixa sintética de pixels alternados confirmou que o arquivo de 1800 × 1200 foi processado a partir da fonte, cuja prévia tinha 1280 px no lado maior. A fixture GPS é totalmente sintética e usa coordenadas de teste 0°, 0°.
+
+### Benchmark de exportação
+
+`PLAYWRIGHT_CHANNEL=chrome` e `npm run bench:export`, em Windows desktop, Intel Core i7-8750H, 16 GiB de RAM, Chrome headless 159.0.8154.60 e Node.js 22.13.0. Cada cenário usa duas exportações de um JPEG sintético com intensidade de 85%. O processamento vai do início do efeito ao início da codificação. O total inclui inicialização do Worker, decodificação, composição, efeito e codificação até o recebimento do Blob. Exclui o seletor de arquivos, a importação original e o tempo de gravação do navegador. A memória é o maior aumento amostrado da soma do working set dos processos Chromium identificados no início da exportação, em relação à primeira amostra da rodada. A medição é por processo e inclui alocações do navegador além do Canvas.
+
+| Fonte | Formato | Processamento (ms) | Total (ms) | Saída (KiB) | Pico adicional (MiB) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2 MP | JPEG | 982 | 1070 | 535 | 28,0 |
+| 2 MP | PNG | 778 | 903 | 3389 | 21,5 |
+| 8 MP | JPEG | 3481 | 3632 | 1511 | 77,9 |
+| 8 MP | PNG | 3647 | 3964 | 8436 | 71,5 |
+| 12 MP | JPEG | 4708 | 4909 | 2158 | 93,8 |
+| 12 MP | PNG | 4440 | 4817 | 11372 | 93,8 |
+| 24 MP | JPEG | 8987 | 9348 | 3610 | 178,8 |
+| 24 MP | PNG | 8630 | 9141 | 15594 | 145,5 |
+
+Os tempos são medianas das duas medições por cenário. Os tamanhos são das primeiras saídas geradas por cenário. O pico de memória é o maior das duas amostragens. O teto de alocação, a estabilidade e o destino de download em Android e iOS reais permanecem na matriz da VM-08. As diferenças inevitáveis no detalhe fino entre prévia e exportação estão registradas em [FILTERS.md](FILTERS.md).

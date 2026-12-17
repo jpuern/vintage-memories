@@ -17,7 +17,8 @@ export function createVintageSession({
 }: PreviewSource) {
   let full: Uint8ClampedArray<ArrayBuffer> | undefined;
   let prepared: string | undefined;
-  const identity = (preset: Preset) => `${preset.id}:${preset.version}`;
+  const identity = (preset: Preset) =>
+    `${preset.id}:${preset.version}:${preset.configurationKey ?? ""}`;
 
   const prepare = (
     preset: Preset,

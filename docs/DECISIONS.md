@@ -69,3 +69,9 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 - Versionar os cinco derivados em `vintage-hybrid-authored-v1` e preservar os PNG de origem fora do repositório. O [inventário autoral](HYBRID_AUTHORED_V1.md) registra identificação, autorização de integração, transformações e limites.
 - Compartilhar os cubos entre os pacotes para comparar as superfícies com a mesma gradação. Manter seed, modos de mesclagem e opacidades comuns. Recuperar a prévia já preparada ao ajustar a intensidade e liberar os planos autorais ao final da preparação.
 - Registrar o orçamento por pacote e também o total do cache offline. Manter os dois conjuntos no build de avaliação e deixar a decisão sobre o conjunto distribuído para depois da revisão visual.
+
+## Calibração estética e rastreabilidade da exportação
+
+- Preservar a LUT baseline e usar um segundo cubo sRGB com resposta de impressão por faixa tonal, com apenas uma LUT ativa por composição. Reutilizar os recursos autorais de superfície e ajustar ganho, opacidade e escala no motor comum.
+- Manter Calibration Lab como opção experimental de sessão. Usar identidade canônica dos ajustes para invalidar a prévia preparada e gerar um identificador determinístico para JSON e foto.
+- Capturar configuração, intensidade e formato no início da exportação. Gerar o nome a partir do mesmo snapshot, inclusive se o usuário editar enquanto o Worker processa a foto.

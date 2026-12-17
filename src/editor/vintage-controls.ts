@@ -1,9 +1,11 @@
+import { calibrationId, hybridReferenceCandidate } from "../engine/calibration";
 import type { Preset } from "../engine/effects";
 import { authoredHybridOptions, hybridOptions } from "../engine/hybrid-options";
 import { vintageClassic } from "../engine/vintage-classic";
 import { vintageOptions } from "../engine/vintage-variations";
 import { type ImportedPhoto, releasePreview } from "../image/preview";
 import { createVintageRenderer } from "../image/vintage-renderer";
+import { initializeCalibrationControls } from "./calibration-controls";
 
 interface ActivePreview {
   original: HTMLCanvasElement;
@@ -72,6 +74,16 @@ export function initializeVintageControls(
   let intensity = defaults.default;
   let view: "original" | "vintage" = "vintage";
   let current: ActivePreview | undefined;
+  const calibration = initializeCalibrationControls(
+    (next, amount) => {
+      if (preset.id === calibrationId) selectPreset(next, amount);
+    },
+    () => intensity,
+  );
+  variation.add(
+    new Option(hybridReferenceCandidate.name, hybridReferenceCandidate.id),
+  );
+  variation.add(new Option(calibration.preset.name, calibrationId));
 
   const refresh = () => {
     originalButton.setAttribute("aria-pressed", String(view === "original"));
@@ -98,7 +110,7 @@ export function initializeVintageControls(
     current.original.hidden = showFiltered;
     current.filtered.hidden = !showFiltered;
     status.textContent = current.failed
-      ? preset.id.startsWith("hybrid-")
+      ? preset.hybridPack || preset.id.startsWith("hybrid-")
         ? "O pacote experimental não pôde ser carregado. Tente novamente ou selecione uma versão procedural."
         : "Não foi possível aplicar o efeito. Ajuste a intensidade para tentar novamente."
       : view === "vintage" &&
@@ -178,6 +190,13 @@ export function initializeVintageControls(
     refresh();
   };
 
+  function selectPreset(next: Preset, amount = intensity): void {
+    preset = next;
+    if (current) current.renderedAmount = undefined;
+    calibration.setVisible(next.id === calibrationId);
+    updateIntensity(amount);
+  }
+
   originalButton.addEventListener("click", () => {
     view = "original";
     refresh();
@@ -191,11 +210,11 @@ export function initializeVintageControls(
       ...vintageOptions,
       ...hybridOptions,
       ...authoredHybridOptions,
+      hybridReferenceCandidate,
+      calibration.preset,
     ].find(({ id }) => id === variation.value);
     if (!next || next === preset) return;
-    preset = next;
-    if (current) current.renderedAmount = undefined;
-    updateIntensity(intensity);
+    selectPreset(next);
   });
   slider.addEventListener("input", () => updateIntensity(slider.valueAsNumber));
   reset.addEventListener("click", () => updateIntensity(defaults.default));

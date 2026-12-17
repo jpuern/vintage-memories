@@ -49,25 +49,79 @@ export function amberLook(r, g, b) {
   ];
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  await mkdir(destination, { recursive: true });
-  for (const size of [17, 33]) {
-    const bytes = Buffer.alloc(6 * size ** 3);
-    let offset = 0;
-    for (let b = 0; b < size; b++) {
-      for (let g = 0; g < size; g++) {
-        for (let r = 0; r < size; r++) {
-          for (const value of amberLook(
-            r / (size - 1),
-            g / (size - 1),
-            b / (size - 1),
-          )) {
-            bytes.writeUInt16LE(Math.round(value * 65535), offset);
-            offset += 2;
-          }
+// Neutral print response in encoded sRGB. Stronger dye separation in the
+// midtones, a brown toe and a warmer, less saturated highlight shoulder.
+const neutralPrint = [
+  [0, [11, 7, 5]],
+  [0.12, [31, 20, 14]],
+  [0.3, [76, 48, 29]],
+  [0.5, [136, 85, 48]],
+  [0.7, [202, 150, 99]],
+  [0.85, [232, 185, 137]],
+  [1, [249, 230, 197]],
+];
+
+export function referenceLook(r, g, b) {
+  const level = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+  const retained = smooth(0.055, 0.48, chroma);
+  const dye = 1 - 0.72 * retained;
+  const saturation = 0.58 + 0.29 * retained;
+  const high = Math.max(
+    1,
+    neutralPrint.findIndex(([x]) => level <= x),
+  );
+  const [left, start] = neutralPrint[high - 1];
+  const [right, end] = neutralPrint[high];
+  const fraction = (level - left) / (right - left);
+  const greenExcess = Math.max(0, g - Math.max(r, b));
+  return [r, g, b].map((channel, index) => {
+    const neutral =
+      (start[index] + (end[index] - start[index]) * fraction) / 255;
+    return clamp(
+      level +
+        (neutral - level) * dye +
+        (channel - level) * saturation -
+        (index === 1 ? 0.13 * greenExcess : 0),
+    );
+  });
+}
+
+function encodeCube(size, transform) {
+  const bytes = Buffer.alloc(6 * size ** 3);
+  let offset = 0;
+  for (let b = 0; b < size; b++) {
+    for (let g = 0; g < size; g++) {
+      for (let r = 0; r < size; r++) {
+        for (const value of transform(
+          r / (size - 1),
+          g / (size - 1),
+          b / (size - 1),
+        )) {
+          bytes.writeUInt16LE(Math.round(value * 65535), offset);
+          offset += 2;
         }
       }
     }
-    await writeFile(new URL(`amber-${size}.rgb16le`, destination), bytes);
   }
+  return bytes;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  await mkdir(destination, { recursive: true });
+  for (const size of [17, 33]) {
+    await writeFile(
+      new URL(`amber-${size}.rgb16le`, destination),
+      encodeCube(size, amberLook),
+    );
+  }
+  const authored = new URL(
+    "../../vintage-hybrid-authored-v1/lut/",
+    destination,
+  );
+  await mkdir(authored, { recursive: true });
+  await writeFile(
+    new URL("reference-33.rgb16le", authored),
+    encodeCube(33, referenceLook),
+  );
 }

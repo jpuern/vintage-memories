@@ -21,7 +21,7 @@ A primeira visita prepara a versão offline. Depois que o aplicativo concluir o 
 | Edição | Vintage Classic, Kodak 1970, Polaroid, Retro 1990, Classic Black & White e Cinematic Vintage. Intensidade de 0 a 100. O Vintage Classic v1 começa em 85%. |
 | Comparação | Alternância imediata entre original e editada, acessível por toque e teclado, mantendo escala e enquadramento. |
 | Preferência | Memorizar somente o ID do último estilo selecionado. A intensidade volta ao padrão do preset ao importar outra foto. Uma preferência inválida ou indisponível usa Vintage Classic. |
-| Exportação | JPEG por padrão a 95%, com opção PNG independentemente do formato de origem. PNG preserva transparência. JPEG compõe áreas transparentes sobre branco. O navegador salva um novo arquivo com sufixo `-vintage`. |
+| Exportação | JPEG por padrão a 95%, com opção PNG independentemente do formato de origem. PNG preserva transparência. JPEG compõe áreas transparentes sobre branco. O nome normalizado inclui variante do filtro, estágio quando aplicável e intensidade capturada no início do salvamento. No laboratório experimental, inclui também o identificador da configuração. |
 | Privacidade | Processamento no dispositivo. Sem contas, anúncios, analytics, telemetria, backend ou envio de fotos a serviços externos. O MVP usa memória de sessão e salva somente a foto que a pessoa pedir para exportar. |
 | Usabilidade | Uma tela, interface pt-BR, mobile-first, controles acessíveis e feedback de progresso e erros. |
 | PWA | Manifesto, ícones, instalação quando suportada e operação offline após a preparação do cache. |

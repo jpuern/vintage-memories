@@ -39,8 +39,13 @@ export const hybridManifest = {
   },
 } as const;
 
-export type ResourceId = keyof typeof hybridManifest;
-export type LutId = "lut17" | "lut33";
+export const referenceLutId = "reference33";
+export const referenceLut = {
+  file: "lut/reference-33.rgb16le",
+  size: 33,
+} as const;
+export type ResourceId = keyof typeof hybridManifest | typeof referenceLutId;
+export type LutId = "lut17" | "lut33" | typeof referenceLutId;
 export type PlaneId = Exclude<ResourceId, LutId>;
 
 export const authoredHybridManifest = {

@@ -49,3 +49,7 @@ Grão fino e cobertura de marcas subpixel ajustam amplitude ou cobertura conform
 | `retro-1990` | Retro 1990 | Planejado para VM-05. Cores de câmera compacta, grão e vazamento de luz suave. |
 | `classic-bw` | Classic Black & White | Planejado para VM-05. Luminância monocromática, contraste clássico e grão neutro. |
 | `cinematic-vintage` | Cinematic Vintage | Planejado para VM-05. Tonalização sutil de sombras e realces. |
+
+## Hybrid Reference Candidate
+
+A LUT de referência, a ordem dos efeitos, os parâmetros e os intervalos do Calibration Lab constam no [registro de calibração](HYBRID_CALIBRATION.md). O candidato está disponível no seletor experimental para comparação com as versões existentes.

@@ -41,7 +41,11 @@ port.onmessage = async ({ data }) => {
   } catch {
     port.postMessage({ error: true });
   } finally {
-    if (data.kind === "render" && data.preset.hybridPack === authoredHybridPack)
+    if (
+      data.kind === "render" &&
+      data.preset.hybridPack === authoredHybridPack &&
+      !data.preset.configurationKey
+    )
       resources.clear();
   }
 };

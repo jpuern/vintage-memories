@@ -104,7 +104,11 @@ export function createVintageRenderer(photo: ImportedPhoto) {
             loaded,
           );
         } finally {
-          if (preset.hybridPack === authoredHybridPack) resources.clear();
+          if (
+            preset.hybridPack === authoredHybridPack &&
+            !preset.configurationKey
+          )
+            resources.clear();
         }
       }
       return new ImageData(pixels, frame.width, frame.height);

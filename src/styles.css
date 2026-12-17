@@ -286,6 +286,80 @@ button:focus-visible {
   margin-top: 0;
 }
 
+.calibration {
+  width: 100%;
+  border: 1px solid var(--rule);
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.photo-stage__inner:has(.calibration:not([hidden])[open]) .photo-preview {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  background: var(--paper);
+}
+
+.photo-stage__inner:has(.calibration:not([hidden])[open])
+  .photo-preview
+  canvas {
+  max-height: min(37vh, 22rem);
+}
+
+.calibration summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.calibration-layer {
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.calibration-layer > label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+}
+
+.calibration-layer fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.calibration-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.calibration-slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.calibration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.calibration fieldset legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .export-controls:not([hidden]) {
   display: grid;
   justify-items: center;

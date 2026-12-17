@@ -1,5 +1,6 @@
 import { compileBlend } from "./blend-modes.ts";
 import {
+  clampUnit,
   type Effect,
   type EffectContext,
   lightness,
@@ -18,11 +19,12 @@ export function compileOverlay(
     effect.placement,
     context,
     effect.creaseLight,
+    effect.scale,
   );
   const blend = compileBlend(effect.mode);
   if (effect.placement === "surface") {
     return (pixel, u, v) => {
-      const value = sample(u, v);
+      const value = clampUnit((sample(u, v) - 0.5) * (effect.gain ?? 1) + 0.5);
       const coverage =
         effect.opacity *
         (0.37 + 0.63 * smoothstep(0.13, 0.78, lightness(pixel)));
@@ -33,6 +35,12 @@ export function compileOverlay(
   return (pixel, u, v) => {
     const value = sample(u, v);
     if (value > 0)
-      blend(pixel, red / 255, green / 255, blue / 255, value * effect.opacity);
+      blend(
+        pixel,
+        red / 255,
+        green / 255,
+        blue / 255,
+        value * effect.opacity * (effect.gain ?? 1),
+      );
   };
 }

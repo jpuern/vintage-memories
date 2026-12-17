@@ -49,3 +49,5 @@ python scripts/prepare-hybrid-asset.py corners .\staging\cantos-assimetricos.png
 ```
 
 A ferramenta de preparação fica fora do runtime. Os arquivos oriundos da sessão de edição do usuário não passam por ela.
+
+O [candidato de referência](HYBRID_CALIBRATION.md) acrescenta um cubo autoral de 33³. As texturas e máscaras existentes servem a ambos os Hybrids autorais. O registro de calibração contém o orçamento do build experimental atualizado.

@@ -78,6 +78,34 @@
               </button>
             </div>
             <p id="vintage-status" class="file-status" aria-live="polite"></p>
+            <details id="calibration" class="calibration" hidden>
+              <summary>Controles de calibração</summary>
+              <div id="calibration-fields"></div>
+              <div class="calibration-actions">
+                <button
+                  class="secondary-button"
+                  id="calibration-reset"
+                  type="button"
+                >
+                  Restaurar calibração
+                </button>
+                <button
+                  class="secondary-button"
+                  id="calibration-save"
+                  type="button"
+                >
+                  Exportar JSON
+                </button>
+                <button
+                  class="secondary-button"
+                  id="calibration-load"
+                  type="button"
+                >
+                  Importar JSON
+                </button>
+              </div>
+              <p id="calibration-status" class="file-status" role="status"></p>
+            </details>
           </div>
           <div class="export-controls" id="export-controls" hidden>
             <div class="export-actions">

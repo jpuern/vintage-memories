@@ -54,6 +54,8 @@ export type Effect =
       mode: BlendMode;
       tint: Rgb;
       opacity: number;
+      gain?: number;
+      scale?: number;
       creaseLight?: boolean;
     }
   | ({ kind: "tone" } & ToneParameters)
@@ -88,6 +90,8 @@ export interface Preset {
   description: string;
   version: number;
   patternFamily?: string;
+  configurationKey?: string;
+  exportTag?: string;
   intensity: { min: number; max: number; default: number; step: number };
   effects: readonly Effect[];
 }

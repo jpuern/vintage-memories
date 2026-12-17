@@ -8,7 +8,10 @@ import {
   type HybridPack,
   hybridManifest,
   hybridPack,
+  type LutId,
   type ResourceId,
+  referenceLut,
+  referenceLutId,
   residentLimit,
 } from "./manifest.ts";
 
@@ -78,13 +81,14 @@ export function createHybridCache(signal?: AbortSignal) {
   let compressedBytes = 0;
   let residentBytes = 0;
   let activePack: HybridPack | undefined;
+  let activeLut: LutId | undefined;
 
   const clear = () => {
-    for (const id of Object.keys(hybridManifest) as ResourceId[])
-      delete decoded[id];
+    for (const id of Object.keys(decoded) as ResourceId[]) delete decoded[id];
     compressedBytes = 0;
     residentBytes = 0;
     activePack = undefined;
+    activeLut = undefined;
   };
 
   return {
@@ -94,7 +98,9 @@ export function createHybridCache(signal?: AbortSignal) {
     },
     async load(preset: Preset): Promise<HybridResources | undefined> {
       const ids = new Set<ResourceId>();
+      let lut: LutId | undefined;
       for (const effect of preset.effects) {
+        if (effect.kind === "lut3d") lut = effect.resource;
         if (effect.kind === "lut3d" || effect.kind === "surface-overlay")
           ids.add(effect.resource);
       }
@@ -104,8 +110,10 @@ export function createHybridCache(signal?: AbortSignal) {
       }
 
       const pack = preset.hybridPack ?? hybridPack;
-      if (pack !== activePack) clear();
+      if (pack !== activePack || (lut && activeLut && lut !== activeLut))
+        clear();
       activePack = pack;
+      activeLut = lut ?? activeLut;
       const manifest =
         pack === authoredHybridPack ? authoredHybridManifest : hybridManifest;
 
@@ -113,8 +121,13 @@ export function createHybridCache(signal?: AbortSignal) {
       for (const id of ids) {
         if (decoded[id]) continue;
         signal?.throwIfAborted();
-        const item = manifest[id];
-        const assetPack = "size" in item ? hybridPack : pack;
+        const item = id === referenceLutId ? referenceLut : manifest[id];
+        const assetPack =
+          id === referenceLutId
+            ? authoredHybridPack
+            : "size" in item
+              ? hybridPack
+              : pack;
         const path = new URL(
           `hybrid/${assetPack}/${item.file}`,
           new URL(import.meta.env.BASE_URL, location.origin),

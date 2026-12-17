@@ -65,12 +65,16 @@ export function compileSampler(
   placement: Placement,
   { spanX, spanY, seed, samplingEdge }: EffectContext,
   creaseLight = false,
+  scale = 1,
 ): (u: number, v: number) => number {
   const short = Math.min(spanX, spanY);
   const stretchX = spanX / short;
   const stretchY = spanY / short;
   const phase = (seed & 0xffff) / 65536;
   const stride = (seed >>> 16) % 4;
+  const edgeDepth = 0.015 * scale;
+  const cornerSize = 0.075 * scale;
+  const creaseSize = 0.12 * scale;
 
   if (placement === "surface") {
     const levels = plane.levels ?? [plane];
@@ -123,25 +127,25 @@ export function compileSampler(
     if (placement === "edge") {
       const vertical = x < y;
       const distance = vertical ? x : y;
-      if (distance >= 0.015) return 0;
+      if (distance >= edgeDepth) return 0;
       const along = (vertical ? v * stretchY : u * stretchX) * 2.7 + phase;
       const side = vertical ? Number(right) : 2 + Number(bottom);
       return sample(
         wrap(along),
-        distance / 0.015,
+        distance / edgeDepth,
         0,
         (Math.floor(along) + side + stride) % 4,
       );
     }
     const corner = (Number(right) + 2 * Number(bottom) + stride) % 4;
     if (placement === "corner") {
-      return x < 0.075 && y < 0.075
-        ? sample(x / 0.075, y / 0.075, corner % 2, corner >>> 1)
+      return x < cornerSize && y < cornerSize
+        ? sample(x / cornerSize, y / cornerSize, corner % 2, corner >>> 1)
         : 0;
     }
     // Paired cells share the same origin, geometry and seed.
-    return corner < 2 && x < 0.12 && y < 0.12
-      ? sample(x / 0.12, y / 0.12, Number(creaseLight), corner)
+    return corner < 2 && x < creaseSize && y < creaseSize
+      ? sample(x / creaseSize, y / creaseSize, Number(creaseLight), corner)
       : 0;
   };
 }

@@ -1,6 +1,7 @@
 import type { Preset } from "./effects.ts";
 
 export const vintageClassic: Preset = {
+  exportTag: "vintage-classic-v1",
   id: "vintage-classic",
   name: "Vintage Classic",
   description:

@@ -65,6 +65,7 @@ export function initializeExportControls() {
 
     clearDownload();
     const snapshot = photo;
+    const captured = selection;
     const selectedFormat =
       format.value === "image/png" ? "image/png" : "image/jpeg";
     const controller = new AbortController();
@@ -78,7 +79,7 @@ export function initializeExportControls() {
           photo: snapshot.source,
           seed: snapshot.seed,
 
-          ...selection,
+          ...captured,
           format: selectedFormat,
         },
         controller.signal,
@@ -92,7 +93,12 @@ export function initializeExportControls() {
       controller.signal.throwIfAborted();
       resultUrl = URL.createObjectURL(blob);
       download.href = resultUrl;
-      download.download = exportFilename(snapshot.file.name, selectedFormat);
+      download.download = exportFilename(
+        snapshot.file.name,
+        selectedFormat,
+        captured.preset,
+        captured.intensity,
+      );
       downloadRegion.hidden = false;
       status.textContent =
         "Foto pronta. Se o download não começar, use o link abaixo.";

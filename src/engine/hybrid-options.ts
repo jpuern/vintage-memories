@@ -69,9 +69,15 @@ const full: readonly Effect[] = [
   },
 ];
 
-function stage(id: string, name: string, effects: readonly Effect[]): Preset {
+function stage(
+  id: string,
+  name: string,
+  suffix: string,
+  effects: readonly Effect[],
+): Preset {
   return {
     id,
+    exportTag: `hybrid-synthetic-${suffix}`,
     name,
     effects,
     version: 1,
@@ -82,15 +88,16 @@ function stage(id: string, name: string, effects: readonly Effect[]): Preset {
 }
 
 export const hybridOptions = [
-  stage("hybrid-lut", "Hybrid · LUT", [lut]),
-  stage("hybrid-grain", "Hybrid · LUT + grão", [lut, grain]),
-  stage("hybrid-paper", "Hybrid · LUT + papel", [lut, paper]),
-  stage("hybrid-full", "Hybrid · composição completa", full),
+  stage("hybrid-lut", "Hybrid · LUT", "lut", [lut]),
+  stage("hybrid-grain", "Hybrid · LUT + grão", "lut-grain", [lut, grain]),
+  stage("hybrid-paper", "Hybrid · LUT + papel", "lut-paper", [lut, paper]),
+  stage("hybrid-full", "Hybrid · composição completa", "full", full),
 ] as const;
 
 export const authoredHybridOptions = hybridOptions.map((preset) => ({
   ...preset,
   id: preset.id.replace("hybrid-", "hybrid-authored-"),
+  exportTag: preset.exportTag?.replace("synthetic", "autoral"),
   name: preset.name.replace("Hybrid", "Hybrid autoral"),
   description:
     "Vintage Classic Hybrid com recursos gráficos autorais de avaliação.",

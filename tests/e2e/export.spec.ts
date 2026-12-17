@@ -88,7 +88,7 @@ test("baixa JPEG por padrão, normaliza EXIF e remove o bloco GPS do arquivo ger
     page,
     page.getByRole("button", { name: "Salvar foto" }),
   );
-  expect(result.name).toBe("gps-oriented-vintage.jpg");
+  expect(result.name).toBe("gps-oriented-vintage-classic-v1-0.jpg");
   expect(result.metadata.mime).toBe("image/jpeg");
   expect([
     result.metadata.width,
@@ -116,7 +116,7 @@ test("preserva alfa no PNG e usa branco para transparência no JPEG", async ({
   const button = page.getByRole("button", { name: "Salvar foto" });
   await format.selectOption("image/png");
   const png = await save(page, button);
-  expect(png.name).toBe("portrait-alpha-vintage.png");
+  expect(png.name).toBe("portrait-alpha-vintage-classic-v1-85.png");
   expect(png.metadata.mime).toBe("image/png");
   expect([png.metadata.width, png.metadata.height]).toEqual([48, 72]);
   expect((await sampleFile(page, png.bytes, "image/png"))[3]).toEqual([
@@ -251,10 +251,15 @@ test("bloqueia cliques duplicados e usa o formato escolhido no início", async (
   await page
     .getByRole("combobox", { name: "Formato" })
     .selectOption("image/png");
+  await page
+    .getByRole("combobox", { name: "Comparação experimental" })
+    .selectOption("soft-vintage");
   await page.getByRole("slider").fill("0");
   await page.evaluate(() => window.dispatchEvent(new Event("release-export")));
   const download = await pending;
-  expect(download.suggestedFilename()).toBe("portrait-alpha-vintage.jpg");
+  expect(download.suggestedFilename()).toBe(
+    "portrait-alpha-vintage-classic-v1-85.jpg",
+  );
   const captured = await readFile(await download.path());
   expect(
     (await sampleFile(page, captured, "image/jpeg"))[1]?.[0],

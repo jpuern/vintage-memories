@@ -2,6 +2,7 @@ import { fitWithinMaxEdge } from "../engine/geometry.ts";
 import { PhotoImportError } from "./import-error.ts";
 import { type InspectedPhoto, inspectPhoto } from "./inspect-photo.ts";
 import { imageLimits } from "./limits.ts";
+import { seedPhoto } from "./photo-seed.ts";
 
 interface PreviewSize {
   width: number;
@@ -17,6 +18,7 @@ interface DecodedImage {
 
 export interface ImportedPhoto {
   file: File;
+  seed: number;
   originalSize: PreviewSize;
   canvas: HTMLCanvasElement;
 }
@@ -163,6 +165,7 @@ export async function importPhoto(
   signal: AbortSignal,
 ): Promise<ImportedPhoto> {
   const photo = await inspectPhoto(file, signal);
+  const seed = await seedPhoto(file, signal);
   const size = getPreviewDecodeSize(photo);
   signal.throwIfAborted();
   const decoded = await decodePreview(photo, size);
@@ -171,6 +174,7 @@ export async function importPhoto(
     signal.throwIfAborted();
     return {
       file,
+      seed,
       originalSize: orientSize(
         { width: photo.width, height: photo.height },
         photo.orientation,

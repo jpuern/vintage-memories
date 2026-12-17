@@ -1,23 +1,49 @@
 # Motor e estilos fotográficos
 
-## Presets iniciais
+## Leitura das referências do Vintage Classic
 
-| ID estável | Estilo | Direção de referência |
+As duas imagens anexadas foram usadas como referência visual privada. A comparação foi feita pela aparência geral da impressão, com atenção às superfícies neutras, às áreas de cor e às marcas físicas. As fotos pessoais ficaram fora do repositório, dos testes e do build.
+
+| Aspecto | Diferença observada | Tradução no preset |
 | --- | --- | --- |
-| `vintage-classic` | Vintage Classic | Calor e sépia, cores envelhecidas, contraste suave, grão, papel, poeira e pequenos arranhões, bordas gastas e vinheta suave. Lembrança de álbum de família. |
-| `kodak-1970` | Kodak 1970 | Calor, saturação moderada, grão de filme e sombras elevadas. |
-| `polaroid` | Polaroid | Cores suaves, contraste reduzido e moldura branca instantânea com margem inferior mais larga. |
-| `retro-1990` | Retro 1990 | Cores de câmera compacta, grão e imperfeições discretas, com vazamento de luz suave. |
-| `classic-bw` | Classic Black & White | Luminância monocromática em intensidade máxima, contraste clássico e grão analógico neutro. |
-| `cinematic-vintage` | Cinematic Vintage | Tonalização sutil de sombras e altas luzes, contraste suave e saturação contida. |
+| Paleta e temperatura | O original tem cinzas neutros e cores frias reconhecíveis. Na referência, parede e piso passam a bege e âmbar, e os tons escuros ganham marrom. Ainda há vestígios de azul esverdeado e rosa. | Aquecer realces e meios-tons, reduzir saturação e adicionar sépia parcial. Usar gradação por faixa de luminância para conservar diferenças entre cores. |
+| Contraste, curva e desbotamento | Os realces parecem bege de papel, com menos branco puro. As sombras têm densidade, mas a leitura dos detalhes continua possível. | Suavizar os extremos da curva, elevar suavemente a base das sombras, comprimir o topo e combinar com fade moderado. |
+| Grão e material | Em superfícies relativamente planas, a referência apresenta granulação fina irregular e variação difusa de papel. | Somar grão dependente da luminância com campos de textura fina e manchas de baixa frequência em escalas diferentes. |
+| Vinheta e envelhecimento | A periferia é mais escura, os cantos têm desgaste acentuado e há pequenas marcas claras e fios finos perto das bordas. | Aplicar vinheta gradual. Concentrar poeira, riscos afilados e manchas fora do centro. Clarear as fibras da borda irregular com uma camada estreita de papel. |
+| Composição e detalhes | Há diferenças de contorno, enquadramento e objetos entre as imagens. | Limitar o tratamento à cor e à superfície da imagem orientada. Cada pixel de saída corresponde à mesma posição da foto original. |
 
-Os nomes são rótulos descritivos dos estilos. Usar tipografia da interface e materiais próprios para os controles.
+O ponto de partida usa **85%**. A referência tem coloração intensa e desgaste evidente. A regulagem inicial mantém a leitura do conteúdo e deixa margem até 100% para quem quiser acentuar o efeito. A aprovação estética depende da avaliação do produto.
 
-## Pipeline
+## Vintage Classic v1
 
-1. **Tonalidade e cor.** Aplicar curvas tonais, contraste, fade, saturação, temperatura, sépia e color grading a partir de parâmetros independentes por preset. As suboperações neutras têm valores de identidade.
-2. **Características analógicas.** Aplicar film grain, vignette, light leaks, dust, scratches, paper texture e aged borders. Derivar deterministicamente a seed da fonte, por exemplo com um hash versionado de bytes do arquivo, e calculá-la uma vez por importação. Derivar a seed de cada efeito a partir da seed da fonte e do ID estável do efeito. Conservar essas seeds na sessão. Usar coordenadas normalizadas no enquadramento orientado, com o centro do pixel representado por `(x + 0,5) / largura` e `(y + 0,5) / altura`. A mesma posição e seed devem reproduzir a mesma amostra, independentemente de ordem, faixa ou resolução. Ajustar a amostragem do grão fino quando necessário para reduzir aliasing, mantendo escala, densidade e aparência comparáveis.
-3. **Intensidade e moldura.** Interpolar o resultado dos efeitos em relação à foto original. A moldura tem sua largura modulada pela intensidade e mantém a imagem inteira proporcional dentro da área restante. Em 0, devolver os pixels decodificados da fonte, sem moldura. Preservar alfa onde o efeito não adiciona moldura.
-4. **Saída.** Usar os mesmos parâmetros e ordem em prévia e exportação. Validar correspondência visual após redimensionar a exportação para a resolução de prévia. Comparar a distribuição do grão por região, pois a renderização em escalas diferentes pode variar em nível de pixel.
+O preset declara ID, nome, descrição, versão, ordem, parâmetros e faixa de intensidade. A configuração canônica está em [vintage-classic.ts](../src/engine/vintage-classic.ts).
 
-Ajuste de cor opera sobre os pixels decodificados. Texturas e marcas são procedurais, com opacidade contida e preferência por regiões periféricas. O motor usa a geometria orientada original, sem recortes, deformações ou mudanças nas feições e posições relativas das pessoas. Para Polaroid, encaixar toda a foto proporcionalmente dentro da moldura. As referências do Vintage Classic serão fornecidas durante a implementação e o refinamento. Usar fixtures sintéticas para a base técnica e amostras autorizadas de vários tons de pele, iluminações e formatos na calibração.
+| Ordem | Efeito | Valores iniciais a 100% |
+| --- | --- | --- |
+| 1 | Brilho, contraste, saturação, temperatura, sépia, curva, fade e gradação | Brilho +0,004, contraste 0,92, saturação 0,62, temperatura 0,56, sépia 0,49 e fade 0,075. Curva base em 0→0, 0,15→0,126, 0,50→0,496, 0,80→0,815 e 1→1. Sombras +0,012 e realces −0,044. |
+| 2 | Textura de papel | Intensidade de 15 níveis RGB, com escala de 159 células no eixo maior e um segundo campo difuso. |
+| 3 | Grão de filme | Amplitude de 14 níveis RGB, escala de 810 células e variação maior em meios-tons. |
+| 4 | Vinheta | Início em raio normalizado de 0,52, atenuação máxima de 0,25 e leve aquecimento periférico. |
+| 5 | Manchas | 12 manchas suaves, periféricas, com opacidade máxima de 0,15. |
+| 6 | Poeira | 113 partículas claras ou escuras, com preferência pela periferia e opacidade máxima de 0,37 antes da filtragem pela amostragem. |
+| 7 | Arranhões | 13 traços curtos afilados, preferencialmente periféricos e com opacidade máxima de 0,35. |
+| 8 | Bordas gastas | Largura nominal de 0,63% do lado maior e raio de canto de 2,2%. Erosão irregular e tingimento de papel sem corte ou mudança de alfa. |
+
+## Execução e consistência entre escalas
+
+O núcleo opera sobre buffers RGBA com dimensões fixas. A interface lê o Canvas original uma vez por sessão. O Worker calcula o efeito completo na primeira intensidade positiva, guarda o resultado e interpola entre os pesos 0% e 100% nos ajustes subsequentes. Em 0%, o editor mostra o próprio Canvas original. O alfa da fonte permanece intacto em todos os níveis.
+
+Uma seed é derivada do tamanho e de três janelas de até 16 KiB do arquivo. A seed, o ID e a versão do preset determinam as subseeds por efeito. Alterações de intensidade conservam a distribuição; outra codificação da mesma foto pode gerar outra seed. Os campos, a vinheta e as marcas usam coordenadas normalizadas no quadro orientado, com posições globais também em renderizações por faixa.
+
+Grão fino e cobertura de marcas subpixel ajustam amplitude ou cobertura conforme o tamanho da amostra. O redimensionamento e o arredondamento para pixels inteiros também mudam a amostra exata. Na futura exportação, usar o mesmo preset, a mesma seed e a mesma proporção orientada. Comparar aspecto, posição das marcas e densidade média após redimensionar a saída para o tamanho da prévia.
+
+## Catálogo
+
+| ID estável | Estilo | Estado |
+| --- | --- | --- |
+| `vintage-classic` | Vintage Classic | Implementado na VM-03, aguardando avaliação visual. |
+| `kodak-1970` | Kodak 1970 | Planejado para VM-05. Calor, saturação moderada, grão de filme e sombras elevadas. |
+| `polaroid` | Polaroid | Planejado para VM-05. Cores suaves e moldura branca que acomoda a foto inteira. |
+| `retro-1990` | Retro 1990 | Planejado para VM-05. Cores de câmera compacta, grão e vazamento de luz suave. |
+| `classic-bw` | Classic Black & White | Planejado para VM-05. Luminância monocromática, contraste clássico e grão neutro. |
+| `cinematic-vintage` | Cinematic Vintage | Planejado para VM-05. Tonalização sutil de sombras e realces. |

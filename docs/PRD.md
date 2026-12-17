@@ -18,9 +18,9 @@ A primeira visita prepara a versão offline. Depois que o aplicativo concluir o 
 | Área | Requisito |
 | --- | --- |
 | Importação | Uma imagem por vez. JPEG, PNG e WebP estáticos com decodificação válida. O aplicativo explica arquivos corrompidos, formatos fora do suporte inicial e limites excedidos. |
-| Edição | Vintage Classic, Kodak 1970, Polaroid, Retro 1990, Classic Black & White e Cinematic Vintage. Intensidade de 0 a 100, inicialmente 100. |
+| Edição | Vintage Classic, Kodak 1970, Polaroid, Retro 1990, Classic Black & White e Cinematic Vintage. Intensidade de 0 a 100. O Vintage Classic v1 começa em 85%. |
 | Comparação | Alternância imediata entre original e editada, acessível por toque e teclado, mantendo escala e enquadramento. |
-| Preferência | Memorizar somente o ID do último estilo selecionado. Intensidade volta a 100 ao importar outra foto. Uma preferência inválida ou indisponível usa Vintage Classic. |
+| Preferência | Memorizar somente o ID do último estilo selecionado. A intensidade volta ao padrão do preset ao importar outra foto. Uma preferência inválida ou indisponível usa Vintage Classic. |
 | Exportação | JPEG para JPEG de origem e PNG para PNG ou WebP de origem. Preservar transparência no PNG fora da moldura; JPEG usa qualidade inicial 0,92. Registrar o resultado em uma nova imagem. |
 | Privacidade | Processamento no dispositivo. Sem contas, anúncios, analytics, telemetria, backend ou envio de fotos a serviços externos. O MVP usa memória de sessão e salva somente a foto que a pessoa pedir para exportar. |
 | Usabilidade | Uma tela, interface pt-BR, mobile-first, controles acessíveis e feedback de progresso e erros. |

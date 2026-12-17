@@ -5,6 +5,7 @@ import {
   importPhoto,
   releasePreview,
 } from "../image/preview";
+import { initializeVintageControls } from "./vintage-controls";
 
 const importMessages: Record<PhotoImportError["code"], string> = {
   empty: "O arquivo está vazio. Escolha outra foto.",
@@ -43,6 +44,7 @@ export function initializeEditor(): void {
     throw new Error("Controles do editor indisponíveis.");
   }
 
+  const vintageControls = initializeVintageControls(preview);
   let current: ImportedPhoto | undefined;
   let queued: File | undefined;
   let active: AbortController | undefined;
@@ -51,7 +53,9 @@ export function initializeEditor(): void {
     const hasSelection = Boolean(current || loading);
     chooseButton.textContent = hasSelection ? "Trocar foto" : "Escolher foto";
     removeButton.hidden = !hasSelection;
-    photoHeading.textContent = current ? "Foto original" : "Selecione uma foto";
+    photoHeading.textContent = current
+      ? "Prévia da foto"
+      : "Selecione uma foto";
     photoPlaceholder.hidden = Boolean(current);
     preview.hidden = !current;
     preview.setAttribute("aria-busy", String(loading));
@@ -63,9 +67,7 @@ export function initializeEditor(): void {
   };
 
   const setPhoto = (next?: ImportedPhoto): void => {
-    if (current) {
-      releasePreview(current.canvas);
-    }
+    const previous = current;
 
     current = next;
     if (next) {
@@ -75,9 +77,10 @@ export function initializeEditor(): void {
         "aria-label",
         `Prévia da foto original, ${width} por ${height} pixels`,
       );
-      preview.replaceChildren(next.canvas);
-    } else {
-      preview.replaceChildren();
+    }
+    vintageControls.setPhoto(next);
+    if (previous) {
+      releasePreview(previous.canvas);
     }
   };
 

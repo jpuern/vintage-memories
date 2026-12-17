@@ -27,8 +27,6 @@
           <h2 id="photo-heading">Selecione uma foto</h2>
           <p class="photo-stage__formats">JPEG, PNG ou WebP</p>
           <div class="photo-preview" id="photo-preview" hidden></div>
-          <p class="file-status" id="file-status" role="status"></p>
-          <p class="file-error" id="file-error" role="alert"></p>
           <div class="photo-stage__actions">
             <button id="choose-photo" type="button">Escolher foto</button>
             <button
@@ -40,6 +38,45 @@
               Remover foto
             </button>
           </div>
+          <div class="vintage-controls" id="vintage-controls" hidden>
+            <fieldset class="view-switcher" aria-label="Comparar prévias">
+              <button
+                class="secondary-button"
+                id="view-original"
+                type="button"
+                aria-pressed="false"
+              >
+                Original
+              </button>
+              <button
+                class="secondary-button"
+                id="view-vintage"
+                type="button"
+                aria-pressed="true"
+              >
+                Vintage Classic
+              </button>
+            </fieldset>
+            <div class="intensity">
+              <label for="vintage-intensity">Intensidade</label>
+              <output
+                id="intensity-value"
+                for="vintage-intensity"
+                aria-hidden="true"
+              ></output>
+              <input id="vintage-intensity" type="range">
+              <button
+                class="secondary-button"
+                id="reset-intensity"
+                type="button"
+              >
+                Restaurar padrão
+              </button>
+            </div>
+            <p id="vintage-status" class="file-status" aria-live="polite"></p>
+          </div>
+          <p class="file-status" id="file-status" role="status"></p>
+          <p class="file-error" id="file-error" role="alert"></p>
           <input
             id="photo-file"
             type="file"

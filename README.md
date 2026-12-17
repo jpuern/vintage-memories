@@ -4,7 +4,7 @@ Editor de fotos vintage em português do Brasil, planejado como uma PWA de pági
 
 ## Estado do projeto
 
-A VM-02 entrega a importação local de JPEG, PNG e WebP estáticos e a prévia da foto original. O editor valida o conteúdo, exibe a foto com a orientação EXIF normalizada e permite trocar ou remover o arquivo com segurança. Aplicação de filtros, exportação e PWA permanecem nas próximas tarefas. A VM-03 aguarda aprovação.
+A VM-03 entrega o motor modular e a prévia automática do **Vintage Classic**. O filtro aguarda avaliação visual. Exportação, outros presets e PWA permanecem nas próximas tarefas.
 
 ## Executar localmente
 
@@ -15,7 +15,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto de até 64 MiB e 24 megapixels. A prévia tem lado maior de até 1280 px. O arquivo fica em memória durante a edição.
+Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto de até 64 MiB e 24 megapixels. A prévia tem lado maior de até 1280 px. O arquivo fica em memória durante a edição. A prévia começa em 85%. Compare pelos botões **Original** e **Vintage Classic**, use o controle de 0 a 100% e selecione **Restaurar padrão** para voltar a 85%.
 
 ## Validação
 
@@ -39,7 +39,7 @@ Remove-Item Env:PLAYWRIGHT_CHANNEL
 
 `npm run format` formata os arquivos de código e configuração. O lockfile é gerado pelo npm.
 
-Para repetir as medições de importação e prévia em desktop, configure o mesmo canal de navegador e execute `npm run bench:preview` com a porta local 5173 livre. O script gera as imagens sintéticas no dispositivo.
+Para repetir as medições de importação e prévia em desktop, configure o mesmo canal de navegador e execute `npm run bench:preview` com a porta local 5173 livre. O script gera as imagens sintéticas no dispositivo. Para medir a prévia vintage, use `npm run bench:vintage` com a mesma configuração.
 
 O aplicativo tem zero dependências de produção. As dependências de desenvolvimento são Vite, TypeScript, tipos do Node.js, Biome e Playwright Test. [Registro de decisões e versões](docs/DECISIONS.md)
 

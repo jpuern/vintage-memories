@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** fluxo vertical (Fase 2). A Foundation foi aprovada e a VM-02 foi entregue para revisão. A VM-03 começa após aprovação da VM-02.
+**Fase atual:** fluxo vertical (Fase 2). A Foundation e a VM-02 foram aprovadas. A VM-03 está implementada e aguarda avaliação visual. A VM-04 começa após essa aprovação.
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |

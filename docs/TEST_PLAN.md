@@ -73,3 +73,28 @@ A suíte cobre JPEG progressivo, PNG com alfa, WebP VP8/VP8L, assinatura em desa
 | 24 MP, 6000 × 4000 | PNG | 16968 | 298,3 | 441,9 | 4,3 | 770,0 | 837,9 |
 
 Essas medições descrevem as fixtures e o desktop testado. A capacidade real do decoder, o custo de PNG com CRC e a memória para imagens grandes continuam sujeitos à validação em Android e iOS físicos. Firefox e Safari também permanecem na matriz futura.
+
+
+## Resultados da VM-03
+
+| Verificação | Resultado |
+| --- | --- |
+| `npm run lint` | 42 arquivos checados, sem diagnósticos. |
+| `npm run typecheck` | Código de saída 0. |
+| `npm run test:unit` | 30 testes passaram, incluindo controles de cor isolados, efeitos individuais, ordem, intensidades, seed, faixas, extremos tonais e alfa. |
+| `npm run test:e2e` | 15 testes passaram no Chrome e 15 no Edge. Cobertura inclui comparação, restauração do padrão, fila, remoção, fallback sem Worker, privacidade e tela de 320 CSS px. |
+| `npm run build` | Build de produção passou em ambas as execuções E2E, incluindo o módulo Worker. |
+| Conferência local com o original fornecido | A foto abriu no Chrome e os modos original e vintage mantiveram os mesmos 960 × 1280 px de prévia. Nenhum arquivo pessoal ou derivado foi gravado. |
+
+### Benchmark no desktop
+
+`PLAYWRIGHT_CHANNEL=chrome` com `npm run bench:vintage`, no mesmo Windows desktop da VM-02, Intel Core i7-8750H, 16 GiB de RAM, Chrome headless 159.0.8154.60 e Node.js 22.13.0. Foram usados os mesmos JPEGs sintéticos da VM-02, com cinco amostras por tamanho após aquecimento. O tempo de preset é o intervalo entre o pedido ao Worker e o retorno dos pixels; inclui a transferência. O total vai do evento local de importação à primeira prévia vintage disponível no Canvas, sem tempo do seletor. Ajustes e rajadas são observados por quadro de animação.
+
+| Fonte | VM-02 original mediano (ms) | VM-03 preset mediano (ms) | VM-03 importação mediana / máxima (ms) | Ajuste mediano (ms) | Último ajuste em rajada (ms) | Maior intervalo de quadro na rajada (ms) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 MP | 49,0 | 465,1 | 549,2 / 749,7 | 33,5 | 33,2 | 18,6 |
+| 8 MP | 68,3 | 376,9 | 466,3 / 566,1 | 33,4 | 33,3 | 17,1 |
+| 12 MP | 87,3 | 502,9 | 633,3 / 666,4 | 33,3 | 33,3 | 17,2 |
+| 24 MP | 384,5 | 374,0 | 516,0 / 566,4 | 33,5 | 33,3 | 19,5 |
+
+Vinte eventos em quatro quadros enviaram três pedidos ao Worker em cada amostra. A prévia processa apenas o quadro reduzido, de até 1280 px no lado maior. Por isso, o custo do preset depende da proporção da foto e do agendamento do navegador, além da resolução de origem. As colunas da VM-02 e da VM-03 vêm de sessões distintas e ilustram a diferença entre disponibilizar a foto original e disponibilizar a primeira versão vintage. A repetição de `npm run bench:preview` nesta entrega apresentou medianas JPEG de 55,6, 64,7, 81,7 e 131,7 ms. A diferença no caso de 24 MP reforça a variação entre sessões. A avaliação de desempenho em Android e iOS físicos, a matriz Firefox/Safari e a comparação com a futura exportação em resolução integral permanecem pendentes. A validação técnica não constitui aprovação estética.

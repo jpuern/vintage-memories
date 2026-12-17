@@ -14,6 +14,7 @@ async function fixture(
 }
 
 async function readPreview(page: Page) {
+  await page.getByRole("button", { name: "Original", exact: true }).click();
   const canvas = page.getByRole("img", { name: /Prévia da foto original/ });
   await expect(canvas).toBeVisible();
   return canvas.evaluate((element: HTMLCanvasElement) => {
@@ -132,6 +133,7 @@ test("exibe erros específicos para animação, arquivo incompleto, formato e fa
   await page.goto("/");
   const input = page.locator("input[type=file]");
   await input.setInputFiles(await fixture("square.webp"));
+  await page.getByRole("button", { name: "Original", exact: true }).click();
   const canvas = page.getByRole("img", { name: /Prévia da foto original/ });
   await expect(canvas).toBeVisible();
 
@@ -297,6 +299,7 @@ test("reduz a prévia sem alterar a proporção nem informar dimensões falsas n
       element.files = files.files;
       element.dispatchEvent(new Event("change", { bubbles: true }));
     });
+  await page.getByRole("button", { name: "Original", exact: true }).click();
   const canvas = page.getByRole("img", {
     name: "Prévia da foto original, 2000 por 1000 pixels",
   });

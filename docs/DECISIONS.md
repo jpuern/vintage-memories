@@ -1,6 +1,6 @@
 # Decisões e riscos
 
-As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detalham a Foundation aprovada e D13 a D15 registram a implementação da VM-02.
+As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detalham a Foundation aprovada. D13 a D15 registram a VM-02 aprovada e D16 a D18 registram a VM-03.
 
 | ID | Decisão | Justificativa e consequência |
 | --- | --- | --- |
@@ -22,6 +22,10 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 | D14 | Retirar o EXIF da cópia de decodificação e aplicar uma única transformação no Canvas. | Rotação e espelhamento ficam consistentes nos caminhos de bitmap e imagem. Os bytes da fonte retida em memória permanecem intactos. |
 | D15 | Usar API nativa assíncrona, prévia reduzida e uma decodificação ativa com fila de uma posição. | Evita decodificações simultâneas na troca rápida. O Canvas só recebe a prévia. A VM-02 dispensa um Worker adicional; CPU e memória do futuro motor serão avaliados quando houver trabalho por pixel. |
 
+| D16 | Compilar efeitos ordenados em um pipeline RGBA independente do DOM. | Os efeitos operam na mesma posição da foto e preservam o alfa. Faixas mantêm coordenadas globais para a futura exportação. |
+| D17 | Armazenar a prévia original e o efeito completo no Worker. | A primeira aplicação calcula texturas e gradação. Ajustes interpolam os buffers prontos, sem decodificar a foto ou gerar novas marcas. O fallback usa o mesmo pipeline em faixas cooperativas. |
+| D18 | Vintage Classic v1 com padrão em 85% e efeitos físicos contidos. | A referência orientou o âmbar, os realces de papel e a periferia desgastada. O balanço de cor e a intensidade das marcas aguardam a revisão visual do produto. |
+
 ## Riscos e oportunidades
 
 | Risco ou oportunidade | Impacto | Tratamento |
@@ -34,6 +38,7 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 | Regressões de aparência | Marcas fortes podem cobrir detalhes de rosto ou divergir entre prévia e saída. | Calibrar com retratos e paisagens autorizados. Usar ruído e geometria determinísticos, limitar opacidades e revisar a exportação redimensionada. |
 | Acesso ao registro npm e binários de teste | O DNS do sandbox retornou acesso negado, apresentado pelo npm como `ENOTFOUND`. A rede autorizada permitiu instalar as dependências. | Manter o registro oficial e TLS ativo. Para E2E nesta máquina, usar o Chrome instalado. Verificar disponibilidade de binários ou caches ao ampliar a matriz. |
 | Decodificação nativa em andamento | `createImageBitmap` pode alocar pixels na resolução integral durante o decode e não oferece cancelamento em curso. A foto mais recente pode aguardar esse trabalho. | Manter só uma decodificação ativa, cancelar inspeções antigas e fechar o resultado descartado. Medir dispositivos móveis antes de revisar os limites. |
+| Texturas em escalas diferentes | Grão e marcas muito finas podem ser amostrados de forma diferente ao redimensionar. | Preservar a seed e o campo normalizado. Atenuar grão fino e integrar cobertura de marcas conforme a resolução. Comparar a futura exportação redimensionada com a prévia. |
 | Disponibilidade de aparelhos físicos | Emulação não valida limites de memória, instalação ou destino de arquivo reais. | Definir os aparelhos de referência na Fase 4 e registrar a cobertura física antes de encerrar o MVP. |
 
 ## Referências técnicas

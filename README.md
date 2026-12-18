@@ -4,7 +4,7 @@ Editor de fotos vintage em português do Brasil, planejado como uma PWA de pági
 
 ## Estado do projeto
 
-O **Vintage Classic** aprovado é o filtro padrão a 100%. O catálogo inclui Kodak 1970, Polaroid, Retro 1990, Classic Black & White e Cinematic Vintage. A primeira avaliação estética dos cinco novos filtros está pendente.
+O **Vintage Classic** aprovado é o filtro padrão a 100%. O catálogo inclui Kodak 1970, Polaroid, Retro 1990, Classic Black & White e Cinematic Vintage. Vintage Classic, Polaroid e Classic Black & White estão aprovados para o MVP. Kodak 1970, Retro 1990 e Cinematic Vintage refinados aguardam avaliação estética.
 
 ## Executar localmente
 
@@ -17,7 +17,7 @@ npm run dev
 
 Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto de até 64 MiB e 24 megapixels. A prévia tem lado maior de até 1280 px. O arquivo fica em memória durante a edição. Selecione um estilo em **Filtro**, ajuste a intensidade de 0 a 100% ou use **Restaurar padrão**. Alterne entre o **Original** e a prévia do filtro. **Salvar foto** exporta nas dimensões originais orientadas. JPEG é o padrão a 95% e usa fundo branco em regiões transparentes. PNG preserva o alfa. O nome inclui filtro e intensidade, como `foto-vintage-classic-100.png`.
 
-Acrescente `?dev=1` ao endereço local para acessar variantes históricas, candidatos e o **Calibration Lab**, com importação e exportação de configurações JSON.
+Acrescente `?dev=1` ao endereço local para acessar baselines de filme, variantes históricas, candidatos e o **Calibration Lab**, com importação e exportação de configurações JSON.
 
 ## Validação
 

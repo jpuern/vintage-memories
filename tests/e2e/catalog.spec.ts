@@ -188,3 +188,38 @@ test("seleciona e exporta a Polaroid no catálogo offline", async ({
     await context.setOffline(false);
   }
 });
+
+test("compara e exporta os três baselines no modo de desenvolvimento", async ({
+  page,
+}) => {
+  await page.goto("/?dev=1");
+  await page.locator("#photo-file").setInputFiles(fixture);
+  const picker = page.getByRole("combobox", { name: "Filtro" });
+  const versions = [
+    ["kodak-1970", "Kodak 1970"],
+    ["retro-1990", "Retro 1990"],
+    ["cinematic-vintage", "Cinematic Vintage"],
+  ] as const;
+  for (const [id, name] of versions) {
+    await picker.selectOption(id);
+    const current = page.getByRole("img", {
+      name: `Prévia ${name}, intensidade 100%`,
+    });
+    await expect(current).toBeVisible();
+    const refined = await pixels(current);
+    await picker.selectOption(`${id}-v1`);
+    const baseline = page.getByRole("img", {
+      name: `Prévia ${name} v1, intensidade 100%`,
+    });
+    await expect(baseline).toBeVisible();
+    expect(await pixels(baseline)).not.toEqual(refined);
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Salvar foto" }).click(),
+    ]);
+    expect(await download.failure()).toBeNull();
+    expect(download.suggestedFilename()).toBe(
+      `portrait-alpha-${id}-v1-100.jpg`,
+    );
+  }
+});

@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { vintageFinalCandidate } from "../../src/engine/calibration.ts";
-import { officialPresets } from "../../src/engine/catalog.ts";
+import { filmBaselines, officialPresets } from "../../src/engine/catalog.ts";
+import type { Preset, Rgb } from "../../src/engine/effects.ts";
 import { compilePreset } from "../../src/engine/pipeline.ts";
+import { compileSplitTone } from "../../src/engine/split-tone.ts";
 import { printBounds } from "../../src/image/print-frame.ts";
 
 test("o Vintage Classic oficial usa exatamente o processamento aprovado", () => {
@@ -13,6 +15,67 @@ test("o Vintage Classic oficial usa exatamente o processamento aprovado", () => 
   assert.equal(classic.effects, vintageFinalCandidate.effects);
   assert.equal(classic.hybridPack, vintageFinalCandidate.hybridPack);
   assert.equal(new Set(officialPresets.map(({ id }) => id)).size, 6);
+});
+
+test("os filmes refinados mantêm os baselines e respondem de forma distinta a cor e luz", () => {
+  const byId = (id: string, presets: readonly Preset[] = officialPresets) => {
+    const found = presets.find((preset) => preset.id === id);
+    assert.ok(found);
+    return found;
+  };
+  const transform = (preset: Preset, input: Rgb) => {
+    const film = preset.effects.find((effect) => effect.kind === "split-tone");
+    assert.ok(film);
+    const rgb: Rgb = [...input];
+    compileSplitTone(film)(rgb, 0.5, 0.5);
+    return rgb;
+  };
+
+  const kodak = byId("kodak-1970");
+  const retro = byId("retro-1990");
+  const cinema = byId("cinematic-vintage");
+  for (const preset of [kodak, retro, cinema]) {
+    const baseline = byId(`${preset.id}-v1`, filmBaselines);
+    assert.equal(baseline.version, 1);
+    assert.equal(preset.version, 2);
+    assert.equal(baseline.patternFamily, preset.patternFamily);
+    assert.notDeepEqual(
+      transform(preset, [128, 128, 128]),
+      transform(baseline, [128, 128, 128]),
+    );
+  }
+  const kodakGreen = transform(kodak, [72, 164, 85]);
+  const [red, green, blue] = kodakGreen;
+  assert.ok(green > red && red > blue + 15);
+  const kodakWhite = transform(kodak, [255, 255, 255]);
+  assert.ok(kodakWhite[0] < 255 && kodakWhite[0] > kodakWhite[2] + 12);
+
+  const saturated: Rgb = [54, 130, 221];
+  const chroma = (rgb: Rgb) => Math.max(...rgb) - Math.min(...rgb);
+  assert.ok(
+    chroma(transform(retro, saturated)) <
+      chroma(transform(byId("retro-1990-v1", filmBaselines), saturated)) * 0.8,
+  );
+  const [retroRed, retroGreen, retroBlue] = transform(retro, [38, 38, 38]);
+  assert.ok(retroBlue > retroRed && retroRed > retroGreen);
+
+  const [shadowR, shadowG, shadowB] = transform(cinema, [38, 38, 38]);
+  assert.ok(shadowB > shadowG && shadowG > shadowR + 12);
+  const [lightR, lightG, lightB] = transform(cinema, [228, 228, 228]);
+  assert.ok(lightR > lightG && lightG > lightB + 12);
+  assert.ok(transform(cinema, [255, 255, 255])[0] < 255);
+  for (const skin of [
+    [114, 71, 49],
+    [214, 153, 122],
+  ] as const) {
+    const rendered = transform(cinema, [...skin]);
+    assert.ok(rendered[0] > rendered[1] && rendered[1] > rendered[2]);
+    assert.ok(
+      rendered.every(
+        (value, index) => Math.abs(value - (skin[index] ?? 0)) < 18,
+      ),
+    );
+  }
 });
 
 test("os filmes têm assinaturas distintas, preservam alfa e não simulam papel envelhecido", () => {

@@ -86,3 +86,8 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 - Promover a cadeia de efeitos, os recursos e a família de seed do Final Candidate integralmente. Usar a identidade `vintage-classic` e a intensidade inicial de 100%. Manter a versão anterior com identidade `vintage-classic-v1` e sua seed histórica.
 - Abrir as ferramentas de regressão e calibração pelo parâmetro `?dev=1`. O mesmo build pode ser avaliado offline com as variantes do laboratório.
 - Reutilizar gradação por faixas e curvas para os novos filmes. Compor a moldura da Polaroid na mesma resolução de saída e manter a área interna com alfa. [Decisões e parâmetros de cada filtro](PRESET_CATALOG.md)
+
+## Refinamento dos filmes complementares
+
+- Restringir a resposta cromática opcional às revisões de Kodak 1970, Retro 1990 e Cinematic Vintage. Reusar a gradação por faixa e as curvas do motor. Manter variantes v1 acessíveis em `?dev=1`, com as mesmas operações e famílias de seed.
+- Separar a saturação-base da resposta por luminância e croma. Proteger cores quentes moderadas mediante uma regra RGB local. Manter o acabamento dos três filtros aprovados. [Parâmetros e avaliação](PRESET_CATALOG.md)

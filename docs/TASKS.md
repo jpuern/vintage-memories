@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** O Vintage Classic foi aprovado como padrão. A VM-05 está implementada tecnicamente e a aprovação estética dos cinco novos estilos segue pendente.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** Vintage Classic, Polaroid e Classic Black & White foram aprovados para o MVP. A VM-05 está implementada tecnicamente e a revisão estética dos refinamentos de Kodak 1970, Retro 1990 e Cinematic Vintage segue pendente.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |

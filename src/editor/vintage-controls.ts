@@ -3,7 +3,7 @@ import {
   hybridReferenceCandidate,
   vintageFinalCandidate,
 } from "../engine/calibration";
-import { officialPresets } from "../engine/catalog";
+import { filmBaselines, officialPresets } from "../engine/catalog";
 import type { Preset } from "../engine/effects";
 import { authoredHybridOptions, hybridOptions } from "../engine/hybrid-options";
 import { vintageClassic } from "../engine/vintage-classic";
@@ -85,6 +85,7 @@ export function initializeVintageControls(
       },
       { label: "Hybrid · recursos sintéticos", options: hybridOptions },
       { label: "Hybrid · recursos autorais", options: authoredHybridOptions },
+      { label: "Filmes · versões anteriores", options: filmBaselines },
       { label: "Desenvolvimento", options: [calibration.preset] },
     ];
     for (const { label, options } of groups) {

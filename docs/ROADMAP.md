@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** catálogo e UX (Fase 3). O fluxo vertical da Fase 2 foi aprovado e o Vintage Classic usa o acabamento escolhido no Final Candidate. A implementação técnica da VM-05 disponibiliza os seis filtros. A revisão estética dos cinco novos, a persistência e o acabamento de UX seguem pendentes. Consulte o [catálogo de filtros](PRESET_CATALOG.md).
+**Fase atual:** catálogo e UX (Fase 3). O fluxo vertical da Fase 2 foi aprovado e o Vintage Classic usa o acabamento escolhido no Final Candidate. A implementação técnica da VM-05 disponibiliza os seis filtros. Vintage Classic, Polaroid e Classic Black & White foram aprovados. A avaliação estética de Kodak 1970, Retro 1990 e Cinematic Vintage refinados, a persistência e o acabamento de UX seguem pendentes. Consulte o [catálogo de filtros](PRESET_CATALOG.md).
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |

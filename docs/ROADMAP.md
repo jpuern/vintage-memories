@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** PWA e robustez (Fase 4). Os seis filtros foram aprovados para o MVP e a interface definitiva está implementada. O build instalável está implementado e a próxima prioridade é validar a experiência em aparelhos móveis físicos. Consulte o [design](DESIGN.md) e o [catálogo](PRESET_CATALOG.md).
+**Fase atual:** PWA e robustez (Fase 4). Os seis filtros foram aprovados para o MVP e a interface definitiva está implementada. O build instalável está implementado e a publicação em GitHub Pages precede a validação em aparelhos móveis físicos. Consulte o [design](DESIGN.md) e o [catálogo](PRESET_CATALOG.md).
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |

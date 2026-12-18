@@ -79,7 +79,7 @@ test("renderiza as oito orientações EXIF JPEG e verifica a posição dos pixel
     [3, 1, 2, 0],
     [1, 3, 0, 2],
   ];
-  await page.goto("/");
+  await page.goto("./");
   for (const [index, expected] of quadrants.entries()) {
     const name = `orientation-${index + 1}.jpg`;
     await page.locator("input[type=file]").setInputFiles(await fixture(name));
@@ -95,7 +95,7 @@ test("renderiza as oito orientações EXIF JPEG e verifica a posição dos pixel
 test("usa o conteúdo quando extensão e MIME estão errados e mantém o alfa do PNG", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page
     .locator("input[type=file]")
     .setInputFiles(
@@ -111,7 +111,7 @@ test("usa o conteúdo quando extensão e MIME estão errados e mantém o alfa do
 test("decodifica WebP quadrado e aplica EXIF em PNG e WebP", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   const input = page.locator("input[type=file]");
 
   for (const [name, width, height, quadrants] of [
@@ -130,7 +130,7 @@ test("decodifica WebP quadrado e aplica EXIF em PNG e WebP", async ({
 test("exibe erros específicos para animação, arquivo incompleto, formato e falha nativa", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   const input = page.locator("input[type=file]");
   await input.setInputFiles(await fixture("square.webp"));
   await page.getByRole("button", { name: "Original", exact: true }).click();
@@ -164,7 +164,7 @@ test("exibe erros específicos para animação, arquivo incompleto, formato e fa
 test("rejeita resoluções e tamanhos acima dos limites com mensagens recuperáveis", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   const input = page.locator("input[type=file]");
   const oversized = await fixture("portrait-alpha.png");
   oversized.buffer.writeUInt32BE(6001, 16);
@@ -215,7 +215,7 @@ test("descarta requisições antigas e permite remover durante a decodificação
     };
   });
 
-  await page.goto("/");
+  await page.goto("./");
   const input = page.locator("input[type=file]");
   const root = page.locator("html");
   await input.setInputFiles(await fixture("orientation-6.jpg"));
@@ -261,7 +261,7 @@ test("usa Image como fallback e revoga a URL local após orientar a foto", async
       revoke(url);
     };
   });
-  await page.goto("/");
+  await page.goto("./");
   await page
     .locator("input[type=file]")
     .setInputFiles(await fixture("orientation-7.jpg"));
@@ -278,7 +278,7 @@ test("reduz a prévia sem alterar a proporção nem informar dimensões falsas n
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 650 });
-  await page.goto("/");
+  await page.goto("./");
   await page
     .locator("input[type=file]")
     .evaluate(async (element: HTMLInputElement) => {

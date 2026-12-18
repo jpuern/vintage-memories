@@ -36,7 +36,7 @@ async function pngPixels(page: Page, bytes: Buffer) {
 test("lista apenas os seis filtros e exporta cada prévia com o nome do catálogo", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page.locator("#photo-file").setInputFiles(fixture);
   const gallery = page.getByRole("radiogroup", { name: "Filtros" });
   const options = [
@@ -93,7 +93,7 @@ test("lista apenas os seis filtros e exporta cada prévia com o nome do catálog
 test("Polaroid acomoda os quatro cantos dentro do papel e conserva transparência", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   const source = await page.evaluate(async () => {
     const canvas = new OffscreenCanvas(200, 300);
     const ctx = canvas.getContext("2d");
@@ -166,7 +166,7 @@ test("seleciona e exporta a Polaroid no catálogo offline", async ({
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
   try {
@@ -192,7 +192,7 @@ test("seleciona e exporta a Polaroid no catálogo offline", async ({
 test("compara e exporta os três baselines no modo de desenvolvimento", async ({
   page,
 }) => {
-  await page.goto("/?dev=1");
+  await page.goto("./?dev=1");
   await page.locator("#photo-file").setInputFiles(fixture);
   const picker = page.getByRole("combobox", { name: "Filtro" });
   const versions = [

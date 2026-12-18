@@ -105,3 +105,9 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 - Preparar os essenciais por versão com integridade SHA-256 e carregar os recursos experimentais em cache opcional.
 - Adotar a espera nativa do Service Worker. O aviso orienta fechar todas as janelas após salvar, preservando edição e exportação.
 - Compartilhar arquivos mediante gesto explícito e verificação de suporte do navegador. [Contrato e implantação](PWA.md)
+
+## Publicação pelo GitHub Pages
+
+- Implantar pela branch `main` com execução manual disponível nessa mesma branch. A validação e a publicação têm permissões independentes. O workflow promove o próprio artefato usado na suíte E2E.
+- Manter o desenvolvimento na raiz. O artefato de produção usa a base estável `/vintage-memories/` para os endereços da aplicação e do cache. A reversão usa um novo commit na mesma base para preservar a identidade da instalação.
+- A visibilidade do repositório, o tratamento do e-mail histórico e a redistribuição dos recursos autorais dependem da decisão registrada para a primeira publicação. [Guia de publicação](PWA.md)

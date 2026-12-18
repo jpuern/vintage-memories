@@ -24,7 +24,7 @@ for (const [width, height, shape] of [
     page,
   }) => {
     await page.setViewportSize({ width, height });
-    await page.goto("/");
+    await page.goto("./");
     await expect(
       page.getByRole("button", { name: "Escolher foto" }),
     ).toBeInViewport();
@@ -61,7 +61,7 @@ test("compara ao segurar a foto e permite escolher filtros pelo teclado", async 
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("./");
   await page.locator("#photo-file").setInputFiles(fixtures.vertical);
   const edited = page.getByRole("img", { name: /Prévia Vintage Classic/ });
   await expect(edited).toBeVisible();
@@ -132,7 +132,7 @@ test("só inicia as miniaturas após a prévia e abandona a fila ao trocar a fot
       terminate.call(this);
     };
   });
-  await page.goto("/");
+  await page.goto("./");
   const input = page.locator("#photo-file");
   await input.setInputFiles(fixtures.vertical);
   await expect(page.locator("html")).toHaveAttribute(
@@ -157,7 +157,7 @@ test("só anuncia offline com o cache completo do build", async ({
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   const badge = page.locator("#offline-ready");
   await expect(badge).toBeVisible();
   await context.setOffline(true);
@@ -186,7 +186,7 @@ test("só anuncia offline com o cache completo do build", async ({
 test("tema mantém contraste para texto principal, controles e ação primária", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   const ratios = await page.evaluate(() => {
     const root = getComputedStyle(document.documentElement);
     const luminance = (hex: string) => {

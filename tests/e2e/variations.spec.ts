@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 test("compara quatro versões a 67% e exporta a mais recente", async ({
   page,
 }) => {
-  await page.goto("/?dev=1");
+  await page.goto("./?dev=1");
   await page
     .locator("input[type=file]")
     .setInputFiles(

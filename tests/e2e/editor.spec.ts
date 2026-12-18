@@ -14,7 +14,7 @@ test("carrega a tela em pt-BR e permite selecionar e remover pelo teclado", asyn
 }) => {
   const pageErrors: string[] = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
-  await page.goto("/");
+  await page.goto("./");
 
   await expect(page).toHaveTitle("Vintage Memories");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
@@ -49,7 +49,7 @@ test("carrega a tela em pt-BR e permite selecionar e remover pelo teclado", asyn
 test("informa um arquivo vazio e preserva o estado da seleção anterior", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   const input = page.locator("input[type=file]");
   await input.setInputFiles(png);
   await input.setInputFiles({
@@ -75,7 +75,7 @@ test("a seleção fica na sessão e a tela não solicita recursos externos", asy
   page.on("request", (request) => {
     requests.push({ url: request.url(), method: request.method() });
   });
-  await page.goto("/");
+  await page.goto("./");
   await page.locator("input[type=file]").setInputFiles(png);
   await expect(page.locator("#file-status")).toContainText(png.name);
   expect(
@@ -100,7 +100,7 @@ test("mantém a ação visível e evita rolagem horizontal a 320 CSS px", async 
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 650 });
-  await page.goto("/");
+  await page.goto("./");
   await expect(
     page.getByRole("button", { name: "Escolher foto" }),
   ).toBeInViewport();

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("compara pacotes e intensidades em retrato, paisagem e quadrado", async ({
   page,
 }) => {
-  await page.goto("/?dev=1");
+  await page.goto("./?dev=1");
   for (const [width, height] of [
     [360, 480],
     [480, 320],

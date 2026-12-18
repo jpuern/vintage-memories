@@ -9,7 +9,7 @@ const fixture = fileURLToPath(
 test("calibra, salva a foto com o identificador do JSON e restaura os ajustes", async ({
   page,
 }) => {
-  await page.goto("/?dev=1");
+  await page.goto("./?dev=1");
   await page.locator("#photo-file").setInputFiles(fixture);
   const picker = page.getByRole("combobox", {
     name: "Filtro",
@@ -143,7 +143,7 @@ test("calibra, salva a foto com o identificador do JSON e restaura os ajustes", 
 test("compara ambos a 100% e restaura o acabamento final no laboratório", async ({
   page,
 }) => {
-  await page.goto("/?dev=1");
+  await page.goto("./?dev=1");
   await page.locator("#photo-file").setInputFiles(fixture);
   const picker = page.getByRole("combobox", {
     name: "Filtro",

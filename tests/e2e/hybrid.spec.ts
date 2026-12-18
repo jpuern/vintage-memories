@@ -27,7 +27,7 @@ for (const [pack, idPrefix, title] of [
   test(`exibe as quatro etapas do pacote ${pack} e exporta a camada selecionada`, async ({
     page,
   }) => {
-    await page.goto("/?dev=1");
+    await page.goto("./?dev=1");
     await loadPhoto(page);
     const picker = page.getByRole("combobox", {
       name: "Filtro",
@@ -86,7 +86,7 @@ test("reabre o build e processa uma foto híbrida sem rede após cache completo"
   page,
   context,
 }) => {
-  await page.goto("/?dev=1");
+  await page.goto("./?dev=1");
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await expect(page.locator("html")).toHaveAttribute(
     "data-offline-dev",

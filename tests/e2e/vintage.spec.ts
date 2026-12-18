@@ -23,7 +23,7 @@ function pixels(preview: Locator) {
 test("aplica o Vintage Classic, alterna a foto original e restaura o padrão", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page.locator("input[type=file]").setInputFiles(photo);
   const originalButton = page.getByRole("button", {
     name: "Original",
@@ -105,7 +105,7 @@ test("descarta intensidade obsoleta e encerra a sessão ao trocar ou remover a f
       terminate.call(this);
     };
   });
-  await page.goto("/");
+  await page.goto("./");
   const input = page.locator("input[type=file]");
   await input.setInputFiles(photo);
   const root = page.locator("html");
@@ -150,7 +150,7 @@ test("usa o caminho cooperativo sem Worker", async ({ page }) => {
   await page.addInitScript(() =>
     Object.defineProperty(window, "Worker", { value: undefined }),
   );
-  await page.goto("/");
+  await page.goto("./");
   await page.locator("input[type=file]").setInputFiles(otherPhoto);
   await expect(
     page.getByRole("img", { name: "Prévia Vintage Classic, intensidade 100%" }),

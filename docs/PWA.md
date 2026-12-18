@@ -30,11 +30,11 @@ A marca vem de `public/mark.svg`. O projeto distribui PNGs regulares de 192 e 51
 
 ## Roteiro físico no Galaxy S23
 
-1. Use um endereço HTTPS autorizado. Para teste privado antes da publicação, execute `npm run build` e `npm run preview` no computador. No Galaxy, habilite **Depuração USB** em **Opções do desenvolvedor**, conecte o aparelho por cabo de dados e aceite o pareamento no telefone. Abra `chrome://inspect/#devices` no Chrome do computador, selecione **Port forwarding** e mapeie a porta 4173 do telefone para `localhost:4173` no computador. Habilite o encaminhamento. Abra `http://localhost:4173/` no Chrome do telefone e mantenha a conexão durante a preparação inicial. [Encaminhamento por USB](https://developer.chrome.com/docs/devtools/remote-debugging/local-server/)
+1. No Chrome do Galaxy, abra o endereço HTTPS confirmado no job de deploy do GitHub Pages. Aguarde a preparação inicial com a conexão ativa.
 2. Aguarde **Disponível offline**, instale e abra pelo ícone. Confirme o ícone sob a máscara escolhida no One UI, a ausência da barra de endereço e a posição da barra de salvar junto à área segura.
 3. Importe pelo seletor do telefone. Compare Original/Editada, gire o aparelho, minimize durante a edição e volte. Registre se a seleção e a posição visual permaneceram. O sistema pode encerrar o processo sob pressão de memória, o que termina a sessão.
 4. Exporte um JPEG e um PNG. Confira dimensão, nome com filtro e intensidade, transparência do PNG e destino no aparelho. Se disponível, prepare o compartilhamento, abra a folha nativa e teste o cancelamento e a escolha de um destino local.
-5. Ative o modo avião e desative Wi‑Fi. Reabra pelo ícone, importe outra foto do armazenamento local e teste os seis filtros e a exportação. Em teste por USB, confirme offline após a página estar em cache e sem o encaminhamento ativo.
+5. Ative o modo avião e desative Wi‑Fi. Reabra pelo ícone, importe outra foto do armazenamento local e teste os seis filtros e a exportação.
 6. Com uma edição aberta, teste uma segunda versão no mesmo endereço. Confirme que a exportação em andamento termina. Salve e feche todas as janelas do app e as abas daquele endereço antes de reabrir para ativar a versão preparada.
 
 Esse roteiro fica para execução física em Android e iOS. Os resultados registrados nesta etapa são do navegador desktop e de emulação.
@@ -51,8 +51,29 @@ A instalação da nova versão falha como um conjunto quando falta um essencial 
 
 A instalação a partir de outra aba do navegador depende do sinal que a plataforma disponibiliza. A interface reconhece o contexto standalone e o evento de instalação onde disponíveis. O roteiro físico também confirma recuperação ao minimizar, safe areas do sistema, seletor de fotos e destino real do download ou compartilhamento.
 
-## Hospedagem recomendada
+## Publicação no GitHub Pages
 
-**Cloudflare Pages com Direct Upload pelo painel** é a alternativa mais simples para testar sob HTTPS sem configurar Git remoto. Depois da autorização, gere o build com a base `/`, crie um projeto de Direct Upload e envie o conteúdo de `dist/` como pasta ou ZIP. Use o domínio HTTPS `.pages.dev` e confira o manifesto, a versão offline e o ícone no aparelho. Atualizações usam um novo upload no mesmo projeto. O arquivo `_headers` do build permite revalidação do HTML, manifesto e Service Worker e cache longo dos recursos com hash no nome. Mantenha os arquivos do build intactos e desative transformações que alterem seus bytes. Domínio próprio é opcional e pode ter custo de registro. O upload pelo painel aceita até 1.000 arquivos de até 25 MiB cada, dentro dos limites do plano gratuito. Ele dispensa builds na nuvem. Direct Upload pelo painel e integração Git usam fluxos de projeto distintos. [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [Limites do plano](https://developers.cloudflare.com/pages/platform/limits/) · [Cabeçalhos de cache](https://developers.cloudflare.com/pages/configuration/headers/)
+**Estado**. O workflow está preparado localmente. Os endereços previstos são `https://github.com/jpuern/vintage-memories` para o repositório e `https://jpuern.github.io/vintage-memories/` para o aplicativo. A publicação depende da confirmação de visibilidade, da resolução do metadado de autoria e da autorização para redistribuir os recursos autorais.
 
-**GitHub Pages** é outra opção quando houver autorização para usar um repositório remoto. Em projetos gratuitos, use um repositório público, publique `dist/` por GitHub Actions, habilite HTTPS e configure `VINTAGE_BASE` com o nome do repositório. O envio manual ao Cloudflare evita essa dependência para o primeiro teste. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) · [Configuração estática do Vite](https://vite.dev/guide/static-deploy.html)
+Em GitHub Free, Pages requer um repositório público. A opção de usar um repositório privado depende do plano. Em uma conta pessoal, o site Pages é público mesmo quando o plano permite que o repositório seja privado. [GitHub Pages e visibilidade](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+
+### Primeira publicação e novas versões
+
+1. Após as autorizações, vincule o repositório local ao repositório da conta pessoal e envie a branch `main`. Em **Settings → Pages → Build and deployment**, escolha **GitHub Actions** como origem. Confira também se **Enforce HTTPS** está habilitado.
+2. Em **Actions → Publicar no GitHub Pages**, execute o workflow manualmente na `main` se a execução do primeiro push tiver ocorrido antes da configuração de Pages. Restrinja o ambiente `github-pages` à `main` se essa configuração estiver disponível.
+3. A cada push na `main` e na execução manual, o workflow instala pelo lockfile, roda lint, checa tipos, executa os unitários, gera o build com `VINTAGE_BASE=/vintage-memories/` e executa a suíte E2E nesse caminho. Só então envia `dist` ao Pages. O ambiente de deploy recebe apenas as permissões de Pages e identidade necessárias. [Configuração de Pages por GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+4. Abra o endereço HTTPS retornado pelo job de deploy. Confira manifesto, cache e, em uma sessão nova, importação e exportação nos seis filtros. As URLs relativas mantêm Workers, ícones, LUTs e máscaras dentro do escopo. O modo `?dev=1` carrega os recursos experimentais separadamente. Para repetir a verificação no endereço publicado em PowerShell:
+
+```powershell
+$env:PLAYWRIGHT_BASE_URL = 'https://jpuern.github.io/vintage-memories/'
+npx playwright test tests/e2e/pwa.spec.ts --grep 'manifesto|os seis filtros'
+Remove-Item Env:PLAYWRIGHT_BASE_URL
+```
+
+### Recuperação de versão
+
+Se o workflow de validação falhar, corrija o problema na `main` e execute de novo. Se uma versão já publicada precisar ser desfeita, crie um commit de reversão após revisão e publique pela mesma esteira, no mesmo domínio e caminho. As sessões abertas continuam com a versão em cache até fecharem as janelas. Se houver remoção de recursos pelo navegador, reconecte-se, feche e reabra o app e aguarde **Disponível offline**. O botão **Preparar uso offline** permite tentar novamente. Limpar os dados do site fica como último recurso depois de salvar as fotos, pois remove caches e preferências locais.
+
+### Auditoria para publicação
+
+A revisão cobriu os 14 commits anteriores à preparação, 152 caminhos históricos e 34 versões binárias de imagens. As fixtures de decodificação são sintéticas; o JPEG de GPS usa coordenadas de teste 0°, 0°. O papel, as máscaras, as LUTs e os ícones têm origem registrada nos scripts e no [inventário do pacote autoral](HYBRID_AUTHORED_V1.md). As fotos da prancha comparativa são citadas no catálogo e permanecem fora do histórico e do build. A busca local por padrões de credenciais não retornou ocorrências. Os commits contêm um endereço de autoria pessoal, mantido fora deste relatório. Se a anonimização for autorizada, substitua somente o metadado por um endereço GitHub noreply, preserve as árvores, mensagens e datas dos commits e audite novamente antes do primeiro push. Isso gera novos hashes.

@@ -11,7 +11,7 @@ const fixture = fileURLToPath(
 test("manifesto estável, ícones opacos e zona segura maskable", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   const manifest = await page.evaluate(async () => {
     const link = document.querySelector<HTMLLinkElement>(
       'link[rel="manifest"]',
@@ -21,7 +21,7 @@ test("manifesto estável, ícones opacos e zona segura maskable", async ({
     return { url: link.href, data: await response.json() };
   });
   expect(manifest.data).toMatchObject({
-    id: "/",
+    id: new URL(page.url()).pathname,
     name: "Vintage Memories",
     short_name: "Vintage",
     lang: "pt-BR",
@@ -89,7 +89,7 @@ test("invoca instalação apenas pelo clique e oculta controles em modo standalo
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page.evaluate(() => {
     const event = new Event("beforeinstallprompt", { cancelable: true });
     Object.assign(event, {
@@ -121,7 +121,7 @@ test("os seis filtros exportam offline e só arquivos do build entram no cache",
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("#offline-ready")).toBeVisible();
   await context.setOffline(true);
   try {
@@ -176,7 +176,7 @@ test("compartilha o arquivo exportado após ação explícita e mantém o downlo
       },
     });
   });
-  await page.goto("/");
+  await page.goto("./");
   await page.locator("#photo-file").setInputFiles(fixture);
   await page
     .getByRole("combobox", { name: "Formato" })
@@ -215,7 +215,7 @@ test("compartilha o arquivo exportado após ação explícita e mantém o downlo
 test("repara um recurso essencial removido do cache após reconectar", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.locator("#offline-ready")).toBeVisible();
   await page.evaluate(async () => {
     const [key] = await caches.keys();
@@ -234,8 +234,10 @@ test("repara um recurso essencial removido do cache após reconectar", async ({
 });
 
 test("instalação incompleta preserva a edição e atualização completa espera fechar as janelas", async ({
+  baseURL,
   context,
 }) => {
+  const scope = new URL(baseURL ?? "http://localhost/").pathname;
   const sw = await readFile("dist/sw.js", "utf8");
   let version = "initial";
   let broken = false;
@@ -250,7 +252,11 @@ test("instalação incompleta preserva a edição e atualização completa esper
   const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url ?? "/", "http://localhost");
-      const file = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
+      if (!url.pathname.startsWith(scope)) {
+        response.writeHead(404).end();
+        return;
+      }
+      const file = url.pathname.slice(scope.length) || "index.html";
       response.setHeader("Cache-Control", "no-store");
       response.setHeader(
         "Content-Type",
@@ -276,7 +282,7 @@ test("instalação incompleta preserva a edição e atualização completa esper
   const endpoint = server.address();
   if (!endpoint || typeof endpoint === "string")
     throw new Error("Servidor indisponível.");
-  const url = `http://127.0.0.1:${endpoint.port}/`;
+  const url = `http://127.0.0.1:${endpoint.port}${scope}`;
   try {
     const editor = await context.newPage();
     await editor.goto(url);

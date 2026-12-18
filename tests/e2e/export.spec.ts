@@ -67,7 +67,7 @@ async function sampleFile(page: Page, bytes: Buffer, mime: string) {
 test("baixa JPEG por padrão, normaliza EXIF e remove o bloco GPS do arquivo gerado", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await pick(page, "gps-oriented.jpg");
   const format = page.getByRole("combobox", { name: "Formato" });
   await expect(format).toHaveValue("image/jpeg");
@@ -110,7 +110,7 @@ test("baixa JPEG por padrão, normaliza EXIF e remove o bloco GPS do arquivo ger
 test("preserva alfa no PNG e usa branco para transparência no JPEG", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await pick(page, "portrait-alpha.png");
   const format = page.getByRole("combobox", { name: "Formato" });
   const button = page.getByRole("button", { name: "Salvar foto" });
@@ -135,7 +135,7 @@ test("preserva alfa no PNG e usa branco para transparência no JPEG", async ({
 test("reprocessa os pixels da fonte e mantém o aspecto da prévia em intensidades distintas", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("./");
   await page
     .locator("input[type=file]")
     .evaluate(async (input: HTMLInputElement) => {
@@ -237,7 +237,7 @@ test("bloqueia cliques duplicados e usa o formato escolhido no início", async (
   page,
 }) => {
   await holdExportWorker(page);
-  await page.goto("/");
+  await page.goto("./");
   await pick(page, "portrait-alpha.png");
   const button = page.getByRole("button", { name: "Salvar foto" });
   const pending = page.waitForEvent("download");
@@ -282,7 +282,7 @@ test("cancela a exportação ao trocar ou remover a foto", async ({ page }) => {
   page.on("download", (download) =>
     downloads.push(download.suggestedFilename()),
   );
-  await page.goto("/");
+  await page.goto("./");
   await pick(page, "portrait-alpha.png");
   const button = page.getByRole("button", { name: "Salvar foto" });
   await button.click();
@@ -326,7 +326,7 @@ test("informa erro de codificação e permite nova tentativa sem Worker", async 
       }
     };
   });
-  await page.goto("/");
+  await page.goto("./");
   await pick(page, "portrait-alpha.png");
   const button = page.getByRole("button", { name: "Salvar foto" });
   await button.click();

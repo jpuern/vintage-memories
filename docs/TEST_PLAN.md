@@ -245,4 +245,8 @@ Um build extra em `/ensaio/` foi testado com perfil persistente do Chrome e emul
 
 ## Preparação para o GitHub Pages
 
-No Windows, o lint, o typecheck, os 55 testes unitários e o build passaram. Com `VINTAGE_BASE=/vintage-memories/`, os 49 E2E passaram em 1,5 minuto no Chrome com dois processos. A suíte usa a mesma base do artefato de publicação e inclui cache offline, reparo, atualização e exportação dos seis filtros. O build com a base padrão também passou pelos 10 testes selecionados do editor e da PWA. A validação no runner do GitHub Actions e no endereço HTTPS fica pendente da autorização de publicação.
+No Windows, o lint, o typecheck, os 55 testes unitários e o build passaram. Com `VINTAGE_BASE=/vintage-memories/`, os 49 E2E passaram em 1,5 minuto no Chrome com dois processos. A suíte usa a mesma base do artefato de publicação e inclui cache offline, reparo, atualização e exportação dos seis filtros. O build com a base padrão também passou pelos 10 testes selecionados do editor e da PWA.
+
+## Validação da publicação
+
+O primeiro pipeline do GitHub Actions executou lint, typecheck, 55 unitários, build e 49 E2E antes do deploy. No endereço HTTPS do Pages, cinco E2E passaram. Eles cobriram manifesto e ícones, JPEG e PNG, exportação dos seis filtros sem rede, cache experimental offline e recuperação de um essencial removido. A verificação independente conferiu os hashes dos 26 recursos do Service Worker, o escopo, o contexto HTTPS e a ausência de impedimentos de instalabilidade no Chromium com emulação móvel. Instalação e uso em aparelhos físicos ficam para a próxima etapa.

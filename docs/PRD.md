@@ -18,7 +18,7 @@ A primeira visita prepara a versão offline. Depois que o aplicativo concluir o 
 | Área | Requisito |
 | --- | --- |
 | Importação | Uma imagem por vez. JPEG, PNG e WebP estáticos com decodificação válida. O aplicativo explica arquivos corrompidos, formatos fora do suporte inicial e limites excedidos. |
-| Edição | Vintage Classic, Kodak 1970, Polaroid, Retro 1990, Classic Black & White e Cinematic Vintage. Intensidade de 0 a 100. O Vintage Classic v1 começa em 85%. |
+| Edição | Vintage Classic, Kodak 1970, Polaroid, Retro 1990, Classic Black & White e Cinematic Vintage. Intensidade de 0 a 100. O Vintage Classic aprovado começa em 100%. O fluxo principal mostra apenas os seis estilos do catálogo. |
 | Comparação | Alternância imediata entre original e editada, acessível por toque e teclado, mantendo escala e enquadramento. |
 | Preferência | Memorizar somente o ID do último estilo selecionado. A intensidade volta ao padrão do preset ao importar outra foto. Uma preferência inválida ou indisponível usa Vintage Classic. |
 | Exportação | JPEG por padrão a 95%, com opção PNG independentemente do formato de origem. PNG preserva transparência. JPEG compõe áreas transparentes sobre branco. O nome normalizado inclui variante do filtro, estágio quando aplicável e intensidade capturada no início do salvamento. No laboratório experimental, inclui também o identificador da configuração. |

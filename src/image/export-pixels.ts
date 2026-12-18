@@ -4,6 +4,7 @@ import { createHybridCache } from "../resources/hybrid/cache.ts";
 import { drawPhoto, orientSize } from "./draw-photo.ts";
 import { type ExportFormat, jpegBackground } from "./export-settings.ts";
 import type { InspectedPhoto } from "./inspect-photo.ts";
+import { applyPrintFrame } from "./print-frame.ts";
 
 export interface ExportRequest {
   photo: InspectedPhoto;
@@ -96,6 +97,7 @@ export async function renderExport(
     }
 
     signal?.throwIfAborted();
+    applyPrintFrame(context, preset.frame, intensity);
     if (format === "image/jpeg") {
       // Composite after the preset so transparent regions become white without tinting the matte.
       context.globalCompositeOperation = "destination-over";

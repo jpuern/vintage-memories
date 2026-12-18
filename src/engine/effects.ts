@@ -16,6 +16,13 @@ export interface Frame {
   height: number;
 }
 
+export interface PrintFrame {
+  side: number;
+  top: number;
+  bottom: number;
+  color: string;
+}
+
 export interface EffectContext {
   seed: number;
   spanX: number;
@@ -61,6 +68,7 @@ export type Effect =
     }
   | ({ kind: "tone" } & ToneParameters)
   | ({ kind: "split-tone" } & SplitToneParameters)
+  | { kind: "monochrome"; channels: Rgb }
   | { kind: "fibers"; strength: number; scale: number }
   | {
       kind: "print-wear";
@@ -71,7 +79,13 @@ export type Effect =
       folds: number;
       tint: Rgb;
     }
-  | { kind: "grain"; strength: number; scale: number; variation: number }
+  | {
+      kind: "grain";
+      strength: number;
+      scale: number;
+      variation: number;
+      monochrome?: boolean;
+    }
   | { kind: "vignette"; start: number; strength: number; warmBias: number }
   | { kind: "paper"; strength: number; scale: number; warmth: number }
   | ({ kind: "dust" | "scratches" | "stains" } & MarkParameters)
@@ -93,6 +107,7 @@ export interface Preset {
   patternFamily?: string;
   configurationKey?: string;
   exportTag?: string;
+  frame?: PrintFrame;
   intensity: { min: number; max: number; default: number; step: number };
   effects: readonly Effect[];
 }

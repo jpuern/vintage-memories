@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** fluxo vertical (Fase 2). A Foundation, a VM-02 e a VM-03 foram aprovadas funcionalmente. A VM-04 foi aprovada tecnicamente. A avaliação estética não aprovou as versões atuais como definitivas. A arquitetura híbrida foi aprovada e o laboratório está disponível com pacotes sintético e autoral. A integração autoral foi aprovada tecnicamente. O Reference Candidate a 100% foi escolhido como base para o [refinamento final](VINTAGE_FINAL_CANDIDATE.md). A aprovação estética do Final Candidate segue pendente. A escolha estética antecede a VM-05. Consulte a [proposta híbrida](VINTAGE_HYBRID_PROPOSAL.md).
+**Fase atual:** catálogo e UX (Fase 3). O fluxo vertical da Fase 2 foi aprovado e o Vintage Classic usa o acabamento escolhido no Final Candidate. A implementação técnica da VM-05 disponibiliza os seis filtros. A revisão estética dos cinco novos, a persistência e o acabamento de UX seguem pendentes. Consulte o [catálogo de filtros](PRESET_CATALOG.md).
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |

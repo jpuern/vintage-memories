@@ -1,6 +1,6 @@
 import type { Effect, Preset } from "./effects.ts";
 import type { SplitToneParameters } from "./split-tone.ts";
-import { vintageClassic } from "./vintage-classic.ts";
+import { vintageClassicV1 } from "./vintage-classic-v1.ts";
 
 type Variation = {
   id: string;
@@ -47,7 +47,7 @@ function makeVariation(settings: Variation): Preset {
     description: settings.description,
     version: 2,
     patternFamily: "vintage-classic-experiments:2",
-    intensity: vintageClassic.intensity,
+    intensity: vintageClassicV1.intensity,
     effects: [
       { kind: "split-tone", ...baseTone, ...settings.tone },
       { kind: "fibers", strength: settings.paper, scale: 218 },
@@ -91,7 +91,7 @@ function makeVariation(settings: Variation): Preset {
 }
 
 export const vintageOptions: readonly Preset[] = [
-  vintageClassic,
+  vintageClassicV1,
   makeVariation({
     id: "soft-vintage",
     name: "Soft Vintage",

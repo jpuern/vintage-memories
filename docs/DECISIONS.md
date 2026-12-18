@@ -80,3 +80,9 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 
 - Preservar a cadeia principal do Hybrid Reference Candidate e aplicar a margem e a abrasão localizada no mesmo acervo de máscaras. Compor os vincos antes da margem para integrar a impressão e o papel exposto.
 - Usar perfil explícito no JSON v2 do Final Candidate para manter as calibrações v1 reproduzíveis. Os dois candidatos permanecem disponíveis. A aprovação visual antecede a VM-05. [Parâmetros e fontes de avaliação](VINTAGE_FINAL_CANDIDATE.md)
+
+## Consolidação e catálogo
+
+- Promover a cadeia de efeitos, os recursos e a família de seed do Final Candidate integralmente. Usar a identidade `vintage-classic` e a intensidade inicial de 100%. Manter a versão anterior com identidade `vintage-classic-v1` e sua seed histórica.
+- Abrir as ferramentas de regressão e calibração pelo parâmetro `?dev=1`. O mesmo build pode ser avaliado offline com as variantes do laboratório.
+- Reutilizar gradação por faixas e curvas para os novos filmes. Compor a moldura da Polaroid na mesma resolução de saída e manter a área interna com alfa. [Decisões e parâmetros de cada filtro](PRESET_CATALOG.md)

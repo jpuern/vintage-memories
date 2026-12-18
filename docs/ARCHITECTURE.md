@@ -47,3 +47,7 @@ O laboratório híbrido acrescenta recursos estáticos versionados, LUT e másca
 - Registrar o service worker no build de produção, em HTTPS ou localhost. Gerar no build uma lista versionada dos recursos estáticos obrigatórios, incluindo o worker de imagem, seus chunks, CSS, ícones e o manifesto.
 - Precarregar o conjunto de recursos como unidade. Se faltar um arquivo obrigatório, a nova versão não é ativada. Atualizar o shell de forma consistente, evitando misturar arquivos de builds e evitando recarregar uma edição em andamento.
 - Responder navegações dentro do escopo com o shell precacheado quando offline. Restringir o cache aos recursos empacotados do aplicativo. Informar disponibilidade offline somente após a confirmação de que o service worker ativo controla a página e preparou o cache. [Contextos seguros](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts)
+
+## Catálogo e moldura instantânea
+
+O catálogo oficial e as variantes usam o motor e os Workers existentes. A Polaroid compõe a moldura depois do filtro, usando o mesmo cálculo de enquadramento na prévia e na exportação. A foto inteira é reduzida uniformemente dentro da resolução orientada. O PNG conserva transparência na área da foto e o JPEG compõe o fundo branco na saída.

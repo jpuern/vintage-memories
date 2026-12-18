@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("compara pacotes e intensidades em retrato, paisagem e quadrado", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?dev=1");
   for (const [width, height] of [
     [360, 480],
     [480, 320],
@@ -29,7 +29,7 @@ test("compara pacotes e intensidades em retrato, paisagem e quadrado", async ({
       buffer: Buffer.from(png),
     });
     const picker = page.getByRole("combobox", {
-      name: "Comparação experimental",
+      name: "Filtro",
     });
     const slider = page.getByRole("slider");
     const read = async (name: string) => {

@@ -22,7 +22,7 @@ try {
       node: process.version,
     });
     const page = await browser.newPage();
-    await page.goto(`http://127.0.0.1:${address.port}`);
+    await page.goto(`http://127.0.0.1:${address.port}/?dev=1`);
     const rows = await page.evaluate(async () => {
       const paths = {
         fixtures: "/tests/performance/fixtures.ts",

@@ -15,8 +15,9 @@ const stages = [
 async function loadPhoto(page: Page) {
   await page.locator("input[type=file]").setInputFiles(fixture);
   await expect(
-    page.getByRole("img", { name: "Prévia Vintage Classic, intensidade 85%" }),
+    page.getByRole("img", { name: "Prévia Vintage Classic, intensidade 100%" }),
   ).toBeVisible();
+  await page.getByRole("slider").fill("85");
 }
 
 for (const [pack, idPrefix, title] of [
@@ -26,10 +27,10 @@ for (const [pack, idPrefix, title] of [
   test(`exibe as quatro etapas do pacote ${pack} e exporta a camada selecionada`, async ({
     page,
   }) => {
-    await page.goto("/");
+    await page.goto("/?dev=1");
     await loadPhoto(page);
     const picker = page.getByRole("combobox", {
-      name: "Comparação experimental",
+      name: "Filtro",
     });
     await expect(picker).toHaveValue("vintage-classic");
     await page.getByRole("button", { name: "Original", exact: true }).click();
@@ -85,14 +86,14 @@ test("reabre o build e processa uma foto híbrida sem rede após cache completo"
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("/?dev=1");
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
   try {
     await page.reload();
     await loadPhoto(page);
     await page
-      .getByRole("combobox", { name: "Comparação experimental" })
+      .getByRole("combobox", { name: "Filtro" })
       .selectOption("hybrid-authored-full");
     await expect(
       page.getByRole("img", {
@@ -108,7 +109,7 @@ test("reabre o build e processa uma foto híbrida sem rede após cache completo"
       "portrait-alpha-hybrid-autoral-full-85.jpg",
     );
     await page
-      .getByRole("combobox", { name: "Comparação experimental" })
+      .getByRole("combobox", { name: "Filtro" })
       .selectOption("hybrid-reference-candidate");
     await expect(
       page.getByRole("img", {
@@ -124,7 +125,7 @@ test("reabre o build e processa uma foto híbrida sem rede após cache completo"
       "portrait-alpha-hybrid-reference-candidate-85.jpg",
     );
     await page
-      .getByRole("combobox", { name: "Comparação experimental" })
+      .getByRole("combobox", { name: "Filtro" })
       .selectOption("vintage-classic-final-candidate");
     await expect(
       page.getByRole("img", {

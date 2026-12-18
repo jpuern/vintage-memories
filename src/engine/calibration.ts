@@ -3,7 +3,7 @@ import {
   referenceLutId,
 } from "../resources/hybrid/manifest.ts";
 import type { Effect, Preset } from "./effects.ts";
-import { vintageClassic } from "./vintage-classic.ts";
+import { vintageClassicV1 } from "./vintage-classic-v1.ts";
 
 export const calibrationId = "calibration-lab";
 
@@ -417,7 +417,7 @@ const referenceBase = {
   description:
     "Avaliação de uma gradação âmbar e do desgaste de uma impressão envelhecida.",
   patternFamily: "vintage-hybrid-fixture:1",
-  intensity: vintageClassic.intensity,
+  intensity: vintageClassicV1.intensity,
 } satisfies Pick<
   Preset,
   "hybridPack" | "version" | "description" | "patternFamily" | "intensity"

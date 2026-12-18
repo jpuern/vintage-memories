@@ -1,6 +1,6 @@
 import { authoredHybridPack } from "../resources/hybrid/manifest.ts";
 import type { Effect, Preset } from "./effects.ts";
-import { vintageClassic } from "./vintage-classic.ts";
+import { vintageClassicV1 } from "./vintage-classic-v1.ts";
 
 const lut: Effect = {
   kind: "lut3d",
@@ -83,7 +83,7 @@ function stage(
     version: 1,
     description: "Vintage Classic Hybrid com recursos sintéticos de avaliação.",
     patternFamily: "vintage-hybrid-fixture:1",
-    intensity: vintageClassic.intensity,
+    intensity: vintageClassicV1.intensity,
   };
 }
 

@@ -201,3 +201,9 @@ Foram executados lint, typecheck, build, 49 testes unitários e 27 E2E em Chrome
 ## Refinamento final experimental do Vintage Classic
 
 Lint, typecheck, build, 51 testes unitários e 28 E2E passaram em Chrome no Windows. A rodada final usou três workers de Playwright. A cobertura verifica a continuidade e o determinismo da margem, os nomes, a seleção a 100%, a exportação offline e a reprodução da configuração final pelo JSON v2 com a prévia do laboratório. A suíte também mantém a cobertura dos JSON v1. A matriz visual com quatro fotografias públicas e uma fixture vertical RGBA está documentada no [registro do Final Candidate](VINTAGE_FINAL_CANDIDATE.md).
+
+## Catálogo oficial e Polaroid
+
+Lint, typecheck, build, 54 testes unitários e 31 E2E passaram em Chrome no Windows. A suíte cobre lista pública de seis filtros, nome e dimensões do PNG por estilo, comparação pixel a pixel com a prévia de mesmo tamanho, restauração da intensidade e exportação offline. A Polaroid foi validada com quatro marcadores de canto e uma área transparente, preservados dentro da moldura. O modo de desenvolvimento mantém as regressões de variantes históricas e do laboratório.
+
+Nas quatro cenas da [prancha](PRESET_CATALOG.md), as prévias do Vintage Classic oficial coincidiram pixel a pixel com as prévias registradas do Final Candidate antes da promoção. O PNG da Polaroid em Yosemite manteve 4892 × 3881 e saiu sem EXIF. Ao reduzir a exportação para 1280 × 1015 com amostragem bilinear, a diferença absoluta média em relação à prévia foi 1,13 por canal em 255 níveis RGB. Os testes de capacidade em aparelhos móveis físicos permanecem pendentes.

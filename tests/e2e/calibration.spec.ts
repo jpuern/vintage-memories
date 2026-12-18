@@ -9,10 +9,10 @@ const fixture = fileURLToPath(
 test("calibra, salva a foto com o identificador do JSON e restaura os ajustes", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?dev=1");
   await page.locator("#photo-file").setInputFiles(fixture);
   const picker = page.getByRole("combobox", {
-    name: "Comparação experimental",
+    name: "Filtro",
   });
   await expect(picker).toHaveValue("vintage-classic");
   await picker.selectOption("hybrid-reference-candidate");
@@ -143,10 +143,10 @@ test("calibra, salva a foto com o identificador do JSON e restaura os ajustes", 
 test("compara ambos a 100% e restaura o acabamento final no laboratório", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?dev=1");
   await page.locator("#photo-file").setInputFiles(fixture);
   const picker = page.getByRole("combobox", {
-    name: "Comparação experimental",
+    name: "Filtro",
   });
   const finalName =
     "Prévia Vintage Classic — Final Candidate, intensidade 100%";

@@ -3,11 +3,13 @@ import {
   hybridReferenceCandidate,
   vintageFinalCandidate,
 } from "../engine/calibration";
+import { officialPresets } from "../engine/catalog";
 import type { Preset } from "../engine/effects";
 import { authoredHybridOptions, hybridOptions } from "../engine/hybrid-options";
 import { vintageClassic } from "../engine/vintage-classic";
 import { vintageOptions } from "../engine/vintage-variations";
 import { type ImportedPhoto, releasePreview } from "../image/preview";
+import { applyPrintFrame } from "../image/print-frame";
 import { createVintageRenderer } from "../image/vintage-renderer";
 import { initializeCalibrationControls } from "./calibration-controls";
 
@@ -51,25 +53,9 @@ export function initializeVintageControls(
     throw new Error("Controles do filtro indisponíveis.");
   }
 
-  for (const option of vintageOptions) {
-    variation.add(
-      new Option(
-        option === vintageClassic ? "Vintage Classic v1" : option.name,
-        option.id,
-      ),
-    );
-  }
-  const laboratories = [
-    { label: "Hybrid · recursos sintéticos", options: hybridOptions },
-    { label: "Hybrid · recursos autorais", options: authoredHybridOptions },
-  ];
-  for (const { label, options } of laboratories) {
-    const group = document.createElement("optgroup");
-    group.label = label;
-    for (const option of options)
-      group.append(new Option(option.name, option.id));
-    variation.add(group);
-  }
+  for (const option of officialPresets)
+    variation.add(new Option(option.name, option.id));
+  const development = new URLSearchParams(location.search).get("dev") === "1";
   let preset = vintageClassic;
   const defaults = vintageClassic.intensity;
   slider.min = String(defaults.min);
@@ -78,19 +64,39 @@ export function initializeVintageControls(
   let intensity = defaults.default;
   let view: "original" | "vintage" = "vintage";
   let current: ActivePreview | undefined;
-  const calibration = initializeCalibrationControls(
-    (next, amount) => {
-      if (preset.id === calibrationId) selectPreset(next, amount);
-    },
-    () => intensity,
-  );
-  variation.add(
-    new Option(hybridReferenceCandidate.name, hybridReferenceCandidate.id),
-  );
-  variation.add(
-    new Option(vintageFinalCandidate.name, vintageFinalCandidate.id),
-  );
-  variation.add(new Option(calibration.preset.name, calibrationId));
+  const experimental = new Map<string, Preset>();
+  const calibration = development
+    ? initializeCalibrationControls(
+        (next, amount) => {
+          if (preset.id === calibrationId) selectPreset(next, amount);
+        },
+        () => intensity,
+      )
+    : undefined;
+  if (calibration) {
+    const groups = [
+      {
+        label: "Comparação experimental",
+        options: [
+          ...vintageOptions,
+          hybridReferenceCandidate,
+          vintageFinalCandidate,
+        ],
+      },
+      { label: "Hybrid · recursos sintéticos", options: hybridOptions },
+      { label: "Hybrid · recursos autorais", options: authoredHybridOptions },
+      { label: "Desenvolvimento", options: [calibration.preset] },
+    ];
+    for (const { label, options } of groups) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      for (const option of options) {
+        group.append(new Option(option.name, option.id));
+        experimental.set(option.id, option);
+      }
+      variation.add(group);
+    }
+  }
 
   const refresh = () => {
     originalButton.setAttribute("aria-pressed", String(view === "original"));
@@ -118,7 +124,7 @@ export function initializeVintageControls(
     current.filtered.hidden = !showFiltered;
     status.textContent = current.failed
       ? preset.hybridPack || preset.id.startsWith("hybrid-")
-        ? "O pacote experimental não pôde ser carregado. Tente novamente ou selecione uma versão procedural."
+        ? "Não foi possível carregar os recursos do filtro. Tente novamente ou selecione outro filtro."
         : "Não foi possível aplicar o efeito. Ajuste a intensidade para tentar novamente."
       : view === "vintage" &&
           intensity > 0 &&
@@ -167,6 +173,7 @@ export function initializeVintageControls(
         throw new Error("A prévia processada está indisponível.");
       }
       context.putImageData(pixels, 0, 0);
+      applyPrintFrame(context, appearance.frame, amount);
       source.renderedAmount = amount;
       source.filtered.setAttribute(
         "aria-label",
@@ -200,7 +207,7 @@ export function initializeVintageControls(
   function selectPreset(next: Preset, amount = intensity): void {
     preset = next;
     if (current) current.renderedAmount = undefined;
-    calibration.setVisible(next.id === calibrationId);
+    calibration?.setVisible(next.id === calibrationId);
     updateIntensity(amount);
   }
 
@@ -213,18 +220,21 @@ export function initializeVintageControls(
     refresh();
   });
   variation.addEventListener("change", () => {
-    const next = [
-      ...vintageOptions,
-      ...hybridOptions,
-      ...authoredHybridOptions,
-      hybridReferenceCandidate,
-      vintageFinalCandidate,
-      calibration.preset,
-    ].find(({ id }) => id === variation.value);
+    const chosen = variation.value;
+    const official = officialPresets.find(({ id }) => id === chosen);
+    const next =
+      official ??
+      (chosen === calibrationId
+        ? calibration?.preset
+        : experimental.get(chosen));
     if (!next || next === preset) return;
     selectPreset(
       next,
-      next === vintageFinalCandidate ? next.intensity.default : intensity,
+      official ||
+        next === vintageFinalCandidate ||
+        next.id === "vintage-classic-v1"
+        ? next.intensity.default
+        : intensity,
     );
   });
   slider.addEventListener("input", () => updateIntensity(slider.valueAsNumber));

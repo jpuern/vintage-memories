@@ -1,6 +1,6 @@
 # Vintage Classic — Final Candidate
 
-O Hybrid Reference Candidate a 100% foi escolhido como base deste refinamento. Os dois candidatos estão em **Comparação experimental**. O Final Candidate abre a 100%. Ao voltar para o Reference Candidate, o seletor mantém a intensidade atual para facilitar a comparação. O Vintage Classic v1 segue como padrão do editor. A aprovação visual do acabamento continua pendente.
+O Hybrid Reference Candidate a 100% foi escolhido como base deste refinamento. O Final Candidate foi aprovado e seu processamento está no [Vintage Classic oficial a 100%](PRESET_CATALOG.md). Os dois candidatos históricos permanecem disponíveis em `?dev=1`.
 
 ## Parâmetros
 

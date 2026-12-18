@@ -100,7 +100,7 @@ try {
           const start = performance.now();
           input.files = files.files;
           input.dispatchEvent(new Event("change", { bubbles: true }));
-          await waitForPreview(85);
+          await waitForPreview(100);
           const total = performance.now() - start;
           const workerTime = workerTimes.at(-1);
           if (workerTime === undefined) {

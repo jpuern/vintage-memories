@@ -1,74 +1,11 @@
+import { vintageFinalCandidate } from "./calibration.ts";
 import type { Preset } from "./effects.ts";
 
 export const vintageClassic: Preset = {
-  exportTag: "vintage-classic-v1",
+  ...vintageFinalCandidate,
   id: "vintage-classic",
   name: "Vintage Classic",
+  version: 2,
   description:
-    "Cores quentes e desbotadas, com a textura suave de uma foto antiga em papel.",
-  version: 1,
-  intensity: { min: 0, max: 100, default: 85, step: 1 },
-  effects: [
-    {
-      kind: "tone",
-      brightness: 0.004,
-      contrast: 0.92,
-      saturation: 0.62,
-      temperature: 0.56,
-      sepia: 0.49,
-      fade: 0.075,
-      shadows: 0.012,
-      highlights: -0.044,
-      curve: [
-        [0, 0],
-        [0.15, 0.126],
-        [0.5, 0.496],
-        [0.8, 0.815],
-        [1, 1],
-      ],
-      grade: {
-        shadows: [1, -3, -7],
-        midtones: [10, 1, -13],
-        highlights: [7, 0, -12],
-      },
-    },
-    { kind: "paper", strength: 15, scale: 159, warmth: 0.14 },
-    { kind: "grain", strength: 14, scale: 810, variation: 0.52 },
-    { kind: "vignette", start: 0.52, strength: 0.25, warmBias: 0.25 },
-    {
-      kind: "stains",
-      count: 12,
-      radius: [0.021, 0.091],
-      length: [0, 0],
-      edgeBias: 1,
-      opacity: 0.15,
-      tint: [158, 104, 53],
-    },
-    {
-      kind: "dust",
-      count: 113,
-      radius: [0.00052, 0.00153],
-      length: [0, 0],
-      edgeBias: 0.74,
-      opacity: 0.37,
-      tint: [244, 212, 170],
-    },
-    {
-      kind: "scratches",
-      count: 13,
-      radius: [0.00031, 0.00076],
-      length: [0.013, 0.093],
-      edgeBias: 0.94,
-      opacity: 0.35,
-      tint: [249, 219, 175],
-    },
-    {
-      kind: "borders",
-      width: 0.0063,
-      cornerRadius: 0.022,
-      erosion: 1.03,
-      opacity: 0.67,
-      tint: [238, 204, 156],
-    },
-  ],
+    "Impressão âmbar com papel envelhecido, grão analógico e desgaste no perímetro.",
 };

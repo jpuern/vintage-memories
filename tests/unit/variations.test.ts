@@ -3,7 +3,7 @@ import test from "node:test";
 import type { Preset, Rgb } from "../../src/engine/effects.ts";
 import { blendIntensity, compilePreset } from "../../src/engine/pipeline.ts";
 import { compileSplitTone } from "../../src/engine/split-tone.ts";
-import { vintageClassic } from "../../src/engine/vintage-classic.ts";
+import { vintageClassicV1 as vintageClassic } from "../../src/engine/vintage-classic-v1.ts";
 import { createVintageSession } from "../../src/engine/vintage-preview.ts";
 import { vintageOptions } from "../../src/engine/vintage-variations.ts";
 

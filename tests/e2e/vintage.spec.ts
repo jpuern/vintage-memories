@@ -35,7 +35,7 @@ test("aplica o Vintage Classic, alterna a foto original e restaura o padrão", a
   });
   const original = page.getByRole("img", { name: /Prévia da foto original/ });
   const vintage = page.getByRole("img", {
-    name: "Prévia Vintage Classic, intensidade 85%",
+    name: "Prévia Vintage Classic, intensidade 100%",
   });
   const slider = page.getByRole("slider", { name: "Intensidade" });
 
@@ -59,9 +59,9 @@ test("aplica o Vintage Classic, alterna a foto original e restaura o padrão", a
   await expect(original).toBeVisible();
   expect(await pixels(original)).toEqual(initial);
 
-  await page.keyboard.press("End");
+  await slider.fill("65");
   const full = page.getByRole("img", {
-    name: "Prévia Vintage Classic, intensidade 100%",
+    name: "Prévia Vintage Classic, intensidade 65%",
   });
   await expect(full).toBeVisible();
   expect(await pixels(full)).not.toEqual(baseline);
@@ -128,7 +128,7 @@ test("descarta intensidade obsoleta e encerra a sessão ao trocar ou remover a f
   await input.setInputFiles(otherPhoto);
   await expect(root).toHaveAttribute("data-closed-workers", "1");
   const replacement = page.getByRole("img", {
-    name: "Prévia Vintage Classic, intensidade 85%",
+    name: "Prévia Vintage Classic, intensidade 100%",
   });
   await expect(replacement).toHaveAttribute("width", "64");
   await expect(replacement).toHaveAttribute("height", "64");
@@ -150,6 +150,6 @@ test("usa o caminho cooperativo sem Worker", async ({ page }) => {
   await page.goto("/");
   await page.locator("input[type=file]").setInputFiles(otherPhoto);
   await expect(
-    page.getByRole("img", { name: "Prévia Vintage Classic, intensidade 85%" }),
+    page.getByRole("img", { name: "Prévia Vintage Classic, intensidade 100%" }),
   ).toBeVisible();
 });

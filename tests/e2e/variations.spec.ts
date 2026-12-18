@@ -5,21 +5,22 @@ import { expect, test } from "@playwright/test";
 test("compara quatro versões a 67% e exporta a mais recente", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/?dev=1");
   await page
     .locator("input[type=file]")
     .setInputFiles(
       fileURLToPath(new URL("../fixtures/portrait-alpha.png", import.meta.url)),
     );
   const picker = page.getByRole("combobox", {
-    name: "Comparação experimental",
+    name: "Filtro",
   });
   const slider = page.getByRole("slider");
   await expect(picker).toHaveValue("vintage-classic");
+  await picker.selectOption("vintage-classic-v1");
   await slider.fill("67");
   let baseline: number[] | undefined;
   for (const [id, name] of [
-    ["vintage-classic", "Vintage Classic"],
+    ["vintage-classic-v1", "Vintage Classic v1"],
     ["soft-vintage", "Soft Vintage"],
     ["classic-amber", "Classic Amber"],
     ["antique-print", "Antique Print"],
@@ -84,7 +85,7 @@ test("compara quatro versões a 67% e exporta a mais recente", async ({
   expect(difference).toBe(0);
 
   await picker.evaluate((element: HTMLSelectElement) => {
-    for (const id of ["vintage-classic", "soft-vintage", "classic-amber"]) {
+    for (const id of ["antique-print", "soft-vintage", "classic-amber"]) {
       element.value = id;
       element.dispatchEvent(new Event("change", { bubbles: true }));
     }

@@ -16,6 +16,8 @@ export function compileGrain(
   const { seed, spanX, spanY, samplingEdge } = context;
   const clusters = createField(seed, effect.scale / 8);
   const fineWeight = Math.min(1, samplingEdge / effect.scale);
+  const greenWeight = effect.monochrome ? 1 : 0.97;
+  const blueWeight = effect.monochrome ? 1 : 0.91;
 
   return (pixel, u, v) => {
     const x = u * spanX;
@@ -29,8 +31,8 @@ export function compileGrain(
         cluster * 0.36) *
       amplitude;
     pixel[0] += noise;
-    pixel[1] += noise * 0.97;
-    pixel[2] += noise * 0.91;
+    pixel[1] += noise * greenWeight;
+    pixel[2] += noise * blueWeight;
   };
 }
 

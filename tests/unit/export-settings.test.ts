@@ -6,6 +6,7 @@ import {
   initialCalibration,
   vintageFinalCandidate,
 } from "../../src/engine/calibration.ts";
+import { officialPresets } from "../../src/engine/catalog.ts";
 import {
   authoredHybridOptions,
   hybridOptions,
@@ -20,6 +21,7 @@ import {
 
 test("nomeia cada variante e estágio nos dois formatos", () => {
   const presets = [
+    ...officialPresets,
     ...vintageOptions,
     ...hybridOptions,
     ...authoredHybridOptions,
@@ -27,6 +29,12 @@ test("nomeia cada variante e estágio nos dois formatos", () => {
     vintageFinalCandidate,
   ];
   const tags = [
+    "vintage-classic",
+    "kodak-1970",
+    "polaroid",
+    "retro-1990",
+    "classic-black-and-white",
+    "cinematic-vintage",
     "vintage-classic-v1",
     "soft-vintage",
     "classic-amber",
@@ -63,15 +71,15 @@ test("normaliza nomes e evita extensões repetidas", () => {
       vintageClassic,
       85,
     ),
-    "meu álbum.2024-vintage-classic-v1-85.jpg",
+    "meu álbum.2024-vintage-classic-85.jpg",
   );
   assert.equal(
     exportFilename(".png", "image/png", vintageClassic, 0),
-    "foto-vintage-classic-v1-0.png",
+    "foto-vintage-classic-0.png",
   );
   assert.equal(
     exportFilename("a:b/c?.png", "image/png", vintageClassic, 100),
-    "a-b-c-vintage-classic-v1-100.png",
+    "a-b-c-vintage-classic-100.png",
   );
   const name = exportFilename(
     `\u202E${"珈".repeat(200)}.png`,

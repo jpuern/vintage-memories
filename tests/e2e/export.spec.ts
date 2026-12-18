@@ -88,7 +88,7 @@ test("baixa JPEG por padrão, normaliza EXIF e remove o bloco GPS do arquivo ger
     page,
     page.getByRole("button", { name: "Salvar foto" }),
   );
-  expect(result.name).toBe("gps-oriented-vintage-classic-v1-0.jpg");
+  expect(result.name).toBe("gps-oriented-vintage-classic-0.jpg");
   expect(result.metadata.mime).toBe("image/jpeg");
   expect([
     result.metadata.width,
@@ -116,7 +116,7 @@ test("preserva alfa no PNG e usa branco para transparência no JPEG", async ({
   const button = page.getByRole("button", { name: "Salvar foto" });
   await format.selectOption("image/png");
   const png = await save(page, button);
-  expect(png.name).toBe("portrait-alpha-vintage-classic-v1-85.png");
+  expect(png.name).toBe("portrait-alpha-vintage-classic-100.png");
   expect(png.metadata.mime).toBe("image/png");
   expect([png.metadata.width, png.metadata.height]).toEqual([48, 72]);
   expect((await sampleFile(page, png.bytes, "image/png"))[3]).toEqual([
@@ -246,24 +246,30 @@ test("bloqueia cliques duplicados e usa o formato escolhido no início", async (
     "data-export-requests",
     "1",
   );
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-export-selection",
+    "vintage-classic:100:image/jpeg",
+  );
   await expect(button).toBeDisabled();
   await button.dispatchEvent("click");
   await page
     .getByRole("combobox", { name: "Formato" })
     .selectOption("image/png");
   await page
-    .getByRole("combobox", { name: "Comparação experimental" })
-    .selectOption("soft-vintage");
+    .getByRole("combobox", { name: "Filtro" })
+    .selectOption("kodak-1970");
   await page.getByRole("slider").fill("0");
   await page.evaluate(() => window.dispatchEvent(new Event("release-export")));
   const download = await pending;
   expect(download.suggestedFilename()).toBe(
-    "portrait-alpha-vintage-classic-v1-85.jpg",
+    "portrait-alpha-vintage-classic-100.jpg",
   );
   const captured = await readFile(await download.path());
-  expect(
-    (await sampleFile(page, captured, "image/jpeg"))[1]?.[0],
-  ).toBeGreaterThan(55);
+  expect(await inspectPhoto(new Blob([captured]))).toMatchObject({
+    mime: "image/jpeg",
+    width: 48,
+    height: 72,
+  });
   expect(await download.failure()).toBeNull();
   await expect(page.locator("html")).toHaveAttribute(
     "data-export-requests",
@@ -347,7 +353,7 @@ async function holdExportWorker(page: Page) {
     let requests = 0;
     let terminated = 0;
     Worker.prototype.postMessage = function (
-      data: { format?: string },
+      data: { format?: string; intensity?: number; preset?: { id: string } },
       options?: Transferable[] | StructuredSerializeOptions,
     ) {
       if (!data.format) {
@@ -356,6 +362,7 @@ async function holdExportWorker(page: Page) {
       }
       exports.add(this);
       document.documentElement.dataset.exportRequests = String(++requests);
+      document.documentElement.dataset.exportSelection = `${data.preset?.id}:${data.intensity}:${data.format}`;
       window.addEventListener(
         "release-export",
         () => Reflect.apply(post, this, [data, options]),

@@ -39,6 +39,15 @@ function compileEffect(
     }
     case "tone":
       return compileTone(effect);
+    case "monochrome": {
+      const [r, g, b] = effect.channels;
+      return (pixel) => {
+        const gray = r * pixel[0] + g * pixel[1] + b * pixel[2];
+        pixel[0] = gray;
+        pixel[1] = gray;
+        pixel[2] = gray;
+      };
+    }
     case "split-tone":
       return compileSplitTone(effect);
     case "fibers":

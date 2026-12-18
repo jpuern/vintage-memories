@@ -8,7 +8,7 @@ import type {
   ToneParameters,
 } from "../../src/engine/effects.ts";
 import { blendIntensity, compilePreset } from "../../src/engine/pipeline.ts";
-import { vintageClassic } from "../../src/engine/vintage-classic.ts";
+import { vintageClassicV1 as vintageClassic } from "../../src/engine/vintage-classic-v1.ts";
 import { seedPhoto } from "../../src/image/photo-seed.ts";
 
 const scene = { width: 160, height: 112 };
@@ -33,8 +33,9 @@ function filter(
   return output;
 }
 
-test("o preset versionado declara intensidade e ordem das três camadas", () => {
-  assert.equal(vintageClassic.id, "vintage-classic");
+test("o Vintage Classic v1 mantém sua intensidade e ordem de efeitos", () => {
+  assert.equal(vintageClassic.id, "vintage-classic-v1");
+  assert.equal(vintageClassic.patternFamily, "vintage-classic:1");
   assert.equal(vintageClassic.version, 1);
   assert.ok(vintageClassic.name && vintageClassic.description);
   assert.deepEqual(vintageClassic.intensity, {

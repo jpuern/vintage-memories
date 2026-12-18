@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** A avaliação concluiu sem escolha definitiva. A arquitetura híbrida foi aprovada. A integração dos recursos autorais foi aprovada tecnicamente. O candidato de referência a 100% foi escolhido como base. O Final Candidate está disponível e aguarda avaliação estética. VM-05 permanece planejada para depois da avaliação estética do híbrido. Dependências indicam os pré-requisitos mínimos.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** O Vintage Classic foi aprovado como padrão. A VM-05 está implementada tecnicamente e a aprovação estética dos cinco novos estilos segue pendente.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -15,16 +15,13 @@ P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de 
 | VM-09 | 5 / P1 | Executar revisão final visual e de acessibilidade. Depende de VM-06 e VM-07. | Contraste, foco, estados de erro e leitura dos controles são registrados em desktop e mobile. A fotografia mantém destaque em retrato e paisagem. |
 | VM-10 | 5 / P0 | Executar regressão ponta a ponta e finalizar documentação. Depende de VM-07, VM-08 e VM-09. | Resultados e lacunas constam no plano de testes. README explica executar, testar, instalar e usar offline. Preparação para publicação concluída no ambiente local. |
 
-## Refinamento visual do Vintage Classic após a VM-04
+## Melhorias futuras do Vintage Classic
 
-A [arquitetura híbrida](VINTAGE_HYBRID_PROPOSAL.md) está aprovada. O laboratório inclui os [recursos autorais](HYBRID_AUTHORED_V1.md) e o pacote sintético. A próxima etapa é revisar as exportações do [Final Candidate](VINTAGE_FINAL_CANDIDATE.md) a 100% e decidir sobre o acabamento do Vintage Classic. O v1 e as três variantes seguem como referências de comparação.
+O [catálogo](PRESET_CATALOG.md) entrega o acabamento aprovado. As melhorias abaixo entram no backlog e seguem abertas.
 
-A entrega experimental inclui o v1 e três variantes com comparação e exportação. A avaliação visual das quatro versões foi concluída sem aprovação. A próxima avaliação compara o Reference Candidate e o Final Candidate a 100%, com atenção à continuidade da margem, à integração dos vincos nos cantos e à iluminação dos meios-tons. [Parâmetros e diferenças](VINTAGE_EVALUATION.md)
-
-- Reduzir a tendência amarelada ou esverdeada e explorar tonalidades mais quentes e âmbar.
-- Refinar o contraste mantendo detalhes nas sombras e nos realces.
-- Tornar a textura do papel mais orgânica, melhorar o desgaste de borda e refinar a aparência dos arranhões.
-- Aproximar o resultado da impressão vintage de referência. Comparar amostras próprias autorizadas em resolução integral com a prévia e obter aprovação visual.
+- Compressão seletiva da saturação em cores originalmente muito intensas, sobretudo verdes, azuis e vermelhos.
+- Tratamento das sombras em fotografias com pouca iluminação, com revisão da leitura dos detalhes.
+- Maior diversidade determinística na distribuição das marcas físicas de envelhecimento.
 
 ## Após o MVP
 

@@ -1,6 +1,6 @@
 # Motor e estilos fotográficos
 
-As três variantes v2 e o v1 coexistem na comparação. A análise das três referências, os parâmetros comparativos e o fluxo de avaliação estão em [Avaliação experimental](VINTAGE_EVALUATION.md).
+O [catálogo oficial](PRESET_CATALOG.md) contém o Vintage Classic aprovado e os cinco estilos em avaliação. As variantes históricas ficam disponíveis em `?dev=1`. A [avaliação experimental](VINTAGE_EVALUATION.md) registra a origem do trabalho.
 
 ## Leitura das referências do Vintage Classic
 
@@ -14,7 +14,7 @@ As duas imagens anexadas foram usadas como referência visual privada. A compara
 | Vinheta e envelhecimento | A periferia é mais escura, os cantos têm desgaste acentuado e há pequenas marcas claras e fios finos perto das bordas. | Aplicar vinheta gradual. Concentrar poeira, riscos afilados e manchas fora do centro. Clarear as fibras da borda irregular com uma camada estreita de papel. |
 | Composição e detalhes | Há diferenças de contorno, enquadramento e objetos entre as imagens. | Limitar o tratamento à cor e à superfície da imagem orientada. Cada pixel de saída corresponde à mesma posição da foto original. |
 
-O ponto de partida usa **85%**. A referência tem coloração intensa e desgaste evidente. A regulagem inicial mantém a leitura do conteúdo e deixa margem até 100% para quem quiser acentuar o efeito. A aprovação estética depende da avaliação do produto.
+O ponto de partida histórico do Vintage Classic v1 usa **85%**. A referência tem coloração intensa e desgaste evidente. A regulagem inicial mantém a leitura do conteúdo e deixa margem até 100% para quem quiser acentuar o efeito. A aprovação estética depende da avaliação do produto.
 
 ## Vintage Classic v1
 

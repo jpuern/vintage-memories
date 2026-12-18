@@ -19,7 +19,7 @@ A paleta é uma proposta para a primeira implementação. Validar contraste nos 
 
 Na VM-02, a tela mostra **Escolher foto**, os formatos previstos e o aviso de privacidade. A foto válida aparece inteira com o título **Foto original** e um nome acessível que inclui as dimensões orientadas da fonte. Áreas transparentes aparecem sobre um fundo quadriculado da interface. Durante a troca, o editor mantém a prévia anterior, anuncia o carregamento e permite cancelar por **Remover foto**. Se a nova foto falhar, a prévia anterior permanece.
 
-Na VM-03, a prévia Vintage Classic aparece automaticamente em 85%. Os botões **Original** e **Vintage Classic** alternam os canvases na mesma área e mantêm a intensidade. O ajuste de 0 a 100% abre a visualização processada. Em 0%, o editor mostra a fonte original. **Restaurar padrão** repõe 85%. Ao trocar de foto, o próximo arquivo usa a intensidade padrão.
+O editor inicia a prévia com Vintage Classic a 100%. O seletor **Filtro** lista os seis estilos. Os botões **Original** e o nome do filtro alternam as duas prévias. Em 0%, o editor mostra a fonte original. **Restaurar padrão** repõe a intensidade inicial do estilo selecionado. Ao trocar de foto, o próximo arquivo usa a intensidade padrão. O modo `?dev=1` inclui variantes históricas e o Calibration Lab.
 
 Na VM-04, um seletor JPEG/PNG acompanha a ação principal **Salvar foto**. O botão fica disponível quando a intensidade atual está pronta e desabilitado durante o salvamento. A interface anuncia preparação, processamento e geração do arquivo. Um link permite repetir o download se a abertura automática for bloqueada pelo navegador. Trocar ou remover a foto cancela o salvamento pendente.
 

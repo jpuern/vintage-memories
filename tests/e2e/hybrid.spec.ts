@@ -88,6 +88,10 @@ test("reabre o build e processa uma foto híbrida sem rede após cache completo"
 }) => {
   await page.goto("/?dev=1");
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-offline-dev",
+    "true",
+  );
   await context.setOffline(true);
   try {
     await page.reload();

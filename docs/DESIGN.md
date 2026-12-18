@@ -30,4 +30,8 @@ A importação abre diretamente o editor e leva o foco ao título. Uma falha na 
 
 As margens respeitam as áreas seguras. A barra de exportação fica disponível durante a rolagem e o conteúdo recebe espaço inferior para alcançar os controles. No desktop, a imagem e o painel ficam lado a lado. As ações de edição têm foco visível e os controles principais têm altura mínima de 44 CSS px. A galeria usa botões de opção nativos, com seleção pelo teclado, e os botões de comparação anunciam seu estado. A preferência de movimento reduzido desativa as transições. Estados importantes usam regiões de status e alerta.
 
-A validação desktop e mobile simulada está no [plano de testes](TEST_PLAN.md). A instalação e a validação em Android e iOS físicos ficam para a fase PWA.
+A validação desktop e mobile simulada está no [plano de testes](TEST_PLAN.md). A validação da instalação em Android e iOS físicos está pendente.
+
+## Instalação e compartilhamento
+
+O convite de instalação aparece na abertura quando o navegador oferece a ação. O aplicativo oferece instruções manuais em navegadores sem convite e oculta os controles em modo instalado detectado. O compartilhamento nativo é uma ação separada e o download permanece acessível. [Instalação e plataformas](PWA.md)

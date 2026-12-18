@@ -93,6 +93,30 @@ svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.app-notices {
+  color: var(--muted);
+  font-size: 0.82rem;
+  max-width: 39ch;
+  line-height: 1.45;
+}
+.app-notices details {
+  margin-top: 10px;
+}
+.app-notices summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding-block: 8px;
+}
+.app-notices ul {
+  margin: 4px 0 12px;
+  padding-inline-start: 20px;
+}
+.app-notices li + li {
+  margin-top: 7px;
+}
+.app-notices p {
+  margin-top: 8px;
+}
 .button,
 .icon-button {
   display: inline-flex;
@@ -136,6 +160,9 @@ svg {
 .subtle-button {
   color: var(--accent);
   justify-self: start;
+}
+.app-notices .subtle-button {
+  padding-inline: 0 10px;
 }
 .secondary-button:hover,
 .icon-button:hover,
@@ -566,6 +593,9 @@ select {
 #export-download {
   margin-top: 5px;
   font-size: 0.86rem;
+}
+#export-download button {
+  margin-inline-start: 8px;
 }
 #export-download a {
   display: inline-flex;

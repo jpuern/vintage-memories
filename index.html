@@ -9,6 +9,14 @@
     <meta name="theme-color" content="#191816">
     <meta name="description" content="Editor local de fotografias vintage.">
     <link rel="icon" href="/mark.svg" type="image/svg+xml">
+    <link
+      rel="icon"
+      href="/icons/favicon-32.png"
+      sizes="32x32"
+      type="image/png"
+    >
+    <link rel="apple-touch-icon" href="/icons/apple-touch.png" sizes="180x180">
+    <link rel="manifest" href="/manifest.webmanifest">
     <title>Vintage Memories</title>
   </head>
   <body>
@@ -85,6 +93,47 @@
               </svg
               >Disponível offline</span
             >
+          </div>
+          <div class="app-notices">
+            <button
+              id="install-app"
+              class="button subtle-button"
+              type="button"
+              hidden
+            >
+              Instalar aplicativo
+            </button>
+            <details id="install-help" hidden>
+              <summary>Como instalar</summary>
+              <ul>
+                <li>
+                  <strong>Android:</strong> no menu ⋮ do Chrome, procure
+                  Instalar aplicativo ou Adicionar à tela inicial.
+                </li>
+                <li>
+                  <strong>iPhone e iPad:</strong> no Safari, toque em
+                  Compartilhar e em Adicionar à Tela de Início. Ative Abrir como
+                  App da Web se aparecer.
+                </li>
+                <li>
+                  <strong>Desktop:</strong> use o ícone de instalação na barra
+                  de endereço ou a opção no menu do navegador, quando
+                  disponível.
+                </li>
+              </ul>
+            </details>
+            <p id="app-update" class="file-status" role="status" hidden>
+              Atualização pronta. Após salvar seu trabalho, feche todas as
+              janelas do Vintage Memories e abra novamente.
+            </p>
+            <button
+              id="retry-offline"
+              class="button subtle-button"
+              type="button"
+              hidden
+            >
+              Preparar uso offline
+            </button>
           </div>
         </div>
         <div class="home-art" aria-hidden="true">
@@ -227,6 +276,14 @@
             <p class="file-status export-hint" id="export-hint">
               JPEG usa fundo branco nas áreas transparentes.
             </p>
+            <button
+              id="prepare-share"
+              class="button subtle-button"
+              type="button"
+              hidden
+            >
+              Preparar compartilhamento
+            </button>
             <p
               class="file-status export-status"
               id="export-status"

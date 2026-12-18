@@ -98,3 +98,10 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 - Criar miniaturas de até 160 px após a primeira prévia. Reaproveitar uma prévia pronta no padrão quando disponível. Processar as demais imagens pequenas em série com o mesmo Worker e descartar o trabalho ao trocar de foto. Os canvases da galeria são o cache de sessão.
 - Memorizar exclusivamente o ID do último filtro oficial. O modo de desenvolvimento continua explícito por URL e as escolhas experimentais não são persistidas.
 - Mostrar a prontidão offline após o Worker ativo confirmar a versão integral em cache. A capacidade de instalação permanece uma etapa própria. [Design e interação](DESIGN.md)
+
+## Instalação e atualização da PWA
+
+- Usar o manifesto com identidade por base do build, ícones locais e orientação livre.
+- Preparar os essenciais por versão com integridade SHA-256 e carregar os recursos experimentais em cache opcional.
+- Adotar a espera nativa do Service Worker. O aviso orienta fechar todas as janelas após salvar, preservando edição e exportação.
+- Compartilhar arquivos mediante gesto explícito e verificação de suporte do navegador. [Contrato e implantação](PWA.md)

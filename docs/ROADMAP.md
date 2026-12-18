@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** PWA e robustez (Fase 4). Os seis filtros foram aprovados para o MVP e a interface definitiva está implementada. A próxima prioridade é oferecer instalação como PWA e validar a experiência em aparelhos móveis físicos. Consulte o [design](DESIGN.md) e o [catálogo](PRESET_CATALOG.md).
+**Fase atual:** PWA e robustez (Fase 4). Os seis filtros foram aprovados para o MVP e a interface definitiva está implementada. O build instalável está implementado e a próxima prioridade é validar a experiência em aparelhos móveis físicos. Consulte o [design](DESIGN.md) e o [catálogo](PRESET_CATALOG.md).
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |
@@ -14,3 +14,5 @@
 Após o MVP, estudar exportação e compartilhamento nativo, formato HEIC, edição em lote, presets personalizados, ajustes por efeito e empacotamento Android. Priorizar com evidências de uso e custo técnico.
 
 [Backlog e dependências](TASKS.md)
+
+O build instalável da VM-07 está preparado. Seguem pendentes testes físicos, incluindo instalação, ciclo de vida, compartilhamento e capacidades de exportação. [Instalação e publicação](PWA.md)

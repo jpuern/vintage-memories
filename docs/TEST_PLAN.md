@@ -234,3 +234,11 @@ Cinco execuções por versão, no Chrome 159.0.8154.108 em Windows, viewport mó
 | Mediana do tempo adicional para miniaturas em cada execução | — | 37 ms |
 
 A mediana da prévia não indica regressão nessa amostra pequena. Houve variação entre execuções e o maior tempo observado subiu. O HTML, CSS e JS principais cresceram cerca de 4 kB com gzip, sem incluir Workers e recursos gráficos existentes. Os seis canvases de 160 × 160 teriam até 600 KiB de pixels RGBA, além do canvas de origem, dos buffers transitórios e do cache híbrido temporário quando necessário. A memória total do navegador não foi medida. A matriz usa emulação de viewport, sem aferição de aparelho físico, leitor de tela nativo ou instalação.
+
+## Resultados da VM-07
+
+A validação foi feita em Windows com Node.js 22.13.0 e Chrome 160.0.8195.19. Lint, typecheck, build de produção e os 55 testes unitários passaram. Os 49 testes E2E passaram em 2,9 minutos com `PLAYWRIGHT_CHANNEL=chrome` e `npx playwright test --workers=2 --timeout=90000 --reporter=dot`, usando o build de produção via preview local. Nas rodadas com três processos ocorreram expirações de tempo. O cenário de descarte do cache incompleto passou a aguardar a finalização assíncrona da limpeza.
+
+Inclui manifesto e ícones adaptativos, convite de instalação controlado, modo standalone simulado, seis exportações offline a partir de uma nova importação, cache restrito aos recursos do build, remoção e recuperação de um item essencial, rejeição de uma atualização incompleta e ativação após fechar as abas. A exportação durante a espera da atualização continua disponível. O compartilhamento é simulado com um arquivo real produzido pelo exportador e inclui download de alternativa e troca do formato.
+
+Um build extra em `/ensaio/` foi testado com perfil persistente do Chrome e emulação do Pixel 7. O Chromium não relatou impedimentos de instalabilidade. O Service Worker foi carregado no escopo correto e uma nova importação e exportação JPEG funcionaram com o perfil offline. Os testes de interface também cobrem viewports móveis em retrato e paisagem, tablet e desktop. A instalação pelo sistema, o retorno do seletor de fotos e de tarefas em segundo plano, o compartilhamento nativo e as áreas seguras de dispositivos físicos ficam para [o roteiro do Galaxy S23 e iOS](PWA.md).

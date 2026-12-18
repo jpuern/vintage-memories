@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **Os seis filtros estão aprovados para o MVP.** VM-06 entregue e validada em desktop e emulação de telas móveis. Próxima prioridade: VM-07, instalação como PWA e validação em dispositivos físicos.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **Os seis filtros estão aprovados para o MVP.** VM-06 entregue e validada em desktop e emulação de telas móveis. VM-07 implementada. A instalação e os limites em dispositivos físicos aguardam validação.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -29,3 +29,8 @@ O [catálogo](PRESET_CATALOG.md) entrega os seis estilos aprovados. Ajustes est�
 - Processamento em lote com orçamento de memória explícito.
 - Presets personalizados e ajustes individuais de efeitos.
 - Estudo de empacotamento Android.
+
+## Validação PWA pendente em aparelhos físicos
+
+- Executar o [roteiro do Galaxy S23 e iOS](PWA.md) com uma origem HTTPS autorizada ou encaminhamento USB no Android.
+- Incluir indicação visual de que a galeria de filtros pode ser deslizada horizontalmente em telas estreitas.

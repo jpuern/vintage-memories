@@ -68,3 +68,7 @@ Na Foundation, o sandbox negou a resolução DNS e o npm mostrou `ENOTFOUND`. O 
 - [Plano de testes e resultados por fase](docs/TEST_PLAN.md)
 - [Backlog e critérios de aceitação](docs/TASKS.md)
 - [Registro de decisões e riscos](docs/DECISIONS.md)
+
+## Instalação PWA
+
+O build foi preparado para instalação standalone e uso offline. Use o [guia de instalação, publicação e teste no Galaxy S23](docs/PWA.md).

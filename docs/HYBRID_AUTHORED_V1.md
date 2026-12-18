@@ -1,6 +1,6 @@
 # Recursos gráficos autorais v1
 
-O pacote experimental `vintage-hybrid-authored-v1` usa cinco matrizes PNG fornecidas pelo responsável do Vintage Memories, produzidas com auxílio do ChatGPT durante o desenvolvimento. A autorização desta etapa abrange integração, versionamento local e avaliação. A autorização de redistribuição externa e os termos aplicáveis aos insumos devem ser confirmados antes de uma publicação. As matrizes foram preservadas no local de origem, sem alterações. O repositório recebe os derivados e o script de preparação. Os recursos são superfícies e máscaras e dispensam fotografias pessoais.
+O pacote experimental `vintage-hybrid-authored-v1` usa cinco matrizes PNG fornecidas pelo responsável do Vintage Memories, produzidas com auxílio do ChatGPT durante o desenvolvimento. O responsável pelo projeto autorizou a integração, o versionamento e a redistribuição pública dos cinco derivados neste repositório e no aplicativo hospedado no GitHub Pages. As matrizes foram preservadas no local de origem, sem alterações. O repositório recebe os derivados e o script de preparação. Os recursos são superfícies e máscaras e dispensam fotografias pessoais.
 
 ## Inventário das matrizes
 

@@ -4,7 +4,7 @@ Editor de fotos vintage em português do Brasil, planejado como uma PWA de pági
 
 ## Estado do projeto
 
-Os seis filtros estão aprovados para o MVP. A interface definitiva foi implementada com tema escuro, galeria de miniaturas da própria foto, comparação e exportação. A PWA está aprovada tecnicamente. A preparação para publicação por GitHub Actions está em andamento. O endereço confirmado e o procedimento de instalação ficarão no [guia da PWA](docs/PWA.md).
+Os seis filtros estão aprovados para o MVP. A interface definitiva foi implementada com tema escuro, galeria de miniaturas da própria foto, comparação e exportação. A PWA está aprovada tecnicamente. Use o [Vintage Memories](https://jpuern.github.io/vintage-memories/) ou consulte o [repositório no GitHub](https://github.com/jpuern/vintage-memories). O [guia da PWA](docs/PWA.md) cobre a instalação e a publicação de novas versões.
 
 ## Executar localmente
 

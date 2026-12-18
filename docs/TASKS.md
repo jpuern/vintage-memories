@@ -30,9 +30,9 @@ O [catálogo](PRESET_CATALOG.md) entrega os seis estilos aprovados. Ajustes est�
 - Presets personalizados e ajustes individuais de efeitos.
 - Estudo de empacotamento Android.
 
-## Publicação e validação PWA pendentes
+## Publicação e validação PWA
 
-- Concluir auditoria, confirmar a visibilidade e a autorização dos recursos e publicar pelo workflow da branch `main`. Validar o build publicado antes dos testes físicos.
+- Publicar o build validado da branch `main` por GitHub Actions. A auditoria, a autorização pública dos recursos e a correção do e-mail histórico foram concluídas.
 
 - Executar o [roteiro do Galaxy S23 e iOS](PWA.md) no endereço HTTPS do GitHub Pages após a publicação.
 - Incluir indicação visual de que a galeria de filtros pode ser deslizada horizontalmente em telas estreitas.

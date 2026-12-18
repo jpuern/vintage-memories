@@ -53,7 +53,7 @@ A instalação a partir de outra aba do navegador depende do sinal que a platafo
 
 ## Publicação no GitHub Pages
 
-**Estado**. O workflow está preparado localmente. Os endereços previstos são `https://github.com/jpuern/vintage-memories` para o repositório e `https://jpuern.github.io/vintage-memories/` para o aplicativo. A publicação depende da confirmação de visibilidade, da resolução do metadado de autoria e da autorização para redistribuir os recursos autorais.
+O [repositório público](https://github.com/jpuern/vintage-memories) hospeda o código e o fluxo de publicação. O [aplicativo oficial](https://jpuern.github.io/vintage-memories/) é servido pelo GitHub Pages.
 
 Em GitHub Free, Pages requer um repositório público. A opção de usar um repositório privado depende do plano. Em uma conta pessoal, o site Pages é público mesmo quando o plano permite que o repositório seja privado. [GitHub Pages e visibilidade](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 
@@ -76,4 +76,4 @@ Se o workflow de validação falhar, corrija o problema na `main` e execute de n
 
 ### Auditoria para publicação
 
-A revisão cobriu os 14 commits anteriores à preparação, 152 caminhos históricos e 34 versões binárias de imagens. As fixtures de decodificação são sintéticas; o JPEG de GPS usa coordenadas de teste 0°, 0°. O papel, as máscaras, as LUTs e os ícones têm origem registrada nos scripts e no [inventário do pacote autoral](HYBRID_AUTHORED_V1.md). As fotos da prancha comparativa são citadas no catálogo e permanecem fora do histórico e do build. A busca local por padrões de credenciais não retornou ocorrências. Os commits contêm um endereço de autoria pessoal, mantido fora deste relatório. Se a anonimização for autorizada, substitua somente o metadado por um endereço GitHub noreply, preserve as árvores, mensagens e datas dos commits e audite novamente antes do primeiro push. Isso gera novos hashes.
+A revisão cobriu os 14 commits anteriores à preparação, 152 caminhos históricos e 34 versões binárias de imagens. As fixtures de decodificação são sintéticas; o JPEG de GPS usa coordenadas de teste 0°, 0°. O papel, as máscaras, as LUTs e os ícones têm origem registrada nos scripts e no [inventário do pacote autoral](HYBRID_AUTHORED_V1.md). As fotos da prancha comparativa são citadas no catálogo e permanecem fora do histórico e do build. A busca local por padrões de credenciais não retornou ocorrências. Antes do primeiro push, o responsável autorizou o repositório público, a redistribuição dos cinco derivados autorais e a substituição do e-mail pessoal pelo endereço GitHub noreply. Foram verificadas as árvores, mensagens, datas e a ordem dos 15 commits após a troca. A referência de recuperação fica somente no repositório local.

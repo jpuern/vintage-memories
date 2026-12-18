@@ -215,8 +215,8 @@ export function initializePhotoViewer(
     if (!openButton.disabled) openButton.focus({ preventScroll: true });
   };
 
-  openButton.addEventListener("click", () => {
-    if (!available || dialog.open) return;
+  const open = () => {
+    if (!available || dialog.open) return false;
     active = {
       source: available,
       edited: Boolean(available.appearance && available.original.hidden),
@@ -231,7 +231,9 @@ export function initializePhotoViewer(
     closeButton.focus({ preventScroll: true });
     layout();
     resize.observe(viewport);
-  });
+    return true;
+  };
+  openButton.addEventListener("click", open);
   closeButton.addEventListener("click", close);
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
@@ -313,16 +315,22 @@ export function initializePhotoViewer(
     if (lastPointerType === "mouse")
       toggleZoom({ x: event.clientX, y: event.clientY });
   });
-  viewport.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 || contacts.size >= 2) return;
-    const point = { x: event.clientX, y: event.clientY };
-    contacts.set(event.pointerId, { start: point, point, moved: false });
-    lastPointerType = event.pointerType;
-    viewport.setPointerCapture(event.pointerId);
+  const capture = (id: number, point: Point, pointerType: string) => {
+    contacts.set(id, { start: point, point, moved: false });
+    lastPointerType = pointerType;
+    viewport.setPointerCapture(id);
     if (contacts.size === 2) {
       usedPinch = true;
       lastTap = undefined;
     }
+  };
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || contacts.size >= 2) return;
+    capture(
+      event.pointerId,
+      { x: event.clientX, y: event.clientY },
+      event.pointerType,
+    );
   });
   viewport.addEventListener("pointermove", (event) => {
     const contact = contacts.get(event.pointerId);
@@ -381,6 +389,12 @@ export function initializePhotoViewer(
 
   return {
     close,
+    beginPinch(pointers: ReadonlyMap<number, Point>): boolean {
+      if (!open()) return false;
+      // Keep the same two contacts when the dialog takes over the gesture.
+      for (const [id, point] of pointers) capture(id, point, "touch");
+      return true;
+    },
     setSource(source?: ViewerSource): void {
       available = source;
       openButton.disabled = !available;

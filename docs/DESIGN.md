@@ -21,14 +21,14 @@ A importação abre diretamente o editor e leva o foco ao título. Uma falha na 
 ## Editor
 
 - A foto ocupa uma área neutra e mantém a proporção. No celular, a altura máxima usa até 57% da altura estável da viewport em retrato e 55% em paisagem curta. A margem interna da área foi reduzida para 3 px. A identificação mostra nome de arquivo e dimensões orientadas originais.
-- **Original** e **Editada** são ações explícitas de comparação. Pressionar a foto mostra temporariamente o original. O gesto termina ao soltar ou cancelar o ponteiro. Em 0%, a prévia é sempre a original.
+- **Original** e **Editada** são ações explícitas de comparação. No celular, mantenha um dedo pressionado por um instante para mostrar temporariamente o original. Ao começar uma pinça, o visualizador abre e continua o gesto dos dois dedos. O toque curto mantém a versão selecionada. Em 0%, a prévia é sempre a original.
 - A galeria contém seis miniaturas da própria foto, sempre na intensidade padrão de cada filtro. O cartão selecionado tem borda, marca de confirmação e estado nativo de seleção acessível. No celular, a lista desliza lateralmente. Em telas largas, as miniaturas ocupam uma grade no painel ao lado da foto.
 - A intensidade exibe o valor percentual e oferece **Restaurar padrão**. Filtros e laboratório mantêm as versões e os parâmetros aprovados. O modo `?dev=1` exibe as ferramentas técnicas e variantes históricas.
 - **Salvar foto** fica no painel de edição em desktop e numa barra inferior em celulares. O seletor compacto mostra JPEG ou PNG. O progresso e as falhas são anunciados. A ação fica indisponível durante o salvamento e o link de download permanece disponível por um curto período.
 
 ## Visualizador ampliado
 
-**Ampliar foto** abre um diálogo que ocupa a área útil do aplicativo e respeita as áreas seguras. A abertura enquadra a foto inteira. Pinça, duplo toque e os botões **+** e **−** ampliam até 400%. Depois de ampliar, arraste a foto ou mova o enquadramento com as setas do teclado. **Enquadrar** restaura a visão inteira. **Original** e **Editada** mantêm a posição e o nível de zoom. O toque longo para comparação pertence à prévia do editor.
+**Ampliar foto** abre um diálogo que ocupa a área útil do aplicativo e respeita as áreas seguras. A abertura enquadra a foto inteira. Pinça, duplo toque e os botões **+** e **−** ampliam até 400%. Depois de ampliar, arraste a foto ou mova o enquadramento com as setas do teclado. **Enquadrar** restaura a visão inteira. **Original** e **Editada** mantêm a posição e o nível de zoom. Começar a pinça na prévia do editor abre o visualizador diretamente. O toque longo de um dedo mostra temporariamente a original na prévia do editor.
 
 O foco entra no botão de fechar, permanece no diálogo e retorna a **Ampliar foto** ao fechar. Use **Esc** para fechar. Com foco na área da foto, use **+**, **−**, as setas e **0** ou **Home** para enquadrar.
 

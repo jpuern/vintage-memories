@@ -14,6 +14,7 @@ import { createVintageRenderer } from "../image/vintage-renderer";
 import { initializeCalibrationControls } from "./calibration-controls";
 import { initializeFilterGallery } from "./filter-gallery";
 import { initializePhotoViewer } from "./photo-viewer";
+import type { Point } from "./viewer-geometry";
 
 const lastFilterKey = "vintage-memories:filter";
 
@@ -85,6 +86,9 @@ export function initializeVintageControls(
   let view: "original" | "vintage" = "vintage";
   let current: ActivePreview | undefined;
   let held: number | undefined;
+  const touches = new Map<number, Point>();
+  let touchStart: Point | undefined;
+  let holdTimer: ReturnType<typeof setTimeout> | undefined;
   const gallery = initializeFilterGallery(galleryElement, (next) =>
     choose(next.id),
   );
@@ -295,21 +299,52 @@ export function initializeVintageControls(
     );
   }
   variation.addEventListener("change", () => choose(variation.value));
+  const stopHolding = () => {
+    clearTimeout(holdTimer);
+    touchStart = undefined;
+    if (held !== undefined) {
+      held = undefined;
+      refresh();
+    }
+  };
   preview.addEventListener("pointerdown", (event) => {
-    if (
-      !event.isPrimary ||
-      event.button !== 0 ||
-      !(event.target instanceof HTMLCanvasElement)
-    )
+    if (event.button !== 0) return;
+    if (event.pointerType === "touch") {
+      if (touches.size === 0 && !(event.target instanceof HTMLCanvasElement))
+        return;
+      if (touches.size >= 2) return;
+      const point = { x: event.clientX, y: event.clientY };
+      touches.set(event.pointerId, point);
+      preview.setPointerCapture(event.pointerId);
+      if (touches.size === 2) {
+        stopHolding();
+        if (viewer.beginPinch(touches)) touches.clear();
+      } else {
+        touchStart = point;
+        holdTimer = setTimeout(() => {
+          held = event.pointerId;
+          refresh();
+        }, 350);
+      }
+      return;
+    }
+    if (!event.isPrimary || !(event.target instanceof HTMLCanvasElement))
       return;
     held = event.pointerId;
     preview.setPointerCapture(event.pointerId);
     refresh();
   });
+  preview.addEventListener("pointermove", ({ pointerId, clientX, clientY }) => {
+    if (!touches.has(pointerId)) return;
+    touches.set(pointerId, { x: clientX, y: clientY });
+    if (
+      touchStart &&
+      Math.hypot(clientX - touchStart.x, clientY - touchStart.y) > 10
+    )
+      stopHolding();
+  });
   const release = ({ pointerId }: PointerEvent) => {
-    if (held !== pointerId) return;
-    held = undefined;
-    refresh();
+    if (touches.delete(pointerId) || held === pointerId) stopHolding();
   };
   preview.addEventListener("pointerup", release);
   preview.addEventListener("pointercancel", release);
@@ -325,13 +360,14 @@ export function initializeVintageControls(
   return {
     setPhoto(photo?: ImportedPhoto): void {
       viewer.close();
+      touches.clear();
+      stopHolding();
       if (current) {
         cancelAnimationFrame(current.pendingFrame);
         current.renderer.dispose();
         releasePreview(current.filtered);
       }
       current = undefined;
-      held = undefined;
       gallery.setPhoto(photo);
       controls.hidden = !photo;
       if (!photo) {

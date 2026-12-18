@@ -84,6 +84,58 @@ test.describe("visualizador por toque", () => {
     viewport: { width: 390, height: 844 },
   });
 
+  test("começa a pinça na foto do editor mesmo após pressionar com um dedo", async ({
+    page,
+    context,
+  }) => {
+    await page.goto("./");
+    await page.locator("#photo-file").setInputFiles(portrait);
+    const edited = page.getByRole("img", { name: /Prévia Vintage Classic/ });
+    const original = page.getByRole("img", { name: /Prévia da foto original/ });
+    await expect(edited).toBeVisible();
+    const box = await edited.boundingBox();
+    if (!box) throw new Error("Prévia ausente.");
+    const x = Math.round(box.x + box.width / 2);
+    const y = Math.round(box.y + box.height / 2);
+
+    await page.touchscreen.tap(x, y);
+    await expect(edited).toBeVisible();
+
+    const cdp = await context.newCDPSession(page);
+    const first = { x, y: y - 30, id: 1 };
+    const second = { x, y: y + 30, id: 2 };
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [first],
+    });
+    await expect(original).toBeVisible();
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [first, second],
+    });
+    const dialog = page.getByRole("dialog", { name: "Visualizar foto" });
+    await expect(dialog).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Editada" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [
+        { ...first, y: y - 90 },
+        { ...second, y: y + 90 },
+      ],
+    });
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect
+      .poll(async () => (await transform(page)).scale)
+      .toBeGreaterThan(2);
+    await dialog.getByRole("button", { name: "Fechar visualizador" }).click();
+    await expect(edited).toBeVisible();
+  });
+
   test("aproveita o retrato, aceita duplo toque e pinça e enquadra em paisagem", async ({
     page,
     context,

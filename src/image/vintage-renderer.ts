@@ -8,7 +8,10 @@ import { authoredHybridPack } from "../resources/hybrid/manifest";
 import type { WorkerRequest, WorkerResult } from "../worker/vintage.worker";
 import type { ImportedPhoto } from "./preview";
 
-export function createVintageRenderer(photo: ImportedPhoto) {
+export function createVintageRenderer(
+  photo: Pick<ImportedPhoto, "canvas" | "seed" | "originalSize">,
+  job: "render" | "thumbnail" = "render",
+) {
   const cancellation = new AbortController();
   const { canvas } = photo;
   const frame = { width: canvas.width, height: canvas.height };
@@ -81,7 +84,7 @@ export function createVintageRenderer(photo: ImportedPhoto) {
           pixels = await new Promise((resolve, reject) => {
             waiting = { resolve, reject };
             active.postMessage({
-              kind: "render",
+              kind: job,
               intensity,
               preset,
             } satisfies WorkerRequest);

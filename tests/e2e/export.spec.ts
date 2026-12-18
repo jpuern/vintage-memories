@@ -255,9 +255,7 @@ test("bloqueia cliques duplicados e usa o formato escolhido no início", async (
   await page
     .getByRole("combobox", { name: "Formato" })
     .selectOption("image/png");
-  await page
-    .getByRole("combobox", { name: "Filtro" })
-    .selectOption("kodak-1970");
+  await page.getByRole("radio", { name: "Kodak 1970" }).check();
   await page.getByRole("slider").fill("0");
   await page.evaluate(() => window.dispatchEvent(new Event("release-export")));
   const download = await pending;
@@ -303,7 +301,7 @@ test("cancela a exportação ao trocar ou remover a foto", async ({ page }) => {
     "data-export-requests",
     "2",
   );
-  await page.getByRole("button", { name: "Remover foto" }).click();
+  await page.getByRole("button", { name: "Voltar à tela inicial" }).click();
   await expect(page.locator("html")).toHaveAttribute(
     "data-exports-terminated",
     "2",

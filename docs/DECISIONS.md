@@ -91,3 +91,10 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 
 - Restringir a resposta cromática opcional às revisões de Kodak 1970, Retro 1990 e Cinematic Vintage. Reusar a gradação por faixa e as curvas do motor. Manter variantes v1 acessíveis em `?dev=1`, com as mesmas operações e famílias de seed.
 - Separar a saturação-base da resposta por luminância e croma. Proteger cores quentes moderadas mediante uma regra RGB local. Manter o acabamento dos três filtros aprovados. [Parâmetros e avaliação](PRESET_CATALOG.md)
+
+## Interface definitiva
+
+- Separar abertura e editor numa única página, com tema escuro, tipografia de sistema, marca local e fotografia em destaque. Reservar a barra inferior do celular para formato e salvamento.
+- Criar miniaturas de até 160 px após a primeira prévia. Reaproveitar uma prévia pronta no padrão quando disponível. Processar as demais imagens pequenas em série com o mesmo Worker e descartar o trabalho ao trocar de foto. Os canvases da galeria são o cache de sessão.
+- Memorizar exclusivamente o ID do último filtro oficial. O modo de desenvolvimento continua explícito por URL e as escolhas experimentais não são persistidas.
+- Mostrar a prontidão offline após o Worker ativo confirmar a versão integral em cache. A capacidade de instalação permanece uma etapa própria. [Design e interação](DESIGN.md)

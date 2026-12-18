@@ -83,7 +83,7 @@ test("renderiza as oito orientações EXIF JPEG e verifica a posição dos pixel
   for (const [index, expected] of quadrants.entries()) {
     const name = `orientation-${index + 1}.jpg`;
     await page.locator("input[type=file]").setInputFiles(await fixture(name));
-    await expect(page.getByRole("status")).toContainText(name);
+    await expect(page.locator("#file-status")).toContainText(name);
     const result = await readPreview(page);
     expect([result.width, result.height]).toEqual(
       index >= 4 ? [64, 96] : [96, 64],
@@ -101,7 +101,7 @@ test("usa o conteúdo quando extensão e MIME estão errados e mantém o alfa do
     .setInputFiles(
       await fixture("portrait-alpha.png", "retrato.jpg", "image/jpeg"),
     );
-  await expect(page.getByRole("status")).toContainText("retrato.jpg");
+  await expect(page.locator("#file-status")).toContainText("retrato.jpg");
   const result = await readPreview(page);
   expect([result.width, result.height]).toEqual([48, 72]);
   expect(result.pixels[3]).toEqual([0, 0, 0, 0]);
@@ -120,7 +120,7 @@ test("decodifica WebP quadrado e aplica EXIF em PNG e WebP", async ({
     ["oriented.webp", 64, 96, [3, 1, 2, 0]],
   ] as const) {
     await input.setInputFiles(await fixture(name));
-    await expect(page.getByRole("status")).toContainText(name);
+    await expect(page.locator("#file-status")).toContainText(name);
     const result = await readPreview(page);
     expect([result.width, result.height]).toEqual([width, height]);
     expectQuadrants(result.pixels, [...quadrants]);
@@ -157,7 +157,7 @@ test("exibe erros específicos para animação, arquivo incompleto, formato e fa
   await expect(page.getByRole("alert")).toContainText(
     "Não foi possível abrir esta foto",
   );
-  await expect(page.getByRole("status")).toContainText("square.webp");
+  await expect(page.locator("#file-status")).toContainText("square.webp");
   await expect(canvas).toBeVisible();
 });
 
@@ -220,7 +220,7 @@ test("descarta requisições antigas e permite remover durante a decodificação
   const root = page.locator("html");
   await input.setInputFiles(await fixture("orientation-6.jpg"));
   await expect(root).toHaveAttribute("data-decode-calls", "1");
-  await expect(page.getByRole("status")).toHaveText("Carregando foto…");
+  await expect(page.locator("#file-status")).toHaveText("Carregando foto…");
   await input.setInputFiles(await fixture("portrait-alpha.png"));
   await input.setInputFiles(await fixture("square.webp"));
   await expect(root).toHaveAttribute("data-decode-calls", "1");
@@ -228,14 +228,14 @@ test("descarta requisições antigas e permite remover durante a decodificação
   await page.evaluate(() =>
     window.dispatchEvent(new Event("release-test-decode")),
   );
-  await expect(page.getByRole("status")).toContainText("square.webp");
+  await expect(page.locator("#file-status")).toContainText("square.webp");
   await expect(root).toHaveAttribute("data-decode-calls", "2");
   await expect(root).toHaveAttribute("data-last-closed", "2");
 
   await input.setInputFiles(await fixture("oriented.png"));
   await expect(root).toHaveAttribute("data-decode-calls", "3");
-  await page.getByRole("button", { name: "Remover foto" }).click();
-  await expect(page.getByRole("status")).toBeEmpty();
+  await page.getByRole("button", { name: "Voltar à tela inicial" }).click();
+  await expect(page.locator("#file-status")).toBeEmpty();
   await page.evaluate(() =>
     window.dispatchEvent(new Event("release-test-decode")),
   );

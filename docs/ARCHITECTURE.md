@@ -51,3 +51,7 @@ O laboratório híbrido acrescenta recursos estáticos versionados, LUT e másca
 ## Catálogo e moldura instantânea
 
 O catálogo oficial e as variantes usam o motor e os Workers existentes. A Polaroid compõe a moldura depois do filtro, usando o mesmo cálculo de enquadramento na prévia e na exportação. A foto inteira é reduzida uniformemente dentro da resolução orientada. O PNG conserva transparência na área da foto e o JPEG compõe o fundo branco na saída.
+
+## Galeria de filtros
+
+A prévia principal e a exportação mantêm seus caminhos existentes. Após a primeira prévia pronta, a galeria reduz a foto já orientada para até 160 px e agenda renderizações em série. A resolução integral e o arquivo fonte continuam fora desse processamento. O renderer recebe uma origem reduzida e mantém as mesmas coordenadas normalizadas e seed. Os seis canvases retêm os resultados até a foto ser substituída ou removida.

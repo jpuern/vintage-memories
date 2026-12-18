@@ -8,7 +8,7 @@ import { authoredHybridPack } from "../resources/hybrid/manifest.ts";
 
 export type WorkerRequest =
   | { kind: "source"; source: PreviewSource }
-  | { kind: "render"; intensity: number; preset: Preset };
+  | { kind: "render" | "thumbnail"; intensity: number; preset: Preset };
 export type WorkerResult =
   { pixels: Uint8ClampedArray<ArrayBuffer> } | { error: true };
 
@@ -42,7 +42,7 @@ port.onmessage = async ({ data }) => {
     port.postMessage({ error: true });
   } finally {
     if (
-      data.kind === "render" &&
+      data.kind !== "source" &&
       data.preset.hybridPack === authoredHybridPack &&
       !data.preset.configurationKey
     )

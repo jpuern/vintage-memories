@@ -63,5 +63,19 @@ self.addEventListener("fetch", event => {
     return (await cache.match(key)) ?? fetch(event.request);
   })());
 });
+
+self.addEventListener("message", event => {
+  const port = event.ports[0];
+  if (event.data !== "offline-check" || !port) return;
+  event.waitUntil((async () => {
+    if (!(await caches.has(cacheName))) {
+      port.postMessage(false);
+      return;
+    }
+    const cache = await caches.open(cacheName);
+    const keys = new Set((await cache.keys()).map(request => request.url));
+    port.postMessage([...resources].every(url => keys.has(url)));
+  })().catch(() => port.postMessage(false)));
+});
 `,
 );

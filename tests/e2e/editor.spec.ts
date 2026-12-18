@@ -19,7 +19,7 @@ test("carrega a tela em pt-BR e permite selecionar e remover pelo teclado", asyn
   await expect(page).toHaveTitle("Vintage Memories");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Editor de fotos",
+    "Vintage Memories",
   );
 
   await page.keyboard.press("Tab");
@@ -31,16 +31,17 @@ test("carrega a tela em pt-BR e permite selecionar e remover pelo teclado", asyn
     page.keyboard.press("Enter"),
   ]);
   await chooser.setFiles(png);
-  await expect(page.getByRole("status")).toHaveText(
+  await expect(page.locator("#file-status")).toHaveText(
     "Foto selecionada: amostra.png",
   );
 
-  await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("button", { name: "Remover foto" }),
+    page.getByRole("heading", { name: "Editar foto" }),
   ).toBeFocused();
+  const back = page.getByRole("button", { name: "Voltar à tela inicial" });
+  await back.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("status")).toBeEmpty();
+  await expect(page.locator("#file-status")).toBeEmpty();
   await expect(choose).toBeFocused();
   expect(pageErrors).toEqual([]);
 });
@@ -60,10 +61,10 @@ test("informa um arquivo vazio e preserva o estado da seleção anterior", async
   await expect(page.getByRole("alert")).toHaveText(
     "O arquivo está vazio. Escolha outra foto.",
   );
-  await expect(page.getByRole("status")).toContainText(png.name);
+  await expect(page.locator("#file-status")).toContainText(png.name);
 
   await input.setInputFiles({ ...png, name: "outra.png" });
-  await expect(page.getByRole("status")).toContainText("outra.png");
+  await expect(page.locator("#file-status")).toContainText("outra.png");
   await expect(page.getByRole("alert")).toBeEmpty();
 });
 
@@ -76,7 +77,7 @@ test("a seleção fica na sessão e a tela não solicita recursos externos", asy
   });
   await page.goto("/");
   await page.locator("input[type=file]").setInputFiles(png);
-  await expect(page.getByRole("status")).toContainText(png.name);
+  await expect(page.locator("#file-status")).toContainText(png.name);
   expect(
     await page.evaluate(() => ({
       local: localStorage.length,
@@ -85,7 +86,7 @@ test("a seleção fica na sessão e a tela não solicita recursos externos", asy
   ).toEqual({ local: 0, session: 0 });
 
   await page.reload();
-  await expect(page.getByRole("status")).toBeEmpty();
+  await expect(page.locator("#file-status")).toBeEmpty();
   expect(requests.length).toBeGreaterThan(0);
   expect(
     requests.every(

@@ -29,6 +29,7 @@ export function initializeExportControls() {
   const refresh = () => {
     controls.hidden = !photo;
     button.disabled = !photo || importing || Boolean(active) || !selection;
+    button.setAttribute("aria-busy", String(Boolean(active)));
   };
 
   const clearDownload = () => {

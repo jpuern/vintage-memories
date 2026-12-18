@@ -1,6 +1,6 @@
 # Catálogo de filtros
 
-O Vintage Classic aprovado é o padrão do aplicativo. O seletor **Filtro** mostra os seis estilos e inicia cada um a 100%. O usuário pode ajustar a intensidade, alternar para a foto original, restaurar o padrão do filtro e exportar nas dimensões orientadas. Vintage Classic, Polaroid e Classic Black & White estão aprovados para o MVP. As revisões de Kodak 1970, Retro 1990 e Cinematic Vintage aguardam avaliação estética.
+O Vintage Classic aprovado é o padrão do aplicativo. A galeria **Filtros** mostra os seis estilos e inicia cada um a 100%. O usuário pode ajustar a intensidade, alternar para a foto original, restaurar o padrão do filtro e exportar nas dimensões orientadas. Os seis presets estão aprovados para o MVP. Os parâmetros desta tabela são os mesmos usados na interface definitiva.
 
 ## Identidade e parâmetros
 
@@ -57,7 +57,7 @@ A prancha do refinamento compara o original, os três baselines e os três filme
 - Interior com café, Rachel Michetti, CC0. [Coffee, scikit-image](https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.coffee)
 - Lançamento ao anoitecer, imagem da SpaceX em domínio público. [Rocket, scikit-image](https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.rocket)
 
-A tabela registra a diferença absoluta média por canal RGB, em uma escala de 0 a 255, entre o baseline e a revisão da mesma prévia. Os valores medem a mudança de pixels e a aprovação continua visual.
+A tabela registra a diferença absoluta média por canal RGB, em uma escala de 0 a 255, entre o baseline e a revisão da mesma prévia. Os valores documentam a mudança de pixels que antecedeu a aprovação visual.
 
 | Cena | Kodak 1970 | Retro 1990 | Cinematic Vintage |
 | --- | ---: | ---: | ---: |

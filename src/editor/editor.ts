@@ -23,11 +23,20 @@ export function initializeEditor(): void {
   const input = document.querySelector<HTMLInputElement>("#photo-file");
   const chooseButton =
     document.querySelector<HTMLButtonElement>("#choose-photo");
+  const replaceButton =
+    document.querySelector<HTMLButtonElement>("#replace-photo");
   const removeButton =
     document.querySelector<HTMLButtonElement>("#remove-photo");
-  const photoHeading = document.querySelector("#photo-heading");
-  const photoPlaceholder =
-    document.querySelector<HTMLElement>("#photo-placeholder");
+  const cancelImport =
+    document.querySelector<HTMLButtonElement>("#cancel-import");
+  const home = document.querySelector<HTMLElement>("#home-screen");
+  const workspace = document.querySelector<HTMLElement>("#editor-screen");
+  const photoHeading = document.querySelector<HTMLElement>("#photo-heading");
+  const photoName = document.querySelector("#photo-name");
+  const photoDimensions = document.querySelector("#photo-dimensions");
+  const notices = document.querySelector("#notices");
+  const homeNotices = document.querySelector("#home-notices");
+  const editorNotices = document.querySelector("#editor-notices");
   const preview = document.querySelector<HTMLElement>("#photo-preview");
   const fileStatus = document.querySelector("#file-status");
   const fileError = document.querySelector("#file-error");
@@ -35,9 +44,17 @@ export function initializeEditor(): void {
   if (
     !input ||
     !chooseButton ||
+    !replaceButton ||
     !removeButton ||
+    !cancelImport ||
+    !home ||
+    !workspace ||
     !photoHeading ||
-    !photoPlaceholder ||
+    !photoName ||
+    !photoDimensions ||
+    !notices ||
+    !homeNotices ||
+    !editorNotices ||
     !preview ||
     !fileStatus ||
     !fileError
@@ -56,16 +73,19 @@ export function initializeEditor(): void {
 
   const showState = (loading: boolean): void => {
     exportControls.setLoading(loading);
-    const hasSelection = Boolean(current || loading);
-    chooseButton.textContent = hasSelection ? "Trocar foto" : "Escolher foto";
-    chooseButton.classList.toggle("secondary-button", hasSelection);
-    removeButton.hidden = !hasSelection;
-    photoHeading.textContent = current
-      ? "Prévia da foto"
-      : "Selecione uma foto";
-    photoPlaceholder.hidden = Boolean(current);
-    preview.hidden = !current;
+    home.hidden = Boolean(current);
+    workspace.hidden = !current;
+    replaceButton.hidden = !current;
+    removeButton.hidden = !current;
+    cancelImport.hidden = Boolean(current) || !loading;
+    const container = current ? editorNotices : homeNotices;
+    if (notices.parentElement !== container) container.append(notices);
     preview.setAttribute("aria-busy", String(loading));
+    fileStatus.toggleAttribute("data-loading", loading);
+    photoName.textContent = current?.file.name ?? "";
+    photoDimensions.textContent = current
+      ? `${current.originalSize.width} × ${current.originalSize.height}`
+      : "";
     fileStatus.textContent = loading
       ? "Carregando foto…"
       : current
@@ -107,8 +127,13 @@ export function initializeEditor(): void {
       if (controller.signal.aborted) {
         releasePreview(next.canvas);
       } else {
+        const entering = !current;
         setPhoto(next);
         showState(false);
+        if (entering) {
+          window.scrollTo(0, 0);
+          photoHeading.focus({ preventScroll: true });
+        }
       }
     } catch (error) {
       if (!controller.signal.aborted) {
@@ -127,6 +152,7 @@ export function initializeEditor(): void {
   };
 
   chooseButton.addEventListener("click", () => input.click());
+  replaceButton.addEventListener("click", () => input.click());
 
   input.addEventListener("change", () => {
     const file = input.files?.[0];
@@ -142,12 +168,16 @@ export function initializeEditor(): void {
     void processQueue();
   });
 
-  removeButton.addEventListener("click", () => {
+  const leave = () => {
     queued = undefined;
     active?.abort();
     setPhoto();
     fileError.textContent = "";
     showState(false);
+    window.scrollTo(0, 0);
     chooseButton.focus();
-  });
+  };
+  removeButton.addEventListener("click", leave);
+  cancelImport.addEventListener("click", leave);
+  showState(false);
 }

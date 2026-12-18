@@ -12,6 +12,18 @@ import { type ImportedPhoto, releasePreview } from "../image/preview";
 import { applyPrintFrame } from "../image/print-frame";
 import { createVintageRenderer } from "../image/vintage-renderer";
 import { initializeCalibrationControls } from "./calibration-controls";
+import { initializeFilterGallery } from "./filter-gallery";
+
+const lastFilterKey = "vintage-memories:filter";
+
+function lastFilter(): Preset {
+  try {
+    const saved = localStorage.getItem(lastFilterKey);
+    return officialPresets.find(({ id }) => id === saved) ?? vintageClassic;
+  } catch {
+    return vintageClassic;
+  }
+}
 
 interface ActivePreview {
   original: HTMLCanvasElement;
@@ -39,6 +51,11 @@ export function initializeVintageControls(
   const value = document.querySelector("#intensity-value");
   const reset = document.querySelector<HTMLButtonElement>("#reset-intensity");
   const status = document.querySelector("#vintage-status");
+  const galleryElement = document.querySelector<HTMLElement>("#filter-gallery");
+  const experiments = document.querySelector<HTMLElement>(
+    "#experimental-filters",
+  );
+  const selectedLabel = document.querySelector("#selected-filter");
 
   if (
     !controls ||
@@ -48,22 +65,27 @@ export function initializeVintageControls(
     !slider ||
     !value ||
     !reset ||
-    !status
+    !status ||
+    !galleryElement ||
+    !experiments ||
+    !selectedLabel
   ) {
     throw new Error("Controles do filtro indisponíveis.");
   }
 
-  for (const option of officialPresets)
-    variation.add(new Option(option.name, option.id));
   const development = new URLSearchParams(location.search).get("dev") === "1";
-  let preset = vintageClassic;
-  const defaults = vintageClassic.intensity;
+  let preset = lastFilter();
+  const defaults = preset.intensity;
   slider.min = String(defaults.min);
   slider.max = String(defaults.max);
   slider.step = String(defaults.step);
   let intensity = defaults.default;
   let view: "original" | "vintage" = "vintage";
   let current: ActivePreview | undefined;
+  let held: number | undefined;
+  const gallery = initializeFilterGallery(galleryElement, (next) =>
+    choose(next.id),
+  );
   const experimental = new Map<string, Preset>();
   const calibration = development
     ? initializeCalibrationControls(
@@ -74,6 +96,9 @@ export function initializeVintageControls(
       )
     : undefined;
   if (calibration) {
+    experiments.hidden = false;
+    for (const option of officialPresets)
+      variation.add(new Option(option.name, option.id));
     const groups = [
       {
         label: "Comparação experimental",
@@ -100,12 +125,16 @@ export function initializeVintageControls(
   }
 
   const refresh = () => {
-    originalButton.setAttribute("aria-pressed", String(view === "original"));
-    vintageButton.setAttribute("aria-pressed", String(view === "vintage"));
+    const original =
+      held !== undefined || view === "original" || intensity === 0;
+    originalButton.setAttribute("aria-pressed", String(original));
+    vintageButton.setAttribute("aria-pressed", String(!original));
     slider.setAttribute("aria-valuetext", `${intensity}%`);
     value.textContent = `${intensity}%`;
 
-    vintageButton.textContent = preset.name;
+    selectedLabel.textContent = preset.name;
+    variation.value = preset.id;
+    gallery.select(preset.id);
     onReady(
       preset,
       current && (intensity === 0 || current.renderedAmount === intensity)
@@ -117,21 +146,26 @@ export function initializeVintageControls(
       return;
     }
 
-    const showFiltered =
-      view === "vintage" &&
-      intensity > 0 &&
-      current.renderedAmount !== undefined;
+    const showFiltered = !original && current.renderedAmount !== undefined;
     current.original.hidden = showFiltered;
     current.filtered.hidden = !showFiltered;
     status.textContent = current.failed
       ? preset.hybridPack || preset.id.startsWith("hybrid-")
         ? "Não foi possível carregar os recursos do filtro. Tente novamente ou selecione outro filtro."
         : "Não foi possível aplicar o efeito. Ajuste a intensidade para tentar novamente."
-      : view === "vintage" &&
-          intensity > 0 &&
-          current.renderedAmount !== intensity
+      : !original && intensity > 0 && current.renderedAmount !== intensity
         ? "Processando prévia…"
         : "";
+    if (intensity === 0 || current.renderedAmount === intensity) {
+      const source = current;
+      gallery.afterPreview(() =>
+        current === source &&
+        intensity === preset.intensity.default &&
+        source.renderedAmount === intensity
+          ? { id: preset.id, canvas: source.filtered }
+          : undefined,
+      );
+    }
   };
 
   const schedule = (source: ActivePreview): void => {
@@ -220,8 +254,7 @@ export function initializeVintageControls(
     view = "vintage";
     refresh();
   });
-  variation.addEventListener("change", () => {
-    const chosen = variation.value;
+  function choose(chosen: string) {
     const official = officialPresets.find(({ id }) => id === chosen);
     const next =
       official ??
@@ -229,6 +262,13 @@ export function initializeVintageControls(
         ? calibration?.preset
         : experimental.get(chosen));
     if (!next || next === preset) return;
+    if (official) {
+      try {
+        localStorage.setItem(lastFilterKey, official.id);
+      } catch {
+        // The selection still applies for the current session.
+      }
+    }
     selectPreset(
       next,
       official ||
@@ -237,6 +277,29 @@ export function initializeVintageControls(
         ? next.intensity.default
         : intensity,
     );
+  }
+  variation.addEventListener("change", () => choose(variation.value));
+  preview.addEventListener("pointerdown", (event) => {
+    if (
+      !event.isPrimary ||
+      event.button !== 0 ||
+      !(event.target instanceof HTMLCanvasElement)
+    )
+      return;
+    held = event.pointerId;
+    preview.setPointerCapture(event.pointerId);
+    refresh();
+  });
+  const release = ({ pointerId }: PointerEvent) => {
+    if (held !== pointerId) return;
+    held = undefined;
+    refresh();
+  };
+  preview.addEventListener("pointerup", release);
+  preview.addEventListener("pointercancel", release);
+  preview.addEventListener("lostpointercapture", release);
+  preview.addEventListener("contextmenu", (event) => {
+    if (held !== undefined) event.preventDefault();
   });
   slider.addEventListener("input", () => updateIntensity(slider.valueAsNumber));
   reset.addEventListener("click", () =>
@@ -251,6 +314,8 @@ export function initializeVintageControls(
         releasePreview(current.filtered);
       }
       current = undefined;
+      held = undefined;
+      gallery.setPhoto(photo);
       controls.hidden = !photo;
       if (!photo) {
         preview.replaceChildren();

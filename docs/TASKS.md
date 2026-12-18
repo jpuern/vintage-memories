@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** Vintage Classic, Polaroid e Classic Black & White foram aprovados para o MVP. A VM-05 está implementada tecnicamente e a revisão estética dos refinamentos de Kodak 1970, Retro 1990 e Cinematic Vintage segue pendente.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **Os seis filtros estão aprovados para o MVP.** VM-06 entregue e validada em desktop e emulação de telas móveis. Próxima prioridade: VM-07, instalação como PWA e validação em dispositivos físicos.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -15,9 +15,9 @@ P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de 
 | VM-09 | 5 / P1 | Executar revisão final visual e de acessibilidade. Depende de VM-06 e VM-07. | Contraste, foco, estados de erro e leitura dos controles são registrados em desktop e mobile. A fotografia mantém destaque em retrato e paisagem. |
 | VM-10 | 5 / P0 | Executar regressão ponta a ponta e finalizar documentação. Depende de VM-07, VM-08 e VM-09. | Resultados e lacunas constam no plano de testes. README explica executar, testar, instalar e usar offline. Preparação para publicação concluída no ambiente local. |
 
-## Melhorias futuras do Vintage Classic
+## Refinamentos estéticos para versões futuras
 
-O [catálogo](PRESET_CATALOG.md) entrega o acabamento aprovado. As melhorias abaixo entram no backlog e seguem abertas.
+O [catálogo](PRESET_CATALOG.md) entrega os seis estilos aprovados. Ajustes estéticos adicionais, inclusive dos filmes complementares, ficam para ciclos futuros. Estes pontos de Vintage Classic seguem abertos.
 
 - Compressão seletiva da saturação em cores originalmente muito intensas, sobretudo verdes, azuis e vermelhos.
 - Tratamento das sombras em fotografias com pouca iluminação, com revisão da leitura dos detalhes.

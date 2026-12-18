@@ -30,7 +30,7 @@ test("aplica o Vintage Classic, alterna a foto original e restaura o padrão", a
     exact: true,
   });
   const vintageButton = page.getByRole("button", {
-    name: "Vintage Classic",
+    name: "Editada",
     exact: true,
   });
   const original = page.getByRole("img", { name: /Prévia da foto original/ });
@@ -77,6 +77,7 @@ test("descarta intensidade obsoleta e encerra a sessão ao trocar ou remover a f
   await page.addInitScript(() => {
     const send = Worker.prototype.postMessage;
     const terminate = Worker.prototype.terminate;
+    const previewWorkers = new WeakSet<Worker>();
     let rendered = 0;
     let closed = 0;
     Worker.prototype.postMessage = function (
@@ -84,6 +85,7 @@ test("descarta intensidade obsoleta e encerra a sessão ao trocar ou remover a f
       options?: Transferable[] | StructuredSerializeOptions,
     ) {
       if (data.kind === "render") {
+        previewWorkers.add(this);
         rendered++;
         document.documentElement.dataset.effectRequests = String(rendered);
         if (rendered === 1 || rendered === 3) {
@@ -98,7 +100,8 @@ test("descarta intensidade obsoleta e encerra a sessão ao trocar ou remover a f
       Reflect.apply(send, this, [data, options]);
     };
     Worker.prototype.terminate = function () {
-      document.documentElement.dataset.closedWorkers = String(++closed);
+      if (previewWorkers.has(this))
+        document.documentElement.dataset.closedWorkers = String(++closed);
       terminate.call(this);
     };
   });
@@ -137,7 +140,7 @@ test("descarta intensidade obsoleta e encerra a sessão ao trocar ou remover a f
   );
   await expect(replacement).toBeVisible();
 
-  await page.getByRole("button", { name: "Remover foto" }).click();
+  await page.getByRole("button", { name: "Voltar à tela inicial" }).click();
   await expect(root).toHaveAttribute("data-closed-workers", "2");
   await expect(page.getByRole("slider")).toHaveCount(0);
   await expect(page.getByRole("img")).toHaveCount(0);

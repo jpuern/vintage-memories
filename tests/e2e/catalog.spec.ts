@@ -38,7 +38,7 @@ test("lista apenas os seis filtros e exporta cada prévia com o nome do catálog
 }) => {
   await page.goto("/");
   await page.locator("#photo-file").setInputFiles(fixture);
-  const picker = page.getByRole("combobox", { name: "Filtro" });
+  const gallery = page.getByRole("radiogroup", { name: "Filtros" });
   const options = [
     ["vintage-classic", "Vintage Classic"],
     ["kodak-1970", "Kodak 1970"],
@@ -47,11 +47,13 @@ test("lista apenas os seis filtros e exporta cada prévia com o nome do catálog
     ["classic-black-and-white", "Classic Black & White"],
     ["cinematic-vintage", "Cinematic Vintage"],
   ];
-  await expect(picker).toHaveValue("vintage-classic");
-  const listed = await picker
-    .locator("option")
-    .evaluateAll((nodes: HTMLOptionElement[]) =>
-      nodes.map(({ value, label }) => [value, label]),
+  await expect(
+    gallery.getByRole("radio", { name: "Vintage Classic" }),
+  ).toBeChecked();
+  const listed = await gallery
+    .getByRole("radio")
+    .evaluateAll((nodes: HTMLInputElement[]) =>
+      nodes.map((node) => [node.value, node.labels?.[0]?.textContent]),
     );
   expect(listed).toEqual(options);
   await expect(page.getByText("Controles de calibração")).toBeHidden();
@@ -63,7 +65,7 @@ test("lista apenas os seis filtros e exporta cada prévia com o nome do catálog
     .selectOption("image/png");
   const fingerprints = new Set();
   for (const [id, name] of options) {
-    await picker.selectOption(id ?? "");
+    await gallery.getByRole("radio", { name }).check();
     const preview = page.getByRole("img", {
       name: `Prévia ${name}, intensidade 100%`,
     });
@@ -117,7 +119,7 @@ test("Polaroid acomoda os quatro cantos dentro do papel e conserva transparênci
     mimeType: "image/png",
     buffer: Buffer.from(source),
   });
-  await page.getByRole("combobox", { name: "Filtro" }).selectOption("polaroid");
+  await page.getByRole("radio", { name: "Polaroid" }).check();
   const framed = page.getByRole("img", {
     name: "Prévia Polaroid, intensidade 100%",
   });
@@ -170,9 +172,7 @@ test("seleciona e exporta a Polaroid no catálogo offline", async ({
   try {
     await page.reload();
     await page.locator("#photo-file").setInputFiles(fixture);
-    await page
-      .getByRole("combobox", { name: "Filtro" })
-      .selectOption("polaroid");
+    await page.getByRole("radio", { name: "Polaroid" }).check();
     await expect(
       page.getByRole("img", { name: "Prévia Polaroid, intensidade 100%" }),
     ).toBeVisible();

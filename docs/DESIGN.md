@@ -1,35 +1,33 @@
 # Design e experiência
 
-## Direção visual
+A interface do Vintage Memories usa a fotografia como área principal de trabalho. A identidade combina tipografia serifada, um símbolo próprio de abertura fotográfica e superfícies escuras de baixo brilho. O símbolo e os ícones são SVGs locais. As fontes vêm do sistema e a tela inicial usa uma composição abstrata em CSS.
 
-Estúdio fotográfico analógico com fundo creme, superfícies bege, detalhes em marrom e tipografia elegante. A foto ocupa a maior área útil da tela. Controles, rótulos e marca têm pouca competição visual com a imagem.
-
-| Papel | Proposta inicial |
+| Papel | Valor |
 | --- | --- |
-| Fundo | Creme `#F7F2E8` |
-| Superfície | Bege `#EBDFCE` |
-| Texto principal | Marrom escuro `#30241E` |
-| Texto secundário | Marrom acinzentado `#67564A` |
-| Ação primária e foco | Marrom `#704A36`, com texto claro no preenchimento |
-| Tipografia | Georgia ou serif do sistema para título. Fonte do sistema sem serifa para controles e textos. |
+| Fundo | `#191816` |
+| Superfície | `#292622` e painel `#211F1C` |
+| Ação principal e seleção | `#C5A478` |
+| Texto principal | `#F4E7D4` |
+| Texto secundário | `#BCB1A3` |
+| Títulos | Georgia, Times New Roman ou serif do sistema |
+| Controles | Fonte sem serifa do sistema |
 
-A paleta é uma proposta para a primeira implementação. Validar contraste nos estados selecionado, desabilitado, erro e foco.
+## Tela inicial e navegação
 
-## Uma tela
+A abertura apresenta a marca, **Novas fotos. Antigas lembranças.**, a ação **Escolher foto** e a indicação de edição local e privada. O selo **Disponível offline** aparece quando o Service Worker que controla a página confirma que o cache da sua versão contém todos os recursos esperados. Em desenvolvimento local, o selo permanece oculto.
 
-Na VM-02, a tela mostra **Escolher foto**, os formatos previstos e o aviso de privacidade. A foto válida aparece inteira com o título **Foto original** e um nome acessível que inclui as dimensões orientadas da fonte. Áreas transparentes aparecem sobre um fundo quadriculado da interface. Durante a troca, o editor mantém a prévia anterior, anuncia o carregamento e permite cancelar por **Remover foto**. Se a nova foto falhar, a prévia anterior permanece.
+A importação abre diretamente o editor e leva o foco ao título. Uma falha na troca mantém a fotografia anterior e anuncia a mensagem. **Voltar à tela inicial** remove a fotografia da sessão, cancela importações ou exportações pendentes e devolve o foco a **Escolher foto**. Somente o ID do último filtro oficial é memorizado. Se o armazenamento estiver indisponível, o editor continua utilizável.
 
-O editor inicia a prévia com Vintage Classic a 100%. O seletor **Filtro** lista os seis estilos. Os botões **Original** e o nome do filtro alternam as duas prévias. Em 0%, o editor mostra a fonte original. **Restaurar padrão** repõe a intensidade inicial do estilo selecionado. Ao trocar de foto, o próximo arquivo usa a intensidade padrão. O modo `?dev=1` inclui variantes históricas e o Calibration Lab.
+## Editor
 
-Na VM-04, um seletor JPEG/PNG acompanha a ação principal **Salvar foto**. O botão fica disponível quando a intensidade atual está pronta e desabilitado durante o salvamento. A interface anuncia preparação, processamento e geração do arquivo. Um link permite repetir o download se a abertura automática for bloqueada pelo navegador. Trocar ou remover a foto cancela o salvamento pendente.
+- A foto ocupa uma área neutra e mantém a proporção. A identificação mostra nome de arquivo e dimensões orientadas originais.
+- **Original** e **Editada** são ações explícitas de comparação. Pressionar a foto mostra temporariamente o original. O gesto termina ao soltar ou cancelar o ponteiro. Em 0%, a prévia é sempre a original.
+- A galeria contém seis miniaturas da própria foto, sempre na intensidade padrão de cada filtro. O cartão selecionado tem borda, marca de confirmação e estado nativo de seleção acessível. No celular, a lista desliza lateralmente. Em telas largas, as miniaturas ocupam uma grade no painel ao lado da foto.
+- A intensidade exibe o valor percentual e oferece **Restaurar padrão**. Filtros e laboratório mantêm as versões e os parâmetros aprovados. O modo `?dev=1` exibe as ferramentas técnicas e variantes históricas.
+- **Salvar foto** fica no painel de edição em desktop e numa barra inferior em celulares. O seletor compacto mostra JPEG ou PNG. O progresso e as falhas são anunciados. A ação fica indisponível durante o salvamento e o link de download permanece disponível por um curto período.
 
-No editor completo, a abertura mostra um espaço de foto com uma ação clara, **Escolher foto**. Após importar, mostrar a foto e o alternador **Original / Editada**, os seis estilos, a intensidade e **Salvar foto**. **Trocar foto** usa o mesmo seletor. Em telas largas, organizar os controles ao lado da imagem quando isso preservar sua área útil. Em telas estreitas, exibir os controles abaixo da foto, sem rolagem horizontal da página. Usar o mesmo fluxo para fotos horizontais, verticais e quadradas.
+## Responsividade e acessibilidade
 
-A comparação mantém o canvas de prévia no mesmo lugar. O controle de intensidade apresenta valor percentual e aceita teclado. Estilos têm rótulos completos e indicação de seleção por texto ou forma, além da cor. O editor apresenta mensagens de processamento, erro e conclusão, sem bloquear a navegação de modo desnecessário. Ao falhar uma nova importação, preservar a edição anterior.
+As margens respeitam as áreas seguras. A barra de exportação fica disponível durante a rolagem e o conteúdo recebe espaço inferior para alcançar os controles. No desktop, a imagem e o painel ficam lado a lado. As ações de edição têm foco visível e os controles principais têm altura mínima de 44 CSS px. A galeria usa botões de opção nativos, com seleção pelo teclado, e os botões de comparação anunciam seu estado. A preferência de movimento reduzido desativa as transições. Estados importantes usam regiões de status e alerta.
 
-## Acessibilidade e plataformas
-
-- Usar elementos nativos, nomes acessíveis, foco visível e uma ordem de tabulação compatível com a ordem visual.
-- Almejar WCAG 2.2 AA, com alvo de toque de 44 × 44 CSS px para as ações principais e suporte a zoom e texto ampliado.
-- Anunciar estados concluídos e erros ao leitor de tela. Evitar anunciar cada atualização dos pixels durante o ajuste.
-- Usar o menu do navegador para instalação quando o ambiente não oferecer uma ação própria no editor. Validar o fluxo de tela inicial no Chrome Android e no Safari iOS. [Instalação de PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing)
+A validação desktop e mobile simulada está no [plano de testes](TEST_PLAN.md). A instalação e a validação em Android e iOS físicos ficam para a fase PWA.

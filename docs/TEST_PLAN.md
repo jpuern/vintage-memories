@@ -213,3 +213,24 @@ Nas quatro cenas da [prancha](PRESET_CATALOG.md), as prévias do Vintage Classic
 Lint, typecheck, build, 55 testes unitários e 32 E2E passaram em Chrome para Windows. A cobertura inclui resposta seletiva de cor e luz, distinção das revisões, exportação com a marca v1 no modo de desenvolvimento, consistência da prévia de mesmo tamanho com PNG, alfa, dimensões, privacidade e regressões offline. Os três presets aprovados e os três baselines foram confrontados com prévias da etapa anterior no interior e na cena noturna e coincidiram em RGB. [Prancha, parâmetros e procedência](PRESET_CATALOG.md)
 
 Em uma reabertura offline do build no Chrome 159, os três filmes refinados exportaram a paisagem em PNG de 1650 × 1100, com nomes corretos e sem bloco EXIF. Reduzindo o PNG para 1280 × 853 no navegador, as diferenças médias por canal RGB em 255 níveis em relação à prévia foram 1,11 para Kodak 1970, 1,20 para Retro 1990 e 0,76 para Cinematic Vintage.
+
+## Interface definitiva
+
+Passaram lint, typecheck, build, 55 testes unitários e 43 E2E no Chrome para Windows. Os 11 cenários específicos da interface também passaram na rodada após o ajuste final da barra de exportação.
+
+A matriz E2E percorre 320 × 640, 360 × 800, 390 × 844, 412 × 915, 740 × 390, 820 × 1180 e 1440 × 900 CSS px. Cobre fotos verticais, horizontais e quadradas, ausência de rolagem horizontal da página, proporção das prévias e disponibilidade de Salvar foto. Também cobre seleção de filtros por teclado, foco de navegação, estados de comparação, preferência por movimento reduzido e contraste de pelo menos 4,5:1 nas combinações fundamentais do tema. O teste de miniaturas mantém um trabalho pendente e verifica que a troca de foto termina o Worker e preenche a galeria com a seleção mais recente. O teste de offline confirma que o selo some quando falta um recurso do cache.
+
+As capturas da tela inicial e do editor foram feitas no Chrome com o build local, em 1440 × 900 e 390 × 844 CSS px. As fotografias foram importadas apenas na sessão da captura. Paisagem de Francesco Ungaro e retrato de Oyè ., sob licença Pexels. [Paisagem](https://www.pexels.com/photo/a-green-grass-field-and-trees-under-the-blue-sky-12871933/) · [Retrato](https://www.pexels.com/photo/joyful-portrait-of-a-smiling-black-woman-33170460/) · [Licença](https://www.pexels.com/license/)
+
+### Medição preliminar
+
+Cinco execuções por versão, no Chrome 159.0.8154.108 em Windows, viewport móvel simulado de 390 × 844 CSS px e a mesma paisagem JPEG de 1650 × 1100. Cada execução criou um contexto de navegador independente. O cronômetro incluiu a seleção de arquivo via Playwright e esperou o canvas visível. Na versão nova, o cronômetro da galeria esperou os seis canvases prontos. Os testes usaram o servidor local de desenvolvimento.
+
+| Métrica | Antes | Depois |
+| --- | ---: | ---: |
+| Mediana até a prévia principal | 1.357 ms | 1.029 ms |
+| Intervalo até a prévia principal | 842–1.365 ms | 863–1.674 ms |
+| Mediana até as seis miniaturas | — | 1.093 ms |
+| Mediana do tempo adicional para miniaturas em cada execução | — | 37 ms |
+
+A mediana da prévia não indica regressão nessa amostra pequena. Houve variação entre execuções e o maior tempo observado subiu. O HTML, CSS e JS principais cresceram cerca de 4 kB com gzip, sem incluir Workers e recursos gráficos existentes. Os seis canvases de 160 × 160 teriam até 600 KiB de pixels RGBA, além do canvas de origem, dos buffers transitórios e do cache híbrido temporário quando necessário. A memória total do navegador não foi medida. A matriz usa emulação de viewport, sem aferição de aparelho físico, leitor de tela nativo ou instalação.

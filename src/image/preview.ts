@@ -20,10 +20,13 @@ export interface ImportedPhoto {
   canvas: HTMLCanvasElement;
 }
 
-export function getPreviewDecodeSize(photo: InspectedPhoto): PhotoSize {
+export function getPreviewDecodeSize(
+  photo: InspectedPhoto,
+  maxEdge: number = imageLimits.previewMaxEdge,
+): PhotoSize {
   const displaySize = fitWithinMaxEdge(
     orientSize(photo, photo.orientation),
-    imageLimits.previewMaxEdge,
+    maxEdge,
   );
   return orientSize(displaySize, photo.orientation);
 }
@@ -54,8 +57,10 @@ async function decodeImageElement(blob: Blob): Promise<DecodedImage> {
 export async function decodePhoto(
   photo: InspectedPhoto,
   size?: PhotoSize,
+  allowImageElement = true,
 ): Promise<DecodedImage> {
   if (typeof createImageBitmap !== "function") {
+    if (!allowImageElement) throw new PhotoImportError("decode");
     return decodeImageElement(photo.decodeBlob);
   }
 
@@ -77,8 +82,9 @@ export async function decodePhoto(
   } catch (error) {
     // An older implementation may expose the API without supporting the resize overload.
     if (
-      error instanceof TypeError ||
-      (error instanceof DOMException && error.name === "NotSupportedError")
+      allowImageElement &&
+      (error instanceof TypeError ||
+        (error instanceof DOMException && error.name === "NotSupportedError"))
     ) {
       return decodeImageElement(photo.decodeBlob);
     }

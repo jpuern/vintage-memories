@@ -32,7 +32,7 @@ A marca vem de `public/mark.svg`. O projeto distribui PNGs regulares de 192 e 51
 
 1. No Chrome do Galaxy, abra o endereço HTTPS confirmado no job de deploy do GitHub Pages. Aguarde a preparação inicial com a conexão ativa.
 2. Aguarde **Disponível offline**, instale e abra pelo ícone. Confirme o ícone sob a máscara escolhida no One UI, a ausência da barra de endereço e a posição da barra de salvar junto à área segura.
-3. Importe pelo seletor do telefone. Compare Original/Editada, gire o aparelho, minimize durante a edição e volte. Registre se a seleção e a posição visual permaneceram. O sistema pode encerrar o processo sob pressão de memória, o que termina a sessão.
+3. Importe pelo seletor do telefone. Abra **Ampliar foto**, compare Original/Editada na mesma posição, faça pinça, arraste e use **Enquadrar**. Teste também em paisagem. Minimize durante a edição e volte. Registre se a seleção e a posição visual permaneceram. O sistema pode encerrar o processo sob pressão de memória, o que termina a sessão.
 4. Exporte um JPEG e um PNG. Confira dimensão, nome com filtro e intensidade, transparência do PNG e destino no aparelho. Se disponível, prepare o compartilhamento, abra a folha nativa e teste o cancelamento e a escolha de um destino local.
 5. Ative o modo avião e desative Wi‑Fi. Reabra pelo ícone, importe outra foto do armazenamento local e teste os seis filtros e a exportação.
 6. Com uma edição aberta, teste uma segunda versão no mesmo endereço. Confirme que a exportação em andamento termina. Salve e feche todas as janelas do app e as abas daquele endereço antes de reabrir para ativar a versão preparada.

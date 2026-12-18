@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **Os seis filtros estão aprovados para o MVP.** VM-06 entregue e validada em desktop e emulação de telas móveis. VM-07 implementada. A instalação e os limites em dispositivos físicos aguardam validação.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **Os seis filtros estão aprovados para o MVP.** VM-06 entregue e validada em desktop e emulação de telas móveis. VM-07 implementada. O Galaxy S23 passou pela avaliação inicial. A matriz física de capacidade e a avaliação do visualizador ampliado estão pendentes.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de 
 | VM-08 | 4 / P0 | Medir capacidade e robustez do processamento. Depende de VM-04 e VM-07. | Fotos de 12 MP são exportadas nas dimensões orientadas em Android e iOS da matriz. Os cenários de 24 e 48 MP têm resultado documentado. Os limites configuráveis são revisados com as medições, e falhas de capacidade permitem recuperação. |
 | VM-09 | 5 / P1 | Executar revisão final visual e de acessibilidade. Depende de VM-06 e VM-07. | Contraste, foco, estados de erro e leitura dos controles são registrados em desktop e mobile. A fotografia mantém destaque em retrato e paisagem. |
 | VM-10 | 5 / P0 | Executar regressão ponta a ponta e finalizar documentação. Depende de VM-07, VM-08 e VM-09. | Resultados e lacunas constam no plano de testes. README explica executar, testar, instalar e usar offline. Preparação para publicação concluída no ambiente local. |
+| VM-11 | 4 / P1 | Entregar o visualizador ampliado após a avaliação inicial no Galaxy S23. | Prévia maior no celular, enquadramento integral ao abrir, pinça, duplo toque, deslocamento, controles acessíveis e comparação estável. Prévia de detalhe sob demanda, exportação idêntica e funcionamento offline verificado. |
 
 ## Refinamentos estéticos para versões futuras
 

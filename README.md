@@ -15,7 +15,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto JPEG, PNG ou WebP de até 64 MiB e 24 megapixels. No editor, use a galeria para escolher um filtro. Ajuste a intensidade ou pressione a foto para ver temporariamente o original. **Original** e **Editada** permitem a mesma comparação por botão. **Salvar foto** exporta nas dimensões orientadas originais, em JPEG a 95% ou PNG com transparência. O nome inclui filtro e intensidade. A foto fica no dispositivo e apenas o último filtro oficial é memorizado.
+Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto JPEG, PNG ou WebP de até 64 MiB e 24 megapixels. No editor, use a galeria para escolher um filtro. Ajuste a intensidade ou pressione a foto para ver temporariamente o original. **Original** e **Editada** permitem a mesma comparação por botão. **Salvar foto** exporta nas dimensões orientadas originais, em JPEG a 95% ou PNG com transparência. O nome inclui filtro e intensidade. Use **Ampliar foto** para inspecionar detalhes. Faça pinça, toque duas vezes ou use os botões de zoom. Arraste a foto ampliada e compare **Original** e **Editada** no mesmo ponto. **Enquadrar** volta à foto inteira. A foto fica no dispositivo e apenas o último filtro oficial é memorizado.
 
 Para verificar a indicação offline, execute `npm run build` e `npm run preview`. A tela inicial mostra **Disponível offline** depois que o build confirmar a preparação do cache.
 

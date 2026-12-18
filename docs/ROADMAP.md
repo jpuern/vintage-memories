@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** PWA e robustez (Fase 4). Os seis filtros foram aprovados para o MVP e a interface definitiva está implementada. O build instalável está implementado e a publicação em GitHub Pages precede a validação em aparelhos móveis físicos. Consulte o [design](DESIGN.md) e o [catálogo](PRESET_CATALOG.md).
+**Fase atual:** PWA e robustez (Fase 4). Os seis filtros foram aprovados para o MVP e a interface definitiva está implementada. O app está publicado no GitHub Pages e passou pela avaliação inicial no Galaxy S23. A nova experiência de ampliação segue para avaliação física. Consulte o [design](DESIGN.md) e o [catálogo](PRESET_CATALOG.md).
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |
@@ -15,4 +15,4 @@ Após o MVP, estudar exportação e compartilhamento nativo, formato HEIC, ediç
 
 [Backlog e dependências](TASKS.md)
 
-O build instalável da VM-07 está preparado. Seguem pendentes testes físicos, incluindo instalação, ciclo de vida, compartilhamento e capacidades de exportação. [Instalação e publicação](PWA.md)
+A instalação e o fluxo básico tiveram avaliação inicial satisfatória no Galaxy S23. Seguem pendentes a verificação física do zoom, a matriz de capacidade, o compartilhamento e o ciclo de vida nos aparelhos restantes. [Instalação e publicação](PWA.md)

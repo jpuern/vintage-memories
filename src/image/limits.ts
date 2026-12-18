@@ -6,6 +6,8 @@ export const imageLimits = {
   maxFileBytes: 64 * mib,
   maxPixels: 24_000_000,
   previewMaxEdge: 1280,
+  viewerMaxEdge: 2048,
+  viewerMaxPixels: 2_000_000,
 } as const;
 
 export function validatePhotoSize(size: number): void {

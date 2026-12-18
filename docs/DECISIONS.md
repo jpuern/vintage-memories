@@ -111,3 +111,8 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 - Implantar pela branch `main` com execução manual disponível nessa mesma branch. A validação e a publicação têm permissões independentes. O workflow promove o próprio artefato usado na suíte E2E.
 - Manter o desenvolvimento na raiz. O artefato de produção usa a base estável `/vintage-memories/` para os endereços da aplicação e do cache. A reversão usa um novo commit na mesma base para preservar a identidade da instalação.
 - A primeira publicação foi autorizada em repositório público na conta pessoal jpuern, com redistribuição dos cinco recursos derivados. A branch publicada usa e-mail de autoria e de committer GitHub noreply. [Guia de publicação](PWA.md)
+
+## Visualizador ampliado
+
+- Usar o diálogo nativo para isolar gestos e foco. O enquadramento CSS é partilhado pela foto original e editada. A prévia principal conserva suas interações e os controles de edição.
+- Manter o limite original de 1280 px na prévia do editor. Escalar a qualidade uma vez por abertura somente quando necessário, com limite de 2048 px e 2 MP e descarte ao sair. Preservar a prévia inicial se o dispositivo não puder atender ao pedido de mais detalhe.

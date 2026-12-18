@@ -55,3 +55,9 @@ O catálogo oficial e as variantes usam o motor e os Workers existentes. A Polar
 ## Galeria de filtros
 
 A prévia principal e a exportação mantêm seus caminhos existentes. Após a primeira prévia pronta, a galeria reduz a foto já orientada para até 160 px e agenda renderizações em série. A resolução integral e o arquivo fonte continuam fora desse processamento. O renderer recebe uma origem reduzida e mantém as mesmas coordenadas normalizadas e seed. Os seis canvases retêm os resultados até a foto ser substituída ou removida.
+
+## Visualizador ampliado
+
+O diálogo reutiliza os canvases original e editado e aplica o enquadramento com transformações CSS. A foto só ganha novos buffers quando o zoom e a densidade de tela superam a resolução da prévia existente. A tarefa tem debounce, acontece até uma vez por abertura e limita o quadro de detalhe a 2048 px no lado maior e 2 MP. O renderer reaproveita a orientação, o preset, a intensidade e a seed com um Worker descartável. Sem suporte ao redimensionamento pelo decoder, a prévia inicial continua disponível.
+
+A dupla final de até 2 MP mantém no máximo cerca de 15,3 MiB de pixels RGBA. O pico transitório também inclui os buffers do Worker, o decoder nativo e o cache normal da edição. O fechamento aborta a tarefa, devolve os canvases do editor e zera os canvases adicionais. A decodificação nativa em andamento termina antes de admitir outra solicitação de detalhe. A exportação não recebe o estado de zoom.

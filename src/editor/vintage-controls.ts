@@ -13,6 +13,7 @@ import { applyPrintFrame } from "../image/print-frame";
 import { createVintageRenderer } from "../image/vintage-renderer";
 import { initializeCalibrationControls } from "./calibration-controls";
 import { initializeFilterGallery } from "./filter-gallery";
+import { initializePhotoViewer } from "./photo-viewer";
 
 const lastFilterKey = "vintage-memories:filter";
 
@@ -26,6 +27,7 @@ function lastFilter(): Preset {
 }
 
 interface ActivePreview {
+  photo: ImportedPhoto;
   original: HTMLCanvasElement;
   filtered: HTMLCanvasElement;
   renderer: ReturnType<typeof createVintageRenderer>;
@@ -142,6 +144,7 @@ export function initializeVintageControls(
         : undefined,
     );
     if (!current) {
+      viewer.setSource();
       status.textContent = "";
       return;
     }
@@ -149,6 +152,18 @@ export function initializeVintageControls(
     const showFiltered = !original && current.renderedAmount !== undefined;
     current.original.hidden = showFiltered;
     current.filtered.hidden = !showFiltered;
+    const ready = intensity === 0 || current.renderedAmount === intensity;
+    viewer.setSource(
+      ready || current.failed
+        ? {
+            photo: current.photo,
+            original: current.original,
+            filtered: current.filtered,
+            appearance:
+              ready && intensity > 0 ? { preset, intensity } : undefined,
+          }
+        : undefined,
+    );
     status.textContent = current.failed
       ? preset.hybridPack || preset.id.startsWith("hybrid-")
         ? "Não foi possível carregar os recursos do filtro. Tente novamente ou selecione outro filtro."
@@ -167,6 +182,7 @@ export function initializeVintageControls(
       );
     }
   };
+  const viewer = initializePhotoViewer(preview, refresh);
 
   const schedule = (source: ActivePreview): void => {
     if (
@@ -308,6 +324,7 @@ export function initializeVintageControls(
 
   return {
     setPhoto(photo?: ImportedPhoto): void {
+      viewer.close();
       if (current) {
         cancelAnimationFrame(current.pendingFrame);
         current.renderer.dispose();
@@ -328,6 +345,7 @@ export function initializeVintageControls(
       filtered.height = photo.canvas.height;
       filtered.setAttribute("role", "img");
       current = {
+        photo,
         original: photo.canvas,
         filtered,
         renderer: createVintageRenderer(photo),
@@ -336,6 +354,10 @@ export function initializeVintageControls(
         rendering: false,
         failed: false,
       };
+      preview.style.setProperty(
+        "--photo-ratio",
+        String(filtered.width / filtered.height),
+      );
       preview.replaceChildren(photo.canvas, filtered);
       updateIntensity(preset.intensity.default);
     },

@@ -4,7 +4,7 @@ import type {
   PlaneId,
 } from "../resources/hybrid/manifest.ts";
 import type { BlendMode } from "./blend-modes.ts";
-import type { Placement } from "./hybrid-sampling.ts";
+import type { Placement, WearShape } from "./hybrid-sampling.ts";
 import type { Interpolation } from "./lut3d.ts";
 import type { SplitToneParameters } from "./split-tone.ts";
 
@@ -56,6 +56,7 @@ export type Effect =
       opacity: number;
       gain?: number;
       scale?: number;
+      wear?: WearShape;
       creaseLight?: boolean;
     }
   | ({ kind: "tone" } & ToneParameters)

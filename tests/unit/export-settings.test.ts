@@ -4,6 +4,7 @@ import {
   calibrationPreset,
   hybridReferenceCandidate,
   initialCalibration,
+  vintageFinalCandidate,
 } from "../../src/engine/calibration.ts";
 import {
   authoredHybridOptions,
@@ -23,6 +24,7 @@ test("nomeia cada variante e estágio nos dois formatos", () => {
     ...hybridOptions,
     ...authoredHybridOptions,
     hybridReferenceCandidate,
+    vintageFinalCandidate,
   ];
   const tags = [
     "vintage-classic-v1",
@@ -38,6 +40,7 @@ test("nomeia cada variante e estágio nos dois formatos", () => {
     "hybrid-autoral-lut-paper",
     "hybrid-autoral-full",
     "hybrid-reference-candidate",
+    "vintage-classic-final-candidate",
   ];
   assert.equal(presets.length, tags.length);
   for (const [index, preset] of presets.entries()) {

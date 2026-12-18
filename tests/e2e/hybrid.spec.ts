@@ -123,6 +123,22 @@ test("reabre o build e processa uma foto híbrida sem rede após cache completo"
     expect(candidate.suggestedFilename()).toBe(
       "portrait-alpha-hybrid-reference-candidate-85.jpg",
     );
+    await page
+      .getByRole("combobox", { name: "Comparação experimental" })
+      .selectOption("vintage-classic-final-candidate");
+    await expect(
+      page.getByRole("img", {
+        name: "Prévia Vintage Classic — Final Candidate, intensidade 100%",
+      }),
+    ).toBeVisible();
+    const [final] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Salvar foto" }).click(),
+    ]);
+    expect(await final.failure()).toBeNull();
+    expect(final.suggestedFilename()).toBe(
+      "portrait-alpha-vintage-classic-final-candidate-100.jpg",
+    );
   } finally {
     await context.setOffline(false);
   }

@@ -118,6 +118,32 @@ test("atlas não vaza entre células e cantos têm a mesma escala física em ret
   );
 });
 
+test("margem fina permanece contínua, determinística e junto à borda", () => {
+  const empty = { width: 4, height: 8, data: new Uint8Array(32) };
+  const context = { seed: 21, spanX: 1, spanY: 0.65, samplingEdge: 1280 };
+  const shape = { marginWidth: 0.0038 };
+  const sample = compileSampler(empty, "edge", context, false, 1.85, shape);
+  const repeat = compileSampler(empty, "edge", context, false, 1.85, shape);
+  const legacy = compileSampler(empty, "edge", context, false, 1.85);
+  const outer = Array.from({ length: 46 }, (_, index) => {
+    const x = (index + 1) / 48;
+    const value = sample(x, 0.0005);
+    assert.equal(value, repeat(x, 0.0005));
+    assert.equal(legacy(x, 0.0005), 0);
+    assert.equal(sample(x, 0.012), 0);
+    return value;
+  });
+  assert.ok(Math.min(...outer) > 0.3);
+  assert.ok(Math.max(...outer) - Math.min(...outer) > 0.15);
+  const diagonal = 0.001;
+  assert.ok(
+    Math.abs(
+      sample(diagonal * 0.65, diagonal - 0.000001) -
+        sample(diagonal * 0.65, diagonal + 0.000001),
+    ) < 0.002,
+  );
+});
+
 test("hybrid compartilha coordenadas por faixas, preserva alfa e aplica intensidade zero exata", async () => {
   const preset = hybridOptions[0];
   const buffer = await readFile(

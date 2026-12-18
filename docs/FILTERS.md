@@ -53,3 +53,5 @@ Grão fino e cobertura de marcas subpixel ajustam amplitude ou cobertura conform
 ## Hybrid Reference Candidate
 
 A LUT de referência, a ordem dos efeitos, os parâmetros e os intervalos do Calibration Lab constam no [registro de calibração](HYBRID_CALIBRATION.md). O candidato está disponível no seletor experimental para comparação com as versões existentes.
+
+O [Vintage Classic — Final Candidate](VINTAGE_FINAL_CANDIDATE.md) preserva a gradação e ajusta a margem, os cantos, os vincos e a luminosidade de meios-tons e realces. Ambos os candidatos estão disponíveis para comparação e exportação.

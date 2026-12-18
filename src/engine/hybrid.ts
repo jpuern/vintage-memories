@@ -20,6 +20,7 @@ export function compileOverlay(
     context,
     effect.creaseLight,
     effect.scale,
+    effect.wear,
   );
   const blend = compileBlend(effect.mode);
   if (effect.placement === "surface") {

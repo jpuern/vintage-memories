@@ -134,6 +134,7 @@ export const calibrationControlKeys = Object.keys(
 ) as Control[];
 
 export interface CalibrationParameters {
+  profile?: "final";
   layers: Record<Layer, boolean>;
   values: Record<Control, number>;
 }
@@ -154,8 +155,25 @@ export function initialCalibration(): CalibrationParameters {
   };
 }
 
+export function finalCalibration(): CalibrationParameters {
+  const { layers, values } = initialCalibration();
+  return {
+    profile: "final",
+    layers,
+    values: {
+      ...values,
+      edges: 128,
+      edgeScale: 185,
+      corners: 155,
+      cornerScale: 152,
+      creases: 149,
+    },
+  };
+}
+
 function canonical(parameters: CalibrationParameters): CalibrationParameters {
   return {
+    ...(parameters.profile === "final" && { profile: parameters.profile }),
     layers: Object.fromEntries(
       calibrationLayerKeys.map((key) => [key, parameters.layers[key]]),
     ) as CalibrationParameters["layers"],
@@ -170,10 +188,18 @@ export function serializeCalibration(
   intensity: number,
 ): string {
   return JSON.stringify(
-    { version: 1, intensity, ...canonical(parameters) },
+    {
+      version: calibrationVersion(parameters),
+      intensity,
+      ...canonical(parameters),
+    },
     null,
     2,
   );
+}
+
+function calibrationVersion({ profile }: CalibrationParameters): 1 | 2 {
+  return profile === "final" ? 2 : 1;
 }
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -200,14 +226,18 @@ export function parseCalibration(text: string): {
   const raw: unknown = JSON.parse(text);
   if (
     !record(raw) ||
-    raw.version !== 1 ||
+    !(
+      (raw.version === 1 && raw.profile === undefined) ||
+      (raw.version === 2 && raw.profile === "final")
+    ) ||
     !validNumber(raw.intensity, 0, 100) ||
     !record(raw.layers) ||
     !record(raw.values)
   ) {
     throw new Error("Estrutura ou versão de calibração incompatível.");
   }
-  const parameters = initialCalibration();
+  const parameters =
+    raw.version === 2 ? finalCalibration() : initialCalibration();
   for (const key of calibrationLayerKeys) {
     const enabled = raw.layers[key];
     if (typeof enabled !== "boolean")
@@ -237,7 +267,9 @@ function configurationId(key: string): string {
 function calibratedEffects({
   values: v,
   layers,
+  profile,
 }: CalibrationParameters): Effect[] {
+  const final = profile === "final";
   const effects: Effect[] = [];
   if (layers.lut)
     effects.push({
@@ -247,7 +279,8 @@ function calibratedEffects({
     });
   if (
     layers.tone &&
-    (v.amber ||
+    (final ||
+      v.amber ||
       v.sepia ||
       v.saturation !== 100 ||
       v.contrast !== 100 ||
@@ -268,8 +301,8 @@ function calibratedEffects({
       curve: [
         [0, 0],
         [0.25, 0.25 - bend],
-        [0.5, 0.5],
-        [0.75, 0.75 + bend],
+        [0.5, final ? 0.512 : 0.5],
+        [0.75, 0.75 + bend + (final ? 0.01 : 0)],
         [1, 1],
       ],
       grade: { shadows: [0, 0, 0], midtones: [0, 0, 0], highlights: [0, 0, 0] },
@@ -308,27 +341,29 @@ function calibratedEffects({
       resource: "edges",
       placement: "edge",
       mode: "normal",
-      tint: [242, 212, 161],
-      opacity: 0.88,
+      tint: final ? [234, 202, 151] : [242, 212, 161],
+      opacity: final ? 0.84 : 0.88,
       amount: v.edges,
       scale: v.edgeScale / 100,
+      ...(final && { wear: { marginWidth: (0.0038 * v.edgeScale) / 185 } }),
     },
     {
       kind: "surface-overlay",
       resource: "corners",
       placement: "corner",
       mode: "normal",
-      tint: [238, 204, 151],
+      tint: final ? [237, 204, 153] : [238, 204, 151],
       opacity: 0.84,
       amount: v.corners,
       scale: v.cornerScale / 100,
+      ...(final && { wear: { cornerWeights: [0.92, 0.85, 1, 0.77] } }),
     },
     {
       kind: "surface-overlay",
       resource: "creases",
       placement: "crease",
       mode: "multiply",
-      tint: [105, 70, 48],
+      tint: final ? [111, 78, 51] : [105, 70, 48],
       opacity: 0.57,
       amount: v.creases,
       scale: 1.26,
@@ -338,8 +373,8 @@ function calibratedEffects({
       resource: "creases",
       placement: "crease",
       mode: "screen",
-      tint: [235, 209, 166],
-      opacity: 0.72,
+      tint: final ? [224, 195, 153] : [235, 209, 166],
+      opacity: final ? 0.6 : 0.72,
       amount: v.creases,
       scale: 1.26,
       creaseLight: true,
@@ -354,7 +389,18 @@ function calibratedEffects({
       amount: v.dust,
     },
   ];
-  for (const { amount, ...effect } of surface) {
+  // Let the paper cover the ends of the folds at the rim of the print.
+  const ordered = final
+    ? [
+        ...surface.filter(
+          ({ resource }) => resource === "paper" || resource === "creases",
+        ),
+        ...surface.filter(
+          ({ resource }) => resource !== "paper" && resource !== "creases",
+        ),
+      ]
+    : surface;
+  for (const { amount, ...effect } of ordered) {
     if (layers[effect.resource] && amount && v.opacity)
       effects.push({
         ...effect,
@@ -384,15 +430,29 @@ export const hybridReferenceCandidate: Preset = {
   effects: calibratedEffects(initialCalibration()),
 };
 
+export const vintageFinalCandidate: Preset = {
+  ...referenceBase,
+  id: "vintage-classic-final-candidate",
+  name: "Vintage Classic — Final Candidate",
+  description:
+    "Candidato experimental com margem de papel e acabamento dos vincos.",
+  intensity: { ...referenceBase.intensity, default: 100 },
+  effects: calibratedEffects(finalCalibration()),
+};
+
 export function calibrationPreset(parameters: CalibrationParameters): Preset {
   const configurationKey = JSON.stringify({
-    version: 1,
+    version: calibrationVersion(parameters),
     ...canonical(parameters),
   });
   return {
     ...referenceBase,
     id: calibrationId,
     name: "Calibration Lab",
+    intensity:
+      parameters.profile === "final"
+        ? vintageFinalCandidate.intensity
+        : referenceBase.intensity,
     configurationKey,
     exportTag: `calibration-lab-${configurationId(configurationKey)}`,
     effects: calibratedEffects(parameters),

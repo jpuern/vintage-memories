@@ -4,7 +4,7 @@ Editor de fotos vintage em português do Brasil, planejado como uma PWA de pági
 
 ## Estado do projeto
 
-A VM-04 entrega o salvamento local em JPEG e PNG na resolução original orientada. A fase de refinamento oferece Vintage Classic v1, Soft Vintage, Classic Amber e Antique Print em **Comparação experimental**. O v1 continua como padrão. O mesmo seletor oferece dois grupos Hybrid, com recursos sintéticos e autorais, cada um com quatro estágios. O seletor também oferece **Hybrid Reference Candidate** e **Calibration Lab**. A escolha do Vintage Classic definitivo aguarda a avaliação das exportações em resolução original.
+A VM-04 entrega o salvamento local em JPEG e PNG na resolução original orientada. A fase de refinamento oferece Vintage Classic v1, Soft Vintage, Classic Amber e Antique Print em **Comparação experimental**. O v1 continua como padrão. O mesmo seletor oferece dois grupos Hybrid, com recursos sintéticos e autorais, cada um com quatro estágios. O seletor também oferece **Hybrid Reference Candidate**, **Vintage Classic — Final Candidate** e **Calibration Lab**. A escolha do Vintage Classic definitivo aguarda a avaliação das exportações em resolução original.
 
 ## Executar localmente
 
@@ -15,7 +15,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto de até 64 MiB e 24 megapixels. A prévia tem lado maior de até 1280 px. O arquivo fica em memória durante a edição. A prévia começa em 85%. O seletor de comparação mantém a foto e a intensidade ao trocar de versão. Compare pelos botões **Original** e **Vintage Classic**, use o controle de 0 a 100% e selecione **Restaurar padrão** para voltar a 85%. Quando a prévia estiver pronta, mantenha JPEG (padrão, 95%) ou selecione PNG e clique em **Salvar foto**. PNG preserva o alfa e JPEG usa fundo branco nas áreas transparentes. Para salvar sem efeito, ajuste a intensidade para 0%. O nome inclui variante, estágio quando aplicável e intensidade. No Calibration Lab, use **Exportar JSON** e **Importar JSON** para testar novamente a mesma configuração.
+Abra o endereço que o Vite informar, normalmente `http://localhost:5173`. Escolha uma foto de até 64 MiB e 24 megapixels. A prévia tem lado maior de até 1280 px. O arquivo fica em memória durante a edição. A prévia começa em 85%. O seletor de comparação mantém a foto e a intensidade ao trocar de versão. Ao selecionar o Final Candidate, a intensidade vai a 100% para a avaliação. Compare pelos botões **Original** e **Vintage Classic**, use o controle de 0 a 100% e selecione **Restaurar padrão** para voltar à intensidade inicial do preset. Quando a prévia estiver pronta, mantenha JPEG (padrão, 95%) ou selecione PNG e clique em **Salvar foto**. PNG preserva o alfa e JPEG usa fundo branco nas áreas transparentes. Para salvar sem efeito, ajuste a intensidade para 0%. O nome inclui variante, estágio quando aplicável e intensidade. No Calibration Lab, use **Exportar JSON** e **Importar JSON** para testar novamente a mesma configuração.
 
 ## Validação
 
@@ -57,6 +57,7 @@ Na Foundation, o sandbox negou a resolução DNS e o npm mostrou `ENOTFOUND`. O 
 - [Recursos do Vintage Classic Hybrid](docs/HYBRID_ASSETS.md)
 - [Inventário do pacote autoral e orçamento](docs/HYBRID_AUTHORED_V1.md)
 - [Auditoria, candidato e laboratório de calibração](docs/HYBRID_CALIBRATION.md)
+- [Acabamento do Final Candidate](docs/VINTAGE_FINAL_CANDIDATE.md)
 - [Comparação experimental do Vintage Classic](docs/VINTAGE_EVALUATION.md)
 - [Fases de desenvolvimento](docs/ROADMAP.md)
 - [Plano de testes e resultados por fase](docs/TEST_PLAN.md)

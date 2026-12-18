@@ -5,6 +5,7 @@ import {
   calibrationLayers,
   calibrationPreset,
   defaultCalibrationIntensity,
+  finalCalibration,
   initialCalibration,
   parseCalibration,
   serializeCalibration,
@@ -19,9 +20,10 @@ export function initializeCalibrationControls(
   const fields = document.querySelector("#calibration-fields");
   const status = document.querySelector("#calibration-status");
   const reset = document.querySelector("#calibration-reset");
+  const final = document.querySelector("#calibration-final");
   const save = document.querySelector("#calibration-save");
   const load = document.querySelector("#calibration-load");
-  if (!panel || !fields || !status || !reset || !save || !load) {
+  if (!panel || !fields || !status || !reset || !final || !save || !load) {
     throw new Error("Controles de calibração indisponíveis.");
   }
 
@@ -102,6 +104,12 @@ export function initializeCalibrationControls(
     parameters = initialCalibration();
     changed(defaultCalibrationIntensity);
     status.textContent = "Configuração inicial restaurada.";
+  });
+
+  final.addEventListener("click", () => {
+    parameters = finalCalibration();
+    changed(defaultCalibrationIntensity);
+    status.textContent = "Parâmetros do Final Candidate carregados.";
   });
 
   save.addEventListener("click", () => {

@@ -197,3 +197,7 @@ npm run bench:hybrid
 ## Calibração e nomes de exportação
 
 Foram executados lint, typecheck, build, 49 testes unitários e 27 E2E em Chrome 159 no Windows. A cobertura inclui rampas e cores do novo cubo, controles e extremos, configuração JSON canônica e inválida, restauração, nomes de todas as variantes e estágios nos dois formatos, e alteração de preset, intensidade e formato com a exportação em andamento. A exportação PNG do laboratório coincide com a prévia de mesmo tamanho, incluindo alfa. O candidato foi processado e exportado durante reabertura offline. A inspeção adicional do laboratório a 320 CSS px confirmou 16 controles, nove alternâncias, prévia fixa durante a rolagem e ausência de rolagem horizontal. As medições sintéticas e limitações estão no [registro de calibração](HYBRID_CALIBRATION.md).
+
+## Refinamento final experimental do Vintage Classic
+
+Lint, typecheck, build, 51 testes unitários e 28 E2E passaram em Chrome no Windows. A rodada final usou três workers de Playwright. A cobertura verifica a continuidade e o determinismo da margem, os nomes, a seleção a 100%, a exportação offline e a reprodução da configuração final pelo JSON v2 com a prévia do laboratório. A suíte também mantém a cobertura dos JSON v1. A matriz visual com quatro fotografias públicas e uma fixture vertical RGBA está documentada no [registro do Final Candidate](VINTAGE_FINAL_CANDIDATE.md).

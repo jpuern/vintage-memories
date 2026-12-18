@@ -139,3 +139,59 @@ test("calibra, salva a foto com o identificador do JSON e restaura os ajustes", 
     panel.getByRole("slider", { name: "Temperatura âmbar" }),
   ).toHaveValue("-55");
 });
+
+test("compara ambos a 100% e restaura o acabamento final no laboratório", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("#photo-file").setInputFiles(fixture);
+  const picker = page.getByRole("combobox", {
+    name: "Comparação experimental",
+  });
+  const finalName =
+    "Prévia Vintage Classic — Final Candidate, intensidade 100%";
+  const slider = page.locator("#vintage-intensity");
+  const read = async (name: string) => {
+    const canvas = page.getByRole("img", { name });
+    await expect(canvas).toBeVisible();
+    return canvas.evaluate((element: HTMLCanvasElement) => element.toDataURL());
+  };
+  await picker.selectOption("vintage-classic-final-candidate");
+  await expect(slider).toHaveValue("100");
+  const final = await read(finalName);
+  await picker.selectOption("hybrid-reference-candidate");
+  await expect(slider).toHaveValue("100");
+  expect(
+    await read("Prévia Hybrid Reference Candidate, intensidade 100%"),
+  ).not.toBe(final);
+  await picker.selectOption("calibration-lab");
+  const panel = page.locator("#calibration");
+  await panel.getByRole("button", { name: "Carregar Final Candidate" }).click();
+  const labName = "Prévia Calibration Lab, intensidade 100%";
+  expect(await read(labName)).toBe(final);
+  const [json] = await Promise.all([
+    page.waitForEvent("download"),
+    panel.getByRole("button", { name: "Exportar JSON" }).click(),
+  ]);
+  const configuration = await readFile(await json.path());
+  expect(JSON.parse(configuration.toString())).toMatchObject({
+    version: 2,
+    profile: "final",
+    intensity: 100,
+  });
+  await panel.getByRole("checkbox", { name: "Abrasão das bordas" }).uncheck();
+  expect(await read(labName)).not.toBe(final);
+  const [chooser] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    panel.getByRole("button", { name: "Importar JSON" }).click(),
+  ]);
+  await chooser.setFiles({
+    buffer: configuration,
+    name: "final.json",
+    mimeType: "application/json",
+  });
+  await expect(panel.getByRole("status")).toContainText(
+    "Configuração JSON aplicada",
+  );
+  expect(await read(labName)).toBe(final);
+});

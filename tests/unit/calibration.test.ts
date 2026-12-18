@@ -6,10 +6,12 @@ import {
   calibrationControls,
   calibrationLayerKeys,
   calibrationPreset,
+  finalCalibration,
   hybridReferenceCandidate,
   initialCalibration,
   parseCalibration,
   serializeCalibration,
+  vintageFinalCandidate,
 } from "../../src/engine/calibration.ts";
 import type { Rgb } from "../../src/engine/effects.ts";
 import { compileLut, readLut } from "../../src/engine/lut3d.ts";
@@ -51,6 +53,48 @@ test("JSON canônico restaura valores e rejeita configurações inválidas", () 
     parseCalibration(serializeCalibration(initialCalibration(), 100))
       .parameters,
   );
+});
+
+test("o perfil final preserva a gradação base e pode ser restaurado por JSON", () => {
+  const settings = finalCalibration();
+  const json = serializeCalibration(settings, 100);
+  const restored = parseCalibration(json);
+  assert.equal(restored.parameters.profile, "final");
+  assert.equal(restored.intensity, 100);
+  assert.deepEqual(
+    calibrationPreset(restored.parameters).effects,
+    vintageFinalCandidate.effects,
+  );
+  assert.equal(
+    calibrationPreset(restored.parameters).exportTag,
+    calibrationPreset(settings).exportTag,
+  );
+  assert.notEqual(
+    calibrationPreset(settings).exportTag,
+    calibrationPreset(initialCalibration()).exportTag,
+  );
+  assert.throws(() =>
+    parseCalibration(json.replace('"profile": "final"', '"profile": "other"')),
+  );
+  assert.equal(vintageFinalCandidate.intensity.default, 100);
+  for (const kind of ["lut3d", "grain", "vignette"] as const) {
+    assert.deepEqual(
+      vintageFinalCandidate.effects.find((effect) => effect.kind === kind),
+      hybridReferenceCandidate.effects.find((effect) => effect.kind === kind),
+    );
+  }
+  for (const resource of ["paper", "dust"] as const) {
+    assert.deepEqual(
+      vintageFinalCandidate.effects.find(
+        (effect) =>
+          effect.kind === "surface-overlay" && effect.resource === resource,
+      ),
+      hybridReferenceCandidate.effects.find(
+        (effect) =>
+          effect.kind === "surface-overlay" && effect.resource === resource,
+      ),
+    );
+  }
 });
 
 test("controles de cada camada compõem o candidato e aceitam os extremos", () => {

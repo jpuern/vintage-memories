@@ -1,4 +1,8 @@
-import { calibrationId, hybridReferenceCandidate } from "../engine/calibration";
+import {
+  calibrationId,
+  hybridReferenceCandidate,
+  vintageFinalCandidate,
+} from "../engine/calibration";
 import type { Preset } from "../engine/effects";
 import { authoredHybridOptions, hybridOptions } from "../engine/hybrid-options";
 import { vintageClassic } from "../engine/vintage-classic";
@@ -82,6 +86,9 @@ export function initializeVintageControls(
   );
   variation.add(
     new Option(hybridReferenceCandidate.name, hybridReferenceCandidate.id),
+  );
+  variation.add(
+    new Option(vintageFinalCandidate.name, vintageFinalCandidate.id),
   );
   variation.add(new Option(calibration.preset.name, calibrationId));
 
@@ -211,13 +218,19 @@ export function initializeVintageControls(
       ...hybridOptions,
       ...authoredHybridOptions,
       hybridReferenceCandidate,
+      vintageFinalCandidate,
       calibration.preset,
     ].find(({ id }) => id === variation.value);
     if (!next || next === preset) return;
-    selectPreset(next);
+    selectPreset(
+      next,
+      next === vintageFinalCandidate ? next.intensity.default : intensity,
+    );
   });
   slider.addEventListener("input", () => updateIntensity(slider.valueAsNumber));
-  reset.addEventListener("click", () => updateIntensity(defaults.default));
+  reset.addEventListener("click", () =>
+    updateIntensity(preset.intensity.default),
+  );
 
   return {
     setPhoto(photo?: ImportedPhoto): void {
@@ -248,7 +261,7 @@ export function initializeVintageControls(
         failed: false,
       };
       preview.replaceChildren(photo.canvas, filtered);
-      updateIntensity(defaults.default);
+      updateIntensity(preset.intensity.default);
     },
   };
 }

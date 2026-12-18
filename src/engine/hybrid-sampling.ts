@@ -1,4 +1,5 @@
-import { clampUnit, type EffectContext, lerp } from "./effects.ts";
+import { clampUnit, type EffectContext, lerp, smoothstep } from "./effects.ts";
+import { createField } from "./fields.ts";
 
 export interface Plane {
   width: number;
@@ -9,6 +10,11 @@ export interface SurfacePlane extends Plane {
   levels?: readonly Plane[];
 }
 export type Placement = "surface" | "edge" | "corner" | "crease" | "dust";
+
+export interface WearShape {
+  marginWidth?: number;
+  cornerWeights?: readonly [number, number, number, number];
+}
 
 export function mipmaps(plane: Plane): Plane[] {
   const levels = [plane];
@@ -60,12 +66,42 @@ function gridSampler(plane: Plane, columns = 1, rows = 1) {
 
 const wrap = (n: number) => n - Math.floor(n);
 
+function compileMargin(
+  seed: number,
+  width: number,
+  spanX: number,
+  spanY: number,
+  halfPixel: number,
+) {
+  const continuity = createField(seed ^ 0x548f2c, 11);
+  const fibers = createField(seed ^ 0xa7d410, 117);
+  return (u: number, v: number, distance: number, abrasion: number) => {
+    // Sample the sheet across the join of two edges, so thickness and tint
+    // stay continuous around a corner even when the nearest edge switches.
+    const patch = continuity(u * spanX, v * spanY);
+    const fiber = fibers(u * spanX, v * spanY);
+    const thickness = width * (0.57 + 0.59 * patch + 0.24 * fiber);
+    const feather = Math.max(halfPixel, thickness * 0.32);
+    const coverage =
+      (1 -
+        smoothstep(
+          Math.max(0, thickness - feather),
+          thickness + feather,
+          distance,
+        )) *
+      (0.37 + 0.33 * patch + 0.17 * fiber);
+    const localized = abrasion * (0.08 + 0.58 * smoothstep(0.34, 0.76, patch));
+    return Math.max(coverage, localized);
+  };
+}
+
 export function compileSampler(
   plane: SurfacePlane,
   placement: Placement,
   { spanX, spanY, seed, samplingEdge }: EffectContext,
   creaseLight = false,
   scale = 1,
+  wear?: WearShape,
 ): (u: number, v: number) => number {
   const short = Math.min(spanX, spanY);
   const stretchX = spanX / short;
@@ -73,6 +109,15 @@ export function compileSampler(
   const phase = (seed & 0xffff) / 65536;
   const stride = (seed >>> 16) % 4;
   const edgeDepth = 0.015 * scale;
+  const margin =
+    wear?.marginWidth &&
+    compileMargin(
+      seed,
+      wear.marginWidth,
+      spanX,
+      spanY,
+      0.5 / (short * samplingEdge),
+    );
   const cornerSize = 0.075 * scale;
   const creaseSize = 0.12 * scale;
 
@@ -128,19 +173,23 @@ export function compileSampler(
       const vertical = x < y;
       const distance = vertical ? x : y;
       if (distance >= edgeDepth) return 0;
-      const along = (vertical ? v * stretchY : u * stretchX) * 2.7 + phase;
+      const along =
+        (vertical ? v * stretchY : u * stretchX) * (margin ? 1.85 : 2.7) +
+        phase;
       const side = vertical ? Number(right) : 2 + Number(bottom);
-      return sample(
+      const abrasion = sample(
         wrap(along),
         distance / edgeDepth,
         0,
         (Math.floor(along) + side + stride) % 4,
       );
+      return margin ? margin(u, v, distance, abrasion) : abrasion;
     }
     const corner = (Number(right) + 2 * Number(bottom) + stride) % 4;
     if (placement === "corner") {
       return x < cornerSize && y < cornerSize
-        ? sample(x / cornerSize, y / cornerSize, corner % 2, corner >>> 1)
+        ? sample(x / cornerSize, y / cornerSize, corner % 2, corner >>> 1) *
+            (wear?.cornerWeights?.[corner] ?? 1)
         : 0;
     }
     // Paired cells share the same origin, geometry and seed.

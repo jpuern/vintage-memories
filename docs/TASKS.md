@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** A avaliação concluiu sem escolha definitiva. A arquitetura híbrida foi aprovada. A integração dos recursos autorais foi aprovada tecnicamente. O candidato de referência e o Calibration Lab estão disponíveis para avaliação visual. VM-05 permanece planejada para depois da avaliação estética do híbrido. Dependências indicam os pré-requisitos mínimos.
+P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **VM-01 a VM-03 aprovadas funcionalmente. VM-04 tecnicamente aprovada.** A avaliação concluiu sem escolha definitiva. A arquitetura híbrida foi aprovada. A integração dos recursos autorais foi aprovada tecnicamente. O candidato de referência a 100% foi escolhido como base. O Final Candidate está disponível e aguarda avaliação estética. VM-05 permanece planejada para depois da avaliação estética do híbrido. Dependências indicam os pré-requisitos mínimos.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -17,9 +17,9 @@ P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de 
 
 ## Refinamento visual do Vintage Classic após a VM-04
 
-A [arquitetura híbrida](VINTAGE_HYBRID_PROPOSAL.md) está aprovada. O laboratório inclui os [recursos autorais](HYBRID_AUTHORED_V1.md) e o pacote sintético. A próxima etapa é comparar as exportações do [candidato e do Calibration Lab](HYBRID_CALIBRATION.md) em resolução original antes de decidir sobre o híbrido. O v1 e as três variantes seguem como referências de comparação.
+A [arquitetura híbrida](VINTAGE_HYBRID_PROPOSAL.md) está aprovada. O laboratório inclui os [recursos autorais](HYBRID_AUTHORED_V1.md) e o pacote sintético. A próxima etapa é revisar as exportações do [Final Candidate](VINTAGE_FINAL_CANDIDATE.md) a 100% e decidir sobre o acabamento do Vintage Classic. O v1 e as três variantes seguem como referências de comparação.
 
-A entrega experimental inclui o v1 e três variantes com comparação e exportação. A avaliação visual das quatro versões foi concluída sem aprovação. A próxima validação compara a versão autoral anterior, o candidato e calibrações exportadas a 85% e 100%, com atenção à cor, ao grão, à abrasão, aos vincos e à legibilidade do assunto. [Parâmetros e diferenças](VINTAGE_EVALUATION.md)
+A entrega experimental inclui o v1 e três variantes com comparação e exportação. A avaliação visual das quatro versões foi concluída sem aprovação. A próxima avaliação compara o Reference Candidate e o Final Candidate a 100%, com atenção à continuidade da margem, à integração dos vincos nos cantos e à iluminação dos meios-tons. [Parâmetros e diferenças](VINTAGE_EVALUATION.md)
 
 - Reduzir a tendência amarelada ou esverdeada e explorar tonalidades mais quentes e âmbar.
 - Refinar o contraste mantendo detalhes nas sombras e nos realces.

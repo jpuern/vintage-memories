@@ -75,3 +75,8 @@ As decisões D01 a D08 foram aprovadas na fundação documental. D09 a D12 detal
 - Preservar a LUT baseline e usar um segundo cubo sRGB com resposta de impressão por faixa tonal, com apenas uma LUT ativa por composição. Reutilizar os recursos autorais de superfície e ajustar ganho, opacidade e escala no motor comum.
 - Manter Calibration Lab como opção experimental de sessão. Usar identidade canônica dos ajustes para invalidar a prévia preparada e gerar um identificador determinístico para JSON e foto.
 - Capturar configuração, intensidade e formato no início da exportação. Gerar o nome a partir do mesmo snapshot, inclusive se o usuário editar enquanto o Worker processa a foto.
+
+## Acabamento experimental do Vintage Classic
+
+- Preservar a cadeia principal do Hybrid Reference Candidate e aplicar a margem e a abrasão localizada no mesmo acervo de máscaras. Compor os vincos antes da margem para integrar a impressão e o papel exposto.
+- Usar perfil explícito no JSON v2 do Final Candidate para manter as calibrações v1 reproduzíveis. Os dois candidatos permanecem disponíveis. A aprovação visual antecede a VM-05. [Parâmetros e fontes de avaliação](VINTAGE_FINAL_CANDIDATE.md)

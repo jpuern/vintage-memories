@@ -1,5 +1,9 @@
 # Instalação e publicação do Vintage Memories
 
+## Versão 1.0.0
+
+O endereço oficial é [Vintage Memories](https://jpuern.github.io/vintage-memories/). O build oferece [version.json](https://jpuern.github.io/vintage-memories/version.json) para conferência da versão. A publicação é validada no próprio endereço antes da tag e da GitHub Release.
+
 ## Build e escopo
 
 Use Node.js 22 ou 24 conforme o README. Gere a pasta `dist` e sirva-a como arquivos estáticos por HTTPS. Para teste no próprio computador, o Chrome aceita o contexto seguro de loopback.
@@ -28,6 +32,10 @@ A marca vem de `public/mark.svg`. O projeto distribui PNGs regulares de 192 e 51
 - **iPhone e iPad**. Abra no Safari, use **Compartilhar → Adicionar à Tela de Início**, habilite **Abrir como App da Web** quando disponível e toque em **Adicionar**. Em versões com menus diferentes, siga o guia do dispositivo. [Instruções do Safari](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios)
 - **Desktop**. Em Chrome ou Edge, use a opção do app ou a opção de instalação do navegador. No Safari para macOS, procure **Adicionar ao Dock**. Os controles da própria página são ocultos em modo instalado detectado. O aplicativo nunca dispara o convite automaticamente. [Instalação em navegadores](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing)
 
+## Compatibilidade observada
+
+O responsável relatou uma avaliação inicial satisfatória do aplicativo publicado e do visualizador no Galaxy S23. A matriz física sistemática de exportação de alta resolução, instalação e atualização no iOS, compartilhamento, retomada em segundo plano e tecnologias assistivas continua pendente. Os testes automatizados da release usam Chromium em desktop e emulação.
+
 ## Roteiro físico no Galaxy S23
 
 1. No Chrome do Galaxy, abra o endereço HTTPS confirmado no job de deploy do GitHub Pages. Aguarde a preparação inicial com a conexão ativa.
@@ -43,9 +51,9 @@ Esse roteiro fica para execução física em Android e iOS. Os resultados regist
 
 A instalação prepara um cache versionado de arquivos essenciais com integridade SHA-256 por recurso. Inclui página, manifesto, Workers, ícones, marca, LUT, papel e máscaras do Vintage Classic. Os outros cinco filtros usam o código empacotado. As variantes em `?dev=1` podem preparar um cache experimental separado. Fotos, miniaturas, arquivos exportados e destinos de compartilhamento ficam fora da lista de cache.
 
-O build completo da VM-07 ocupa **3.486.609 bytes (3,33 MiB)**. O cache essencial soma **2.595.675 bytes (2,48 MiB)**. A preparação completa do modo de desenvolvimento pode somar **885.145 bytes (0,84 MiB)**. A medição soma o tamanho dos arquivos no disco antes de compressão HTTP e não inclui o custo interno do armazenamento no navegador. Durante uma atualização a versão ativa e a próxima podem coexistir temporariamente.
+O build da 1.0.0 ocupa 3,34 MiB. O cache inicial reúne 2,49 MiB de arquivos essenciais, e os recursos de desenvolvimento acrescentam 0,84 MiB sob demanda. Durante a atualização, a versão ativa e a próxima podem coexistir em cache. [Método de medição](TEST_PLAN.md#auditoria-da-versão-100)
 
-A instalação da nova versão falha como um conjunto quando falta um essencial ou o conteúdo não corresponde ao hash. A versão ativa continua servindo sua própria página e seus recursos. Pode haver duas versões em cache enquanto a atualização aguarda. O app informa a atualização na tela inicial. A ativação usa o ciclo natural do navegador, depois que as janelas e abas da versão anterior forem fechadas. Caches obsoletos do mesmo escopo são removidos após ativar. Um recurso perdido pode ser recuperado online se ainda corresponder ao build ativo. **Preparar uso offline** tenta repor os essenciais faltantes. Se a recuperação falhar em um build substituído no servidor, verifique a nova versão online e reabra o app conforme o aviso. A disponibilidade também depende da retenção do cache pelo sistema.
+A instalação da nova versão falha como um conjunto quando falta um essencial ou o conteúdo não corresponde ao hash. A versão ativa continua servindo sua própria página e seus recursos. Pode haver duas versões em cache enquanto a atualização aguarda. O app informa a atualização na tela inicial. A ativação usa o ciclo natural do navegador, depois que as janelas e abas da versão anterior forem fechadas. Caches obsoletos do mesmo escopo são removidos após ativar. Um recurso perdido pode ser recuperado online se ainda corresponder ao build ativo. **Preparar uso offline** tenta repor os essenciais faltantes ou iniciar novamente o registro após uma primeira instalação incompleta. Se a recuperação falhar em um build substituído no servidor, verifique a nova versão online e reabra o app conforme o aviso. A disponibilidade também depende da retenção do cache pelo sistema.
 
 **Salvar foto** mantém o download. Se o navegador declarar suporte a compartilhamento de arquivos, **Preparar compartilhamento** gera JPEG ou PNG e **Compartilhar foto** abre a folha do sistema por um segundo toque. O arquivo preparado conserva resolução e nome e fica acessível por até 60 segundos, ou até trocar ou remover a foto. Se o formato, filtro ou intensidade mudar, a ação de compartilhar volta a pedir a preparação da seleção atual. O Web Share exige HTTPS ou contexto seguro, suporte a arquivos e uma ação explícita. Depois de escolher um destino, esse destino controla o que fazer com a cópia. [Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Share_API)
 

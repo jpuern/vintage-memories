@@ -84,7 +84,18 @@ test("lista apenas os seis filtros e exporta cada prévia com o nome do catálog
     });
     expect(result.includes(Buffer.from("eXIf"))).toBe(false);
     const rendered = await pixels(preview);
-    expect(await pngPixels(page, result)).toEqual(rendered);
+    const decoded = await pngPixels(page, result);
+    expect(decoded).toHaveLength(rendered.length);
+    // The browser may round a color channel by one after encoding and
+    // decoding premultiplied alpha. Alpha and opaque pixels stay exact.
+    const mismatches = decoded.flatMap((channel, index) => {
+      const alpha = rendered[(index & ~3) + 3] ?? 0;
+      const tolerance = index % 4 !== 3 && alpha > 0 && alpha < 255 ? 1 : 0;
+      return Math.abs(channel - (rendered[index] ?? 0)) > tolerance
+        ? [index]
+        : [];
+    });
+    expect(mismatches, name).toEqual([]);
     fingerprints.add(rendered.join(","));
   }
   expect(fingerprints.size).toBe(6);

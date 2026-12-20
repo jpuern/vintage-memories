@@ -36,7 +36,7 @@ O foco entra no botão de fechar, permanece no diálogo e retorna a **Ampliar fo
 
 As margens respeitam as áreas seguras. A barra de exportação fica disponível durante a rolagem e o conteúdo recebe espaço inferior para alcançar os controles. No desktop, a imagem e o painel ficam lado a lado. As ações de edição têm foco visível e os controles principais têm altura mínima de 44 CSS px. A galeria usa botões de opção nativos, com seleção pelo teclado, e os botões de comparação anunciam seu estado. A preferência de movimento reduzido desativa as transições. Estados importantes usam regiões de status e alerta.
 
-A validação desktop e mobile simulada está no [plano de testes](TEST_PLAN.md). A avaliação inicial do Galaxy S23 foi satisfatória, conforme relato do responsável. A validação do novo visualizador e a matriz completa em aparelhos físicos continuam pendentes.
+A validação desktop e mobile simulada está no [plano de testes](TEST_PLAN.md). O responsável avaliou o aplicativo publicado e as melhorias do visualizador no Galaxy S23 e aprovou o escopo visual do MVP. A matriz completa em aparelhos físicos continua pendente.
 
 ## Instalação e compartilhamento
 

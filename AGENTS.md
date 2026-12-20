@@ -15,6 +15,12 @@ A fase atual e seus marcos estão em [ROADMAP.md](docs/ROADMAP.md). Respeite os 
 - Preserve acessibilidade, privacidade, uso offline e navegação por teclado ao alterar o fluxo.
 - Implemente estilos como configurações do motor comum. Mantenha IDs de presets estáveis, seeds determinísticas e coordenadas normalizadas compartilhadas pela prévia e pela exportação. Limite cópias e libere recursos ao terminar.
 
+## Versões estáveis
+
+- Preserve o catálogo aprovado e trate mudanças funcionais ou estéticas como escopo separado da manutenção de release. Mantenha o Calibration Lab disponível em modo de desenvolvimento.
+- Atualize a versão de pacote, o lockfile e o histórico de versões juntos. Faça uma tag e uma GitHub Release apenas após autorizar a publicação, concluir o pipeline e conferir a versão publicada.
+- Registre a procedência de novos recursos e a licença de componentes distribuídos. Adotar uma licença para o código do aplicativo exige autorização explícita.
+
 ## Entrega e verificação
 
 - Verifique ferramentas, versões e disponibilidade da rede antes de instalar. Use apenas as dependências necessárias e versione o lockfile quando o projeto for inicializado.

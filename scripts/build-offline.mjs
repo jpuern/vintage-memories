@@ -4,6 +4,9 @@ import { join } from "node:path";
 
 const root = "dist";
 const base = process.env.VINTAGE_BASE || "/";
+const { version: appVersion } = JSON.parse(
+  await readFile(new URL("../package.json", import.meta.url), "utf8"),
+);
 if (
   !base.startsWith("/") ||
   !base.endsWith("/") ||
@@ -16,6 +19,24 @@ const manifestPath = join(root, "manifest.webmanifest");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
 manifest.id = base;
 await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+await writeFile(
+  join(root, "version.json"),
+  `${JSON.stringify({ version: appVersion })}\n`,
+);
+
+const viteNotices = await readFile(
+  new URL("../node_modules/vite/LICENSE.md", import.meta.url),
+  "utf8",
+);
+const viteCore = viteNotices
+  .split("# Licenses of bundled dependencies")[0]
+  ?.trim();
+if (!viteCore?.startsWith("# Vite core license")) {
+  throw new Error("Aviso de licença do Vite não localizado.");
+}
+await writeFile(join(root, "third-party-notices.txt"), `${viteCore}\n`);
+
+const outsideCache = new Set(["sw.js", "_headers", "third-party-notices.txt"]);
 
 async function filesIn(relative) {
   const paths = [];
@@ -24,7 +45,7 @@ async function filesIn(relative) {
   })) {
     const name = relative ? `${relative}/${item.name}` : item.name;
     if (item.isDirectory()) paths.push(...(await filesIn(name)));
-    else if (name !== "sw.js" && name !== "_headers") paths.push(name);
+    else if (!outsideCache.has(name)) paths.push(name);
   }
   return paths.sort();
 }

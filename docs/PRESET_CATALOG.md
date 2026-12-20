@@ -1,5 +1,7 @@
 # Catálogo de filtros
 
+A versão estável 1.0.0 usa os seis filtros aprovados na revisão do MVP. As configurações do catálogo ficaram congeladas para o lançamento. Variantes e calibrações do laboratório continuam acessíveis no modo de desenvolvimento.
+
 O Vintage Classic aprovado é o padrão do aplicativo. A galeria **Filtros** mostra os seis estilos e inicia cada um a 100%. O usuário pode ajustar a intensidade, alternar para a foto original, restaurar o padrão do filtro e exportar nas dimensões orientadas. Os seis presets estão aprovados para o MVP. Os parâmetros desta tabela são os mesmos usados na interface definitiva.
 
 ## Identidade e parâmetros

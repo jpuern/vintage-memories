@@ -63,16 +63,16 @@ export function registerOffline(): void {
     candidate?.addEventListener("statechange", () => void check());
   };
   const connect = async () => {
-    if (registration) {
-      await registration.update();
-      return;
+    // After a failed first install the browser can discard its registration.
+    const next = await service.register(worker, { updateViaCache: "none" });
+    if (registration !== next) {
+      registration = next;
+      next.addEventListener("updatefound", () => {
+        observe(next.installing);
+        void check();
+      });
     }
-    registration = await service.register(worker, { updateViaCache: "none" });
-    registration.addEventListener("updatefound", () => {
-      observe(registration?.installing ?? null);
-      void check();
-    });
-    observe(registration.installing);
+    observe(next.installing);
   };
   const retryUpdate = () => {
     if (navigator.onLine && registration)

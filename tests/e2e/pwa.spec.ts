@@ -233,14 +233,15 @@ test("repara um recurso essencial removido do cache após reconectar", async ({
   await expect(page.locator("#offline-ready")).toBeVisible();
 });
 
-test("instalação incompleta preserva a edição e atualização completa espera fechar as janelas", async ({
+test("recupera a primeira instalação incompleta e espera fechar as janelas para atualizar", async ({
   baseURL,
   context,
 }) => {
   const scope = new URL(baseURL ?? "http://localhost/").pathname;
   const sw = await readFile("dist/sw.js", "utf8");
   let version = "initial";
-  let broken = false;
+  let broken = true;
+  let blocked = 0;
   const types: Record<string, string> = {
     ".html": "text/html",
     ".js": "text/javascript",
@@ -263,6 +264,7 @@ test("instalação incompleta preserva a edição e atualização completa esper
         types[extname(file)] ?? "application/octet-stream",
       );
       if (broken && file === "icons/icon-192.png") {
+        blocked++;
         response.writeHead(503).end();
       } else if (file === "sw.js") {
         response.end(
@@ -286,6 +288,16 @@ test("instalação incompleta preserva a edição e atualização completa esper
   try {
     const editor = await context.newPage();
     await editor.goto(url);
+    await expect.poll(() => blocked).toBeGreaterThan(0);
+    await expect
+      .poll(() =>
+        editor.evaluate(async () =>
+          Boolean(await navigator.serviceWorker.getRegistration()),
+        ),
+      )
+      .toBe(false);
+    broken = false;
+    await editor.getByRole("button", { name: "Preparar uso offline" }).click();
     await expect(editor.locator("#offline-ready")).toBeVisible();
     await editor.locator("#photo-file").setInputFiles(fixture);
     await expect(

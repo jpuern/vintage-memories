@@ -258,3 +258,31 @@ Lint, typecheck, build, 58 testes unitários e 53 E2E passaram em Windows com Ch
 Os testes unitários verificam o enquadramento proporcional, a âncora da pinça e os limites de deslocamento. Os E2E verificam abertura, foco, Escape, atalhos, arraste, duplo toque e pinça pela entrada de toque do Chromium, rotação do viewport, comparação sem alterar a transformação e exportação PNG idêntica byte a byte. A prova offline usa uma imagem sintética de 1600 × 2200 e confere a decodificação adicional sob demanda e a liberação do canvas ao fechar.
 
 Capturas do build no Chrome para Windows em 390 × 844 CSS px com emulação de toque e 1440 × 900 CSS px no desktop. O retrato de Oyè . e a paisagem de Francesco Ungaro reaproveitam as amostras cuja procedência está registrada no [catálogo](PRESET_CATALOG.md). O teste de regressão da pinça inicia um dedo sobre a prévia, espera a comparação temporária, acrescenta o segundo dedo e confirma que o visualizador abre e amplia no mesmo gesto. As capturas e as imagens de demonstração ficam fora do aplicativo. No retrato, a prévia do editor ocupou 350 × 437,5 CSS px. O HTML, CSS e JS principais do build em subdiretório cresceram cerca de 3,3 kB com gzip. O consumo total de memória em dispositivo físico permanece por medir.
+
+## Auditoria da versão 1.0.0
+
+Lint, typecheck, build de produção, 58 testes unitários e 54 E2E passaram em Windows, com Chrome e a base `/vintage-memories/`. A checagem local foi repetida após corrigir a recuperação offline e ajustar a asserção de arredondamento do PNG.
+
+| Área | Verificação |
+| --- | --- |
+| Importação e exportação | Formatos estáticos, EXIF, arquivos inválidos, limites, cancelamento, transparência, nomes e ausência de metadados de origem. O teste do catálogo usa igualdade exata no alfa e nos pixels opacos, com tolerância de um nível RGB em pixels semitransparentes por arredondamento na recodificação pelo Canvas. Uma execução anterior mostrou 62 diferenças de um nível no canal verde, com alfa preservado. |
+| Worker e memória | Revisão de cancelamento e liberação nas rotas de importação, exportação, miniaturas e detalhe. O visualizador limita o detalhe a 2 MP. O exportador processa em faixas e termina o Worker dedicado. A capacidade do encoder e o pico de memória variam por dispositivo. |
+| Privacidade e segurança | Revisão do código de rede, persistência e cache. As requisições do aplicativo carregam recursos estáticos do próprio site. A foto não entra no cache; o compartilhamento de arquivo depende de ação explícita. A varredura local do histórico não retornou padrões de segredos, e o `npm audit` retornou zero vulnerabilidades conhecidas no lockfile. |
+| Offline e atualização | Reprodução e correção da falha de recuperação após instalação inicial incompleta. Verificação de reparo, isolamento de versões, espera por fechamento das abas, manifesto e ícones. |
+| Compatibilidade e acessibilidade | Navegação por teclado, foco, contraste, estados do editor, gesto com dois dedos e responsividade em Chromium. O responsável relatou avaliação inicial satisfatória do app publicado e do visualizador no Galaxy S23. iOS físico, outros Android, tecnologias assistivas nativas e capacidade sistemática de exportação em aparelhos ficam pendentes. |
+| Conteúdo do build | Verificação de que screenshots, fixtures de teste, dados temporários e código fonte TypeScript ficam fora de `dist`. O Calibration Lab usa o conjunto experimental opcional. O aviso do runtime Vite acompanha a distribuição. |
+
+O build para o GitHub Pages ocupa 3.500.923 bytes (3,34 MiB), dos quais 2.608.758 bytes (2,49 MiB) são recursos essenciais para o cache offline e 885.145 bytes (0,84 MiB) são recursos opcionais de desenvolvimento. A medida soma arquivos no disco e não inclui estruturas internas do navegador ou compressão HTTP.
+
+### Benchmark da release em desktop
+
+`npm run bench:export` com Vintage Classic, fixture sintética, Chrome 159.0.8154.108 em Windows, Intel Core i7-8750H, 16 GiB e Node.js 22.13.0. Cada formato tem duas medições por tamanho. Tempos totais são medianas e RSS adicional é o maior pico amostrado nos processos observados.
+
+| Entrada | JPEG total | PNG total | Pico adicional de RSS JPEG / PNG |
+| --- | --- | --- | --- |
+| 2 MP | 1,26 s | 1,30 s | 5,4 / 56,8 MiB |
+| 8 MP | 4,31 s | 4,39 s | 75,2 / 88,4 MiB |
+| 12 MP | 5,52 s | 5,85 s | 113,4 / 95,2 MiB |
+| 24 MP | 11,16 s | 10,77 s | 191,0 / 149,0 MiB |
+
+Os oito cenários concluíram. O RSS é uma estimativa desktop e o benchmark não mede capacidade ou responsividade em celular físico.

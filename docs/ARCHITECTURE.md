@@ -41,11 +41,12 @@ Usar o arquivo selecionado apenas no processamento local, sem requisições de u
 
 ## Persistência e PWA
 
-O laboratório híbrido acrescenta recursos estáticos versionados, LUT e máscaras ao compilador comum. Cada Worker carrega os planos exigidos, reutiliza-os na sessão e libera-os quando termina. O fallback usa as mesmas operações. A geração de produção já inclui cache versionado do shell e dos recursos híbridos; a instalação e a matriz de dispositivos continuam na fase de PWA. [Contrato dos recursos](HYBRID_ASSETS.md)
+O laboratório híbrido acrescenta recursos estáticos versionados, LUT e máscaras ao compilador comum. Cada Worker carrega os planos exigidos, reutiliza-os na sessão e libera-os quando termina. O fallback usa as mesmas operações. A geração de produção já inclui cache versionado do shell e dos recursos híbridos; a instalação faz parte da versão estável e a matriz física de compatibilidade segue em validação. [Contrato dos recursos](HYBRID_ASSETS.md)
 
 - Usar uma chave versionada no LocalStorage para o estilo. Tratar indisponibilidade, valor malformado e ID desconhecido. Nenhuma foto, miniatura ou histórico de importação é gravado.
+- Gerar `version.json` a partir da versão do pacote. Incluí-lo no conjunto de arquivos verificados para que a versão semântica também identifique o shell em cache.
 - Registrar o service worker no build de produção, em HTTPS ou localhost. Gerar no build uma lista versionada dos recursos estáticos obrigatórios, incluindo o worker de imagem, seus chunks, CSS, ícones e o manifesto.
-- Precarregar o conjunto de recursos como unidade. Se faltar um arquivo obrigatório, a nova versão não é ativada. Atualizar o shell de forma consistente, evitando misturar arquivos de builds e evitando recarregar uma edição em andamento.
+- Precarregar o conjunto de recursos como unidade. Na primeira instalação, recriar o registro do worker quando o navegador tiver descartado uma tentativa incompleta. Se faltar um arquivo obrigatório, a nova versão não é ativada. Atualizar o shell de forma consistente, evitando misturar arquivos de builds e evitando recarregar uma edição em andamento.
 - Responder navegações dentro do escopo com o shell precacheado quando offline. Restringir o cache aos recursos empacotados do aplicativo. Informar disponibilidade offline somente após a confirmação de que o service worker ativo controla a página e preparou o cache. [Contextos seguros](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts)
 
 ## Catálogo e moldura instantânea

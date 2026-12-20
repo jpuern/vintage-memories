@@ -1,6 +1,6 @@
 # Backlog
 
-P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de qualidade do MVP. **Os seis filtros estão aprovados para o MVP.** VM-06 entregue e validada em desktop e emulação de telas móveis. VM-07 implementada. O Galaxy S23 passou pela avaliação inicial. A matriz física de capacidade e a avaliação do visualizador ampliado estão pendentes.
+Os seis filtros e o escopo funcional e visual do MVP estão aprovados para a 1.0.0. As prioridades da tabela abaixo são históricas. As lacunas de validação física ficam no backlog após a release.
 
 | ID | Fase / prioridade | Entrega | Aceitação |
 | --- | --- | --- | --- |
@@ -16,24 +16,16 @@ P0 bloqueia o MVP. P1 precisa ser concluída para o acabamento ou a revisão de 
 | VM-10 | 5 / P0 | Executar regressão ponta a ponta e finalizar documentação. Depende de VM-07, VM-08 e VM-09. | Resultados e lacunas constam no plano de testes. README explica executar, testar, instalar e usar offline. Preparação para publicação concluída no ambiente local. |
 | VM-11 | 4 / P1 | Entregar o visualizador ampliado após a avaliação inicial no Galaxy S23. | Prévia maior no celular, enquadramento integral ao abrir, pinça, duplo toque, deslocamento, controles acessíveis e comparação estável. Prévia de detalhe sob demanda, exportação idêntica e funcionamento offline verificado. |
 
-## Refinamentos estéticos para versões futuras
 
-O [catálogo](PRESET_CATALOG.md) entrega os seis estilos aprovados. Ajustes estéticos adicionais, inclusive dos filmes complementares, ficam para ciclos futuros. Estes pontos de Vintage Classic seguem abertos.
+## Backlog após a 1.0.0
 
-- Compressão seletiva da saturação em cores originalmente muito intensas, sobretudo verdes, azuis e vermelhos.
-- Tratamento das sombras em fotografias com pouca iluminação, com revisão da leitura dos detalhes.
-- Maior diversidade determinística na distribuição das marcas físicas de envelhecimento.
+P1 tem prioridade na próxima rodada de manutenção. P2 depende de evidências de uso e capacidade. P3 exige decisão de escopo. O escopo do MVP foi aprovado pelo responsável após a avaliação inicial no Galaxy S23. A matriz da VM-08 e a revisão com tecnologias assistivas da VM-09 seguem como trabalho pós-release.
 
-## Após o MVP
-
-- Compartilhamento nativo e importação HEIC, conforme a matriz de dispositivos.
-- Processamento em lote com orçamento de memória explícito.
-- Presets personalizados e ajustes individuais de efeitos.
-- Estudo de empacotamento Android.
-
-## Publicação e validação PWA
-
-- Publicar o build validado da branch `main` por GitHub Actions. A auditoria, a autorização pública dos recursos e a correção do e-mail histórico foram concluídas.
-
-- Executar o [roteiro do Galaxy S23 e iOS](PWA.md) no endereço HTTPS do GitHub Pages após a publicação.
-- Incluir indicação visual de que a galeria de filtros pode ser deslizada horizontalmente em telas estreitas.
+| Prioridade | Categoria | Trabalho futuro | Evidência de conclusão |
+| --- | --- | --- | --- |
+| P1 | Correções e compatibilidade | Verificar recuperação de cache, retomada, exportação e compartilhamento em Android e iOS físicos. Priorizar correções que forem reproduzidas. | Matriz com aparelho, navegador, versão e roteiro reproduzível. |
+| P1 | Experiência e acessibilidade | Validar TalkBack, VoiceOver, teclado e estados dinâmicos. Avaliar indicação de rolagem da galeria em telas estreitas. | Inspeção manual com tecnologias assistivas e regressão automatizada dos pontos corrigidos. |
+| P1 | Desempenho | Medir importação, zoom e exportação de 12 MP e 24 MP em aparelhos físicos. Revisar os limites com base nos dados, incluindo cenários acima do limite atual. | Tempos, memória quando mensurável, taxa de falhas e recuperação documentados. |
+| P2 | Melhorias dos filtros existentes | Avaliar compressão seletiva de cores saturadas, sombras de fotos escuras e variação determinística do envelhecimento. | Comparação visual aprovada previamente pelo responsável. |
+| P3 | Novos filtros | Avaliar novos estilos somente após definir a necessidade e aprovar referências. | Escopo e critérios de avaliação aprovados. |
+| P3 | Funcionalidades | Avaliar HEIC, lote, presets personalizados, ajustes por efeito e empacotamento Android. | Custo de manutenção conhecido e proposta aprovada separadamente. |

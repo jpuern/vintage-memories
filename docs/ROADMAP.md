@@ -1,6 +1,6 @@
 # Fases de desenvolvimento
 
-**Fase atual:** PWA e robustez (Fase 4). Os seis filtros foram aprovados para o MVP e a interface definitiva está implementada. O app está publicado no GitHub Pages e passou pela avaliação inicial no Galaxy S23. A nova experiência de ampliação segue para avaliação física. Consulte o [design](DESIGN.md) e o [catálogo](PRESET_CATALOG.md).
+**Marco do MVP:** release 1.0.0. O escopo funcional e visual foi aprovado após avaliação do aplicativo publicado e do visualizador no Galaxy S23, segundo o relato do responsável. Consulte o [design](DESIGN.md) e o [catálogo](PRESET_CATALOG.md).
 
 | Fase | Trabalho | Marco de saída |
 | --- | --- | --- |
@@ -11,8 +11,8 @@
 | 4. PWA e robustez | Manifesto, instalação e validação em dispositivos do cache offline inicial, limites e medições de desempenho. | Fluxo offline e atualização testados no build. Importação e exportação de 12 MP aferidas na matriz móvel. |
 | 5. Validação do MVP | Regressão, revisão visual, compatibilidade, desempenho e documentação final de uso. | Evidências e lacunas registradas. Autorização de publicação tratada à parte. |
 
-Após o MVP, estudar exportação e compartilhamento nativo, formato HEIC, edição em lote, presets personalizados, ajustes por efeito e empacotamento Android. Priorizar com evidências de uso e custo técnico.
+Nas próximas versões, priorizar correções reproduzíveis e ampliar a matriz física. Decisões sobre novos filtros ou funcionalidades dependem de revisão do backlog e de aprovação de escopo.
 
 [Backlog e dependências](TASKS.md)
 
-A instalação e o fluxo básico tiveram avaliação inicial satisfatória no Galaxy S23. Seguem pendentes a verificação física do zoom, a matriz de capacidade, o compartilhamento e o ciclo de vida nos aparelhos restantes. [Instalação e publicação](PWA.md)
+A avaliação inicial no Galaxy S23 dá evidência de uso real no aparelho. A matriz física sistemática de exportação, compartilhamento, acessibilidade, ciclo de vida e compatibilidade com iOS continua pendente. [Instalação e publicação](PWA.md)
